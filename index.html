@@ -506,5 +506,6 @@ const boot=d=>{if(d?.day){day=d.day;draft=d.draft||{};ticks=d.ticks||{};T.el=d.e
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({day,draft,ticks,el:el()}));hot?.ready?hot.ready(boot):boot(hot?.data);
 }
 </script>
+<script src="kegel.js"></script>
 </body>
 </html>
