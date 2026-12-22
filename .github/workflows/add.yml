@@ -1,0 +1,18 @@
+name: Add site page
+on: [push]
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSL https://raw.githubusercontent.com/hissa-cards/hissa-cards.github.io/73a605f91e65b8d6d81784152cea9a20b9142602/tahaddi-90/index.html -o index.html
+          echo "49af61352584f3d1ef6fb1aaa715781dace99af95e26d142b40aa5f1e0900f74  index.html" | sha256sum -c
+          touch .nojekyll
+          git config user.name tahaddi-90
+          git config user.email tahaddi-90@users.noreply.github.com
+          git add index.html .nojekyll
+          git commit -m "Add site page"
+          git push
