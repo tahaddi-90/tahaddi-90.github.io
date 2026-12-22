@@ -1,6 +1,6 @@
 // Two extra tabs for the page: Kegel training, and breathing work for the pelvic muscles. No camera.
 {
-const $=i=>document.getElementById(i),B=document.body;
+const $=i=>document.getElementById(i),B=document.body;{const old=anat;anat=(cv,b,f)=>window.Anat?Anat.pelvis(cv,b,f):old(cv,b,f)}
 // one step: [seconds, word, breath 0-1, floor -0.35..1, move 0-1, sound]
 const IN=(t,m=0)=>[t,'شهيق، ارخِ',1,-.3,m,'in'],OUT=(t,m=0)=>[t,'زفير، بلا شد',0,0,m,'out'],PULL=(t,w='شد واسحب للأعلى',m=0)=>[t,w,0,1,m,'on'],REL=(t,w='ارخِ تماماً')=>[t,w,.5,0,0,'off'],EX=(t,m=0)=>[t,'زفير واسحب',0,.8,m,'on'];
 const X={
