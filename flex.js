@@ -1,5 +1,5 @@
 // Plan quiz, stretching, deep breathing and back care. Uses the mannequin and styles already on the page.
-{
+{{const old=lungs;lungs=(cv,l)=>window.Anat?Anat.lungs(cv,l):old(cv,l)}
 const $=i=>document.getElementById(i),B=document.body,D=Demo.D,LS='p90-data',pad=n=>String(n).padStart(2,'0');
 const all=()=>{try{return JSON.parse(localStorage.getItem(LS))||{}}catch{return{}}};
 let S={sec:30,min:5,log:{},reach:{},calm:[],pain:[],bs:0,her:false,plan:null,...(all().fx||{})};
