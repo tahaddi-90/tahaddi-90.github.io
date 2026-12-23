@@ -1,0 +1,24 @@
+name: Back up version 12, then upgrade to 13
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/v13.yml']
+permissions:
+  contents: write
+jobs:
+  upgrade:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Keep the whole old site in its own branch
+        run: git push origin c9e2096:refs/heads/backup-v12
+      - run: node build/v13.mjs
+      - run: |
+          for f in *.js; do node --check $f; done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -qm "Version 13: adaptive training programme" && git push)
