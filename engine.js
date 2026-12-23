@@ -141,7 +141,7 @@ function session(S,day,o={}){const p=S.p,cy=cycle(p),ix=(S.n||0)%cy.length,want=
 const WU=['walk','hinge','chest','reach','onel'],CD=['walk','ham','hip','chest','calfw'],TAG={chest:'',ham:'fl',calfw:''};
 const okv=(k,p)=>!(M[k]?.[4]??TAG[k]??'').split(' ').some(t=>avoid(p).has(t));
 // flat list of timed parts for the player
-function parts(s,p){const a=[],wu=WU.filter(k=>okv(k,p)).slice(0,s.warm>=90?5:3),wt=Math.round(s.warm/wu.length);
+function parts(s,p){const a=[],wu=(p.age>=65?['walk','hinge','tandem','chest','reach']:WU).filter(k=>okv(k,p)).slice(0,s.warm>=90?5:3),wt=Math.round(s.warm/wu.length);
  wu.forEach((k,i)=>a.push({ty:'warm',k,d:wt,i}));for(let r=1;r<=s.R;r++)s.it.forEach((x,j)=>{a.push({ty:'work',k:x.k,d:x.w,j,r});if(!(r===s.R&&j===s.it.length-1)){const nx=s.it[(j+1)%s.it.length];a.push({ty:'rest',k:nx.k,d:x.rest,j,r,nj:(j+1)%s.it.length})}});
  if(s.cool){const c=CD.filter(k=>okv(k,p)).slice(0,s.cool>=120?4:2);c.forEach(k=>a.push({ty:'cool',k,d:Math.round(s.cool/c.length)}))}return a}
 // weekly hard sets for each muscle group with the current plan
@@ -150,9 +150,9 @@ function volume(S,day){const p=S.p,cy=cycle(p),d=(p.d||[]).length||3,o={};for(co
 // ---------- progress after a session: reps first, then a harder step; two poor sessions step back ----------
 function progress(S,x,e,pain,light){S.s??={};const out=[];for(const v of x){const ld=ladder(v.slot,S.p),len=ld&&ld.id===v.id?ld.s.length:v.len,c=S.s[v.id]?{...S.s[v.id]}:{i:v.i,t:v.t,up:0,dn:0},r=v.r.filter(n=>n!=null&&n>=0);if(!r.length||light){S.s[v.id]=c;continue}
  const lowest=Math.min(...r),avg=r.reduce((a,b)=>a+b,0)/r.length,hold=pain||e>=5,nm=E[v.k].n,un=v.sec?' ثانية':'';c.i=v.i;
- if(lowest>=v.hi&&!hold){c.dn=0;c.up=(c.up||0)+1;if(c.up>=2||e<=1){if(c.i<len-1){c.i++;c.up=0;c.t=0;const[k,l]=ld?ld.s[c.i]:[v.k,v.l];out.push(['up',nm,k===v.k?E[k].l[l]:E[k].n+': '+E[k].l[l]])}else{c.t=v.hi;out.push(['up',nm,v.q?'زد المقاومة قليلاً وارجع إلى '+v.lo:'أبطئ النزول إلى 4 ثوانٍ'])}}else{c.t=v.hi;out.push(['near',nm,'أعدها مرة أخرى بنفس الجودة ثم ترتفع الصعوبة'])}}
+ if(lowest>=v.hi&&!hold){c.dn=0;c.up=(c.up||0)+1;if(c.up>=2||e<=1){if(c.i<len-1){c.i++;c.up=0;c.t=0;const[k,l]=ld?ld.s[c.i]:[v.k,v.l];out.push(['up',nm,k===v.k?E[k].l[l]:E[k].n+': '+E[k].l[l]])}else{c.t=v.q?v.lo:v.hi;c.up=0;out.push(['up',nm,v.q?'زد المقاومة قليلاً وارجع إلى '+v.lo:'أبطئ النزول إلى 4 ثوانٍ'])}}else{c.t=v.hi;out.push(['near',nm,'أعدها مرة أخرى بنفس الجودة ثم ترتفع الصعوبة'])}}
  else if(avg<v.lo*.8){c.up=0;c.dn=(c.dn||0)+1;if(c.dn>=2&&c.i>0){c.i--;c.dn=0;c.t=0;out.push(['down',nm,'خطوة أسهل حتى تكمل العدد بتقنية سليمة'])}else{c.t=v.lo;out.push(['same',nm,'نفس الهدف: '+v.lo+un])}}
- else{c.dn=0;c.up=0;const n=hold?v.t:Math.min(v.hi,Math.max(v.t,Math.floor(avg))+(lowest>=v.t?(v.sec?5:1):0));c.t=n;out.push([n>v.t?'more':'same',nm,n>v.t?'الهدف القادم '+n+un:'نفس الهدف: '+n+un])}
+ else{c.dn=0;c.up=0;const n=hold?v.t:Math.min(v.hi,(v.sec?v.t:Math.max(v.t,Math.floor(avg)))+(lowest>=v.t?(v.sec?5:1):0));c.t=n;out.push([n>v.t?'more':'same',nm,n>v.t?'الهدف القادم '+n+un:'نفس الهدف: '+n+un])}
  S.s[v.id]=c}return out}
 // signs of poor recovery in the last four sessions: maximal effort, tired before starting, or falling well short of target
 function fatigue(logs){const l=logs.filter(x=>x.v===2&&!x.lt).slice(-4);if(l.length<4)return 0;return l.filter(x=>x.e>=5||x.f||(x.x||[]).some(v=>v.r.length&&v.r.reduce((a,b)=>a+b,0)/v.r.length<v.t*.75)).length}

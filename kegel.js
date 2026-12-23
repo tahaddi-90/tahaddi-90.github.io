@@ -125,7 +125,7 @@ $('ks').onclick=e=>{const b=e.target.closest('button');if(b)start(KS[+b.dataset.
 $('kh').onclick=e=>{const b=e.target.closest('button');if(b){S.hold=+b.dataset.h;save();ui()}};$('kx').onclick=e=>{const b=e.target.closest('button');if(b){S.sex=b.dataset.x;save();ui()}};
 document.querySelectorAll('[data-try]').forEach(b=>b.onclick=()=>start([b.dataset.try],'try'));
 const H={vkg:'#kegel',vhw:'#pelvis',vmain:''};
-function view(id){if(id!=='vmain'&&$('play').textContent==='إيقاف مؤقت')$('play').click();for(const k in H)$(k).hidden=k!==id;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===id));scrollTo(0,0)}
+function view(id){for(const k in H)$(k).hidden=k!==id;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===id));scrollTo(0,0)}
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){view(b.dataset.v);try{history.replaceState(null,'',H[b.dataset.v]||location.pathname+location.search)}catch{}}};
 // restoring a backup keeps this log too
 $('brest').onclick=()=>{try{const o=JSON.parse($('btext').value);if(!o.kg&&!/^\d{4}-\d\d-\d\d$/.test(o.plan?.main?.start))throw 0;localStorage.setItem(LS,JSON.stringify({plan:o.plan||{},log:o.log||{},body:o.body||{},kg:o.kg||S}));location.reload()}catch{$('bmsg').textContent='النص غير صحيح. الصق النسخة كاملة.'}};
