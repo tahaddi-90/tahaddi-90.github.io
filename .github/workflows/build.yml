@@ -1,0 +1,25 @@
+name: Build 3D man
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['build/**', '.github/workflows/build.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the free MakeHuman model (CC0)
+        run: |
+          mkdir /tmp/mh && cd /tmp/mh && git init -q
+          git remote add origin https://github.com/makehumancommunity/makehuman.git
+          git fetch -q --depth 1 --filter=blob:none origin a8bc2d54ff0ac92e78ff71431b1023eda42bf482
+          git checkout -q FETCH_HEAD -- makehuman/data/3dobjs/base.obj makehuman/data/rigs makehuman/data/targets/macrodetails/caucasian-male-young.target makehuman/data/targets/macrodetails/universal-male-young-maxmuscle-averageweight.target
+      - run: node build/make.mjs /tmp/mh/makehuman/data .
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add human.gz human.js coach.js pro.js index.html
+          git diff --cached --quiet || (git commit -qm "Build 3D man and food plan" && git push)
