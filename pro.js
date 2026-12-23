@@ -1,5 +1,5 @@
 // Look of the site, landing page, anatomy drawings, full exercise notes and the learning section.
-{
+{setTimeout(()=>{Demo.ms=Demo.ms||1},600);
 const $=i=>document.getElementById(i),q=(s,e=document)=>[...e.querySelectorAll(s)],rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.head.insertAdjacentHTML('beforeend',`<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2a33'/%3E%3Cpath d='M14 34h9l5-14 8 26 5-12h9' fill='none' stroke='%23f05a40' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"><meta name="theme-color" content="#0f2a33"><style>
 :root{--red:light-dark(#0d6172,#177a8e);--ink:light-dark(#10222b,#e8f0f2);--bg:light-dark(#fff,#0d181d);--soft:light-dark(#eaf1f2,#15262d);--mut:light-dark(#4b626c,#a5bac2);--line:light-dark(#cfdcdf,#2c434c);--hot:#cf3a22;--night:#0f2a33}
