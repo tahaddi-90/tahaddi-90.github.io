@@ -97,6 +97,7 @@ function draw(c,key,t,opt={}){const d=D[key],w=c.clientWidth,h=c.clientHeight;if
  if(d.bell==='R')bell(gr[1],ax(14));if(d.bell==='LR'){bell(gr[0],ax(6));bell(gr[1],ax(14))}if(d.bell==='2')bell(mix(gr[0],gr[1],.5),[0,1,0]);
  if(d.towel)rod(gr[0],gr[1],.017,[.9,.92,.92]);
  if(d.band){const an=(b,q)=>/walk|kick/.test(key)?at(J[b+6],[.4,0,0]):at(J[b+7],[.07,-.074,0]),P={hl:gr[0],hr:gr[1],fl:an(4),fr:an(12)};for(const[a,b]of d.band)rod(P[a]||a,P[b]||b,.0075,[.93,.62,.1]);for(const q of[0,1])if(d.band.some(x=>x.includes(q?'hr':'hl')))rod(add(gr[q],ax(q?14:6),-.05),add(gr[q],ax(q?14:6),.05),.014,iron)}
+ if(d.rods)for(const v of d.rods)rod(...v);
  if(d.chair){const[q,y]=d.chair,m=[.62,.66,.68],s=[.27,.36,.4];for(const a of[-.17,.19])for(const z of[.0,.34])rod([q+a,0,z],[q+a,y,z],.013,m);for(let i=0;i<8;i++)rod([q-.19,y+.0,.0+i*.0486],[q+.21,y+.0,.0+i*.0486],.027,s)}
  const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,PW,PH);x.drawImage(cv,0,cv.height-PH,PW,PH,0,0,PW,PH)}
  try{const q=performance.now();setup();Demo.ms=Math.round(performance.now()-q);Demo.n=G.n;Demo.draw=draw}catch(e){console.warn('3D figure off',e)}
