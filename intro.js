@@ -2,25 +2,25 @@
 {
 const T={
 ar:{l:'العربية',skip:'تخطَّ',next:'التالي',back:'السابق',go:'ابدأ الآن',how:'كيف يعمل؟',
-a:['مدربك في هاتفك','90 يوماً لجسم أقوى، من بيتك وبلا اشتراك.','تختار هدفك ووقتك. الموقع يبني خطة يومية، ويريك كل حركة بمجسم ثلاثي الأبعاد، ويعدّ لك، ويتابع تقدمك.'],
+a:['مدربك في هاتفك','90 يوماً لجسم أقوى، من بيتك.','تختار هدفك ووقتك. التطبيق يبني خطة يومية، ويريك كل حركة بمجسم ثلاثي الأبعاد، ويعدّ لك، ويتابع تقدمك.'],
 b:['شاشة واحدة، مقسومة لثلاثة','ضع الهاتف وتمرّن مع المدرب.',['أنت','المدرب','الوقت'],['ثبّت الهاتف على بعد 2 إلى 3 أمتار، من الجانب، وجسمك كله ظاهر.','اضغط «ابدأ مع الكاميرا» في تحدي 90، وقلّد حركة المدرب.','الكاميرا تعدّ تكراراتك، والمؤقت يقول لك متى تعمل ومتى ترتاح.'],'الكاميرا تعدّ الحركة ولا تحكم على وضعيتك، فراقب المدرب. الفيديو يبقى على هاتفك.'],
 c:['لكل خانة هدف','اضغط على أي خانة لتفتحها.'],
-d:['قبل أن تبدأ',['مجاني، وبلا حساب.','بياناتك وصورك تبقى على هاتفك.','عندك إصابة أو مرض أو حمل؟ خذ موافقة طبيبك أولاً.','توقف فوراً مع ألم حاد أو دوخة أو ألم في الصدر.'],'']},
+d:['قبل أن تبدأ',['يعمل بلا حساب وبلا إنترنت.','بياناتك وصورك تبقى على هاتفك.','عندك إصابة أو مرض أو حمل؟ خذ موافقة طبيبك أولاً.','توقف فوراً مع ألم حاد أو دوخة أو ألم في الصدر.'],'']},
 en:{l:'English',skip:'Skip',next:'Next',back:'Back',go:'Start now',how:'How it works',
 a:['A coach in your phone','90 days to a stronger body, at home, with no subscription.','Pick your goal and your time. The site builds a daily plan, shows every move with a 3D figure, counts for you and follows your progress.'],
 b:['One screen, split in three','Set the phone down and train with the coach.',['You','Coach','Time'],['Place the phone 2 to 3 metres away, to your side, with your whole body in view.','Tap «ابدأ مع الكاميرا» (start with camera) in the 90-day challenge and copy the coach.','The camera counts your reps, and the timer tells you when to work and when to rest.'],'The camera counts movement. It does not judge your form, so keep an eye on the coach. The video stays on your phone.'],
 c:['Every section has a goal','Tap a section to open it.'],
-d:['Before you start',['Free, with no account.','Your data and pictures stay on your phone.','Injured, ill or pregnant? Ask your doctor first.','Stop at once if you feel sharp pain, dizziness or chest pain.'],'This tour is in English. The sections are in Arabic for now, and your browser can translate the page.']},
+d:['Before you start',['Works with no account and no internet.','Your data and pictures stay on your phone.','Injured, ill or pregnant? Ask your doctor first.','Stop at once if you feel sharp pain, dizziness or chest pain.'],'This tour is in English. The sections are in Arabic for now.']},
 fr:{l:'Français',skip:'Passer',next:'Suivant',back:'Retour',go:'Commencer',how:'Comment ça marche ?',
 a:['Un coach dans votre téléphone','90 jours pour un corps plus fort, chez vous, sans abonnement.','Choisissez votre objectif et votre temps. Le site crée un plan quotidien, montre chaque mouvement en 3D, compte pour vous et suit vos progrès.'],
 b:['Un écran divisé en trois','Posez le téléphone et entraînez-vous avec le coach.',['Vous','Coach','Temps'],['Placez le téléphone à 2 ou 3 mètres, de côté, avec tout le corps visible.','Touchez «ابدأ مع الكاميرا» (démarrer avec la caméra) dans le défi 90 jours et imitez le coach.','La caméra compte vos répétitions, et le minuteur indique quand travailler et quand se reposer.'],'La caméra compte les mouvements. Elle ne juge pas votre posture : regardez le coach. La vidéo reste sur votre téléphone.'],
 c:['Chaque rubrique a un but','Touchez une rubrique pour l’ouvrir.'],
-d:['Avant de commencer',['Gratuit, sans compte.','Vos données et vos photos restent sur votre téléphone.','Blessure, maladie ou grossesse ? Demandez d’abord l’avis de votre médecin.','Arrêtez tout de suite en cas de douleur vive, de vertige ou de douleur dans la poitrine.'],'Cette présentation est en français. Les rubriques sont en arabe pour l’instant, et votre navigateur peut traduire la page.']},
+d:['Avant de commencer',['Fonctionne sans compte et sans internet.','Vos données et vos photos restent sur votre téléphone.','Blessure, maladie ou grossesse ? Demandez d’abord l’avis de votre médecin.','Arrêtez tout de suite en cas de douleur vive, de vertige ou de douleur dans la poitrine.'],'Cette présentation est en français. Les rubriques sont en arabe pour l’instant.']},
 es:{l:'Español',skip:'Saltar',next:'Siguiente',back:'Atrás',go:'Empezar',how:'¿Cómo funciona?',
 a:['Un entrenador en tu móvil','90 días para un cuerpo más fuerte, en casa y sin suscripción.','Elige tu objetivo y tu tiempo. La web crea un plan diario, muestra cada movimiento en 3D, cuenta por ti y sigue tu progreso.'],
 b:['Una pantalla dividida en tres','Coloca el móvil y entrena con el entrenador.',['Tú','Entrenador','Tiempo'],['Pon el móvil a 2 o 3 metros, de lado, con todo el cuerpo visible.','Pulsa «ابدأ مع الكاميرا» (empezar con la cámara) en el reto de 90 días e imita al entrenador.','La cámara cuenta tus repeticiones y el cronómetro indica cuándo trabajar y cuándo descansar.'],'La cámara cuenta el movimiento. No juzga tu postura, así que mira al entrenador. El vídeo se queda en tu móvil.'],
 c:['Cada sección tiene un objetivo','Pulsa una sección para abrirla.'],
-d:['Antes de empezar',['Gratis y sin cuenta.','Tus datos y fotos se quedan en tu móvil.','¿Lesión, enfermedad o embarazo? Consulta antes a tu médico.','Para de inmediato si sientes dolor agudo, mareo o dolor en el pecho.'],'Esta presentación está en español. Las secciones están en árabe por ahora, y tu navegador puede traducir la página.']}};
+d:['Antes de empezar',['Funciona sin cuenta y sin internet.','Tus datos y fotos se quedan en tu móvil.','¿Lesión, enfermedad o embarazo? Consulta antes a tu médico.','Para de inmediato si sientes dolor agudo, mareo o dolor en el pecho.'],'Esta presentación está en español. Las secciones están en árabe por ahora.']}};
 // section, then name and goal in ar, en, fr, es
 const G=[['vpl','الرئيسية|خطة يومك ومواعيدك في مكان واحد.','Home|Your daily plan and times in one place.','Accueil|Votre plan du jour et vos horaires au même endroit.','Inicio|Tu plan del día y tus horarios en un solo lugar.'],
 ['vmain','تحدي 90|قوة ولياقة في 10 إلى 30 دقيقة، ببرنامج يتغير مع أدائك.','90-day challenge|Strength and fitness in 10 to 30 minutes, with a plan that adapts to you.','Défi 90 jours|Force et forme en 10 à 30 minutes, avec un plan qui s’adapte à vous.','Reto de 90 días|Fuerza y forma en 10 a 30 minutos, con un plan que se adapta a ti.'],
@@ -36,7 +36,7 @@ const G=[['vpl','الرئيسية|خطة يومك ومواعيدك في مكان
 ['vkn','الركبة|تمارين تقوي ما حول الركبة، مع مقياس للألم وعلامات الخطر.','Knee|Exercises that strengthen the muscles around the knee, with a pain scale and warning signs.','Genou|Exercices pour renforcer les muscles autour du genou, avec une échelle de douleur et les signes d’alerte.','Rodilla|Ejercicios para fortalecer los músculos alrededor de la rodilla, con escala de dolor y señales de alarma.'],
 ['ved','تعلّم|لماذا كل تمرين، ومصادره الطبية.','Learn|Why each exercise matters, with medical sources.','Apprendre|Pourquoi chaque exercice, avec les sources médicales.','Aprende|El porqué de cada ejercicio, con fuentes médicas.']];
 const K=Object.keys(T),get=k=>{try{return localStorage.getItem(k)}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}},rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let L=get('p90-lang');if(!K.includes(L))L=(navigator.languages||[navigator.language||'ar']).map(x=>x.slice(0,2)).find(x=>K.includes(x))||'ar';let n=0;
+let L=get('p90-lang');if(!K.includes(L))L='ar';let n=0;
 document.head.insertAdjacentHTML('beforeend',`<style>
 #tour{border:0;padding:0;margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;background:var(--night);color:#fff}#tour[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}#tour button{background:transparent;color:#fff;min-height:44px}#tour .tl{display:flex;flex-wrap:wrap;gap:2px;padding:10px 8px;align-items:center}#tour .tl button{padding:6px 8px;font-size:14px;border-radius:9px;color:#b9ccd3}#tour .tl [aria-pressed=true]{background:#fff;color:var(--night)}
 #tour .tb{overflow-y:auto;padding:4px max(5vw,18px) 20px}#tour .tw{max-width:620px;margin:auto}#tour h2{font-size:clamp(29px,8vw,44px);margin:6px 0 8px;color:#fff}#tour p{font-size:18px;color:#dbe6ea;margin-bottom:12px}#tour .ld{font-weight:600;color:#fff}#tour canvas{width:100%;display:block}
@@ -46,7 +46,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #brand #hw{margin-inline-start:auto;background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #6d8790;padding:6px 13px;font:600 14px "IBM Plex Sans Arabic",Tahoma,sans-serif;min-height:40px}</style>`);
 document.body.insertAdjacentHTML('beforeend','<dialog id="tour" aria-labelledby="th"></dialog>');const D=document.getElementById('tour');
 document.getElementById('brand').insertAdjacentHTML('beforeend','<button id="hw" type="button"></button>');const H=document.getElementById('hw');
-const show=()=>{const t=T[L],i=K.indexOf(L)+1;D.dir=L==='ar'?'rtl':'ltr';D.lang=L;H.textContent=t.how;H.lang=L;
+const show=()=>{const t=T[L],i=K.indexOf(L)+1;D.dir=L==='ar'?'rtl':'ltr';D.lang=L;H.textContent='؟';H.setAttribute('aria-label','المساعدة: كيف يعمل التطبيق');
  const S=[()=>`<canvas data-k="thr" style="height:min(44dvh,380px)" aria-hidden="true"></canvas><h2 id="th">${t.a[0]}</h2><p class="ld">${t.a[1]}</p><p>${t.a[2]}</p>`,
  ()=>`<h2 id="th">${t.b[0]}</h2><p class="ld">${t.b[1]}</p><div id="spl" aria-hidden="true"><div class="u"><canvas data-k="reach" data-y="-.9"></canvas><small>${t.b[2][0]}</small><div class="n" id="spn">1</div></div><div class="c"><canvas data-k="reach"></canvas><small>${t.b[2][1]}</small></div><div class="t"><small>${t.b[2][2]}</small><b id="spt">30</b></div></div><ol>${t.b[3].map(x=>`<li>${x}</li>`).join('')}</ol><p>${t.b[4]}</p>`,
  ()=>`<h2 id="th">${t.c[0]}</h2><p>${t.c[1]}</p><div class="gl">${G.map(g=>{const[a,b]=g[i].split('|');return`<button type="button" data-g="${g[0]}"><b>${a}</b>${b}</button>`}).join('')}</div>`,
@@ -55,7 +55,7 @@ const show=()=>{const t=T[L],i=K.indexOf(L)+1;D.dir=L==='ar'?'rtl':'ltr';D.lang=
 const end=v=>{put('p90-intro','1');D.close();if(v)P90.open(v)};
 D.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.l){L=d.l;put('p90-lang',L);show();D.querySelector(`[data-l=${L}]`).focus()}else if(d.x)end();else if(d.g)end(d.g);else if(d.n){if(n===3&&d.n>0)return end('vpl');n=Math.max(0,Math.min(3,n+ +d.n));show();D.querySelector('.nx').focus()}};
 D.addEventListener('cancel',()=>put('p90-intro','1'));
-const open=()=>{n=0;show();if(!D.open)D.showModal();D.querySelector('.nx').focus()};H.onclick=open;
+const open=()=>{n=0;show();if(!D.open)D.showModal();D.querySelector('.nx').focus()};H.onclick=()=>{L='ar';open()};
 let l=0,t0=0;const tick=q=>{requestAnimationFrame(tick);if(!D.open||q-l<34)return;l=q;const s=rm?1.6:q/1000;D.querySelectorAll('canvas[data-k]').forEach(c=>Demo.draw(c,c.dataset.k,s,c.dataset.y?{floor:[.33,.4,.42],yaw:+c.dataset.y}:c.closest('.c')?{}:{floor:[.11,.23,.27]}));const a=document.getElementById('spn');if(a&&!rm){a.textContent=Math.floor(s/3)%12+1;document.getElementById('spt').textContent=30-Math.floor(s)%30}};requestAnimationFrame(tick);
-show();if(!get('p90-intro'))open();window.P90TOUR=open;
+show();if(!get('p90-intro'))open();window.P90TOUR=H.onclick;
 }
