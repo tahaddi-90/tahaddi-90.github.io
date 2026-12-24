@@ -19,7 +19,7 @@ const M=[['hknee','رفع الركبتين','ارفع ركبتك إلى مستو
 ['plank','البلانك','الكوعان تحت الكتفين، والتنفس مستمر.',[20,40,60],'اسند ركبتيك على الأرض.','sh her fl']];
 const ct=(n,q)=>q?'ثانية':n>2&&n<11?'تكرارات':'تكراراً';
 const LV=['مبتدئ','متوسط','متقدم'];S.mo={l:0,...(S.mo||{})};
-const flags=()=>{const f=new Set(S.plan?.fl||[]),p=P90T.S.p;(p?.lim||[]).forEach(x=>f.add(x));(p?.cd||[]).forEach(x=>f.add(x==='heart'?'hv':x));return f};
+const flags=()=>{const f=new Set(S.plan?.fl||[]),p=P90T.S.p;(p?.lim||[]).forEach(x=>f.add(x));(p?.cd||[]).forEach(x=>f.add(x==='heart'?'hv':x==='os'||x==='osf'?'bk':x));return f};
 const pick=()=>{const f=flags();return M.filter(m=>!m[5].split(' ').some(x=>f.has(x)))};
 const seq=l=>{const a=[{k:'w1',p:'walk',n:'إحماء',w:'امشِ في مكانك',t:60,free:1,on:0},{k:'w2',p:'hinge',n:'إحماء',w:'انحنِ من الورك ببطء',t:30,free:1,on:0}];pick().forEach((m,i)=>{const b={k:m[0],p:m[0]},n=m[3][l],d=D[m[0]].t;a.push({...b,n:(i?'التالي: ':'')+m[1]+'، '+n+' '+ct(n,m[0]==='plank'),w:i?'راحة':'استعد',t:i?(l?30:40):8,m:0});
  if(m[0]==='plank')a.push({...b,n:m[1],w:'اثبت وتنفس',t:n,m:1,on:1});else for(let r=1;r<=n;r++)a.push({...b,n:m[1]+'، '+r+' من '+n,w:m[1],t:d,free:1,on:1,q:r>1})});a.push({k:'cd',p:'ham',n:'تهدئة',w:'أطل خلف الفخذ وتنفس',t:30,m:1});return a};
