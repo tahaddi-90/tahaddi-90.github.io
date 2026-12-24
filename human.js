@@ -14,7 +14,7 @@ for(const p of D.child?.P||[]){p.fl=[-.55,.06,.13];p.fr=[-.55,.06,-.13]}
 if(D.climber)D.climber.kp=[1,.3,0];
 let G=null;
 let Q=R,LS=[];
-async function load(){const q=await fetch('human.bin?v=27');if(!q.ok)throw Error('human '+q.status);const a=await new Response(q.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),l=new DataView(a).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(a,4,l))),n=h.n;let o=4+l;const T=(C,k)=>{const b=k*C.BYTES_PER_ELEMENT,v=new C(a.slice(o,o+b));o+=b;return v};
+async function load(){const q=await fetch('human.bin?v=28');if(!q.ok)throw Error('human '+q.status);const a=await new Response(q.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),l=new DataView(a).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(a,4,l))),n=h.n;let o=4+l;const T=(C,k)=>{const b=k*C.BYTES_PER_ELEMENT,v=new C(a.slice(o,o+b));o+=b;return v};
  const P=Float32Array.from(T(Int16Array,3*n),v=>v/16000),I=T(Uint16Array,h.t),N=Float32Array.from(T(Int8Array,3*n),v=>v/127),BI=T(Uint8Array,4*n),BW=Float32Array.from(T(Uint8Array,4*n),v=>v/255),A=T(Uint8Array,n),K=T(Uint8Array,n),O=new Float32Array(2*n);for(let i=0;i<n;i++){O[2*i]=A[i]/255;O[2*i+1]=K[i]}
  Q=h.Q;LS=h.LS;MG=h.m;G={n,P,I,N,BI,BW,O,M:h.m.map(()=>Float32Array.from(T(Uint8Array,n),v=>v/255)),hl:h.hl,eye:h.eye,nip:h.nip}}
 let MG=[];
