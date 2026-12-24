@@ -102,7 +102,16 @@ const PH=[
 {n:'التكيف والأساس',en:'Adaptation & Foundation',a:1,b:30,g:'إتقان الحركات، وتعويد العضلات والأوتار على الحمل، وتثبيت العادة.',v:'من مجموعتين إلى أربع لكل تمرين حسب مستواك، والأسبوع الرابع أخف.',e:'تترك 3 تكرارات احتياطاً أو أكثر في أغلب الأسابيع.',q:'تقنية، تحمل عضلي، ثبات الجذع',x:'تحسن سريع في التناسق والقوة، ومعظمه من تعلّم الجهاز العصبي للحركة.',p:'تنتقل للأصعب بعد حصتين تصل فيهما أعلى العدد بتقنية سليمة.'},
 {n:'التطوير والحمل المتدرج',en:'Development & Progressive Overload',a:31,b:60,g:'رفع الحجم الأسبوعي خطوة بعد خطوة لبناء العضلات والقوة.',v:'أعلى حجم في البرنامج في أسبوع الذروة، ثم أسبوع أخف.',e:'تترك تكرارين احتياطاً تقريباً، وأقل في أسبوع الذروة.',q:'قوة، بناء عضلي، تحمل',x:'قوة أوضح، وبداية نمو عضلي عند من يأكل بروتيناً كافياً.',p:'زد تكراراً كل حصة، ثم ارفع الصعوبة.'},
 {n:'الأداء والتثبيت',en:'Performance & Consolidation',a:61,b:90,g:'حركات أصعب وعدد أقل لتحويل البناء إلى قوة، ثم تثبيت النتيجة وقياسها.',v:'مجموعات أقل من ذروة المرحلة الثانية، مع مقاومة أعلى، ثم أسبوع خفيف قبل الاختبار الأخير.',e:'الأعلى في البرنامج: تكرار إلى تكرارين احتياطاً.',q:'قوة قصوى، سرعة أداء، لياقة',x:'أعلى مستوى قوة في البرنامج، وأرقام تقارنها باليوم الأول.',p:'الصعوبة قبل العدد.'}];
-const phase=n=>n<31?0:n<61?1:2;
+PH.forEach((p,i)=>{p.k=i;p.dl=0});
+// longer challenges are made of the same 30-day waves. k: kind of wave, dl: one level up in sets, work time and effort
+const V2=[{v:'الحجم يرتفع أسبوعاً بعد أسبوع، والأسبوع الرابع أخف.',e:'تترك 3 تكرارات احتياطاً تقريباً.',q:'تحمل عضلي، ثبات، تقنية',x:'قاعدة أقوى تتحمل الحمل القادم.',p:'تنتقل للأصعب بعد حصتين تصل فيهما أعلى العدد بتقنية سليمة.'},
+{v:'أعلى حجم في هذه الموجة في أسبوع الذروة، ثم أسبوع أخف.',e:'تترك تكرارين احتياطاً تقريباً، وأقل في أسبوع الذروة.',q:'قوة، بناء عضلي، تحمل',x:'تقدم أبطأ من البداية، وهذا طبيعي بعد أشهر من التدريب.',p:'زد تكراراً كل حصة، ثم ارفع الصعوبة.'},
+{v:'مجموعات أقل من موجة الحجم، مع مقاومة أعلى.',e:'تكرار إلى تكرارين احتياطاً.',q:'قوة، سرعة أداء، لياقة',x:'حركات أصعب بنفس التقنية.',p:'الصعوبة قبل العدد.'}];
+const BL=[null,[[0,1,'العودة والبناء','Re-entry & Build','ترجع للحمل بسرعة، وتكمل من المستوى الذي وصلت إليه.'],[0,2,'قوة الأساس','Strength Base','تثبيت حركات أصعب من التي أنهيت بها التحدي السابق.'],[1,0,'رفع القدرة','Work Capacity','مجموعات ووقت عمل أعلى من قبل، بشدة متوسطة.'],[1,1,'الحمل المتدرج','Progressive Overload','رفع الحجم الأسبوعي لبناء العضلات.'],[1,2,'القوة','Strength','تحويل البناء إلى قوة بمقاومة أعلى وعدد أقل.'],[1,2,'الأداء والتثبيت','Performance & Consolidation','تثبيت النتيجة وقياسها في اليوم 180.']],
+[[1,0,'قاعدة جديدة','New Base','تجهيز الجسم لأطول تحدٍ.'],[1,1,'بناء 1','Build 1','رفع الحجم خطوة بعد خطوة.'],[1,2,'قوة 1','Strength 1','مقاومة أعلى وعدد أقل، ثم قياس في اليوم 90.'],[1,0,'رفع القدرة','Work Capacity','تحمل أعلى وراحة للمفاصل من المقاومة العالية.'],[1,1,'بناء 2','Build 2','موجة حجم ثانية بحركات أصعب.'],[1,2,'قوة 2','Strength 2','قوة أعلى من الموجة الأولى، ثم قياس في اليوم 180.'],[1,1,'بناء 3','Build 3','آخر موجة حجم في التحدي.'],[1,2,'قوة 3','Strength 3','أصعب حركات وصلت إليها.'],[1,2,'الأداء والتثبيت','Performance & Consolidation','تثبيت النتيجة وقياسها في اليوم 270.']]];
+const P0=PH.slice(),CKS=[[1,30,60,90],[1,60,120,180],[1,90,180,270]];let CK=CKS[0];
+const use=s=>{CK=CKS[s]||CKS[0];PH.splice(0,PH.length,...(BL[s]?BL[s].map(([dl,k,n,en,g],i)=>({...V2[k],n,en,g,k,dl,a:i*30+1,b:i*30+30})):P0));return{n:PH.length*30,ck:CK}};
+const phase=n=>Math.max(0,Math.min(PH.length-1,Math.floor((n-1)/30)));
 // weeks inside a phase: 1 entry, 2 build, 3 peak, 4 lighter; the last two days are for tests. Sets per exercise and reps kept in reserve, for each level
 const WKN=['دخول','زيادة','ذروة','تخفيف واختبار'],LV=[
 {f:3,s:[[2,2,3,2],[2,3,3,2],[3,3,3,2]],r:[[4,3,3,4],[3,3,2,4],[3,2,2,4]]},
@@ -125,10 +134,10 @@ function gate(p){const c=p.cd||[],s=p.sx||[],ok=!!p.ok;
 // ---------- periodisation ----------
 // work and rest seconds in the three phases for each level. Load rises in waves: entry, build, peak, lighter week, tests on days 1, 30, 60 and 90
 const IV=[[[30,30],[35,25],[40,20]],[[35,25],[40,20],[45,15]],[[40,20],[45,15],[50,10]]],lvl=p=>Math.max(0,(p.exp||0)-1);
-function step(p,day){const L=lvl(p),ph=phase(day),b=IV[L][ph],dd=day-PH[ph].a,wk=Math.min(4,Math.floor(dd/7)+1),g=gate(p),slow=p.goal==='str'||p.age>=65||g.cap;return{ph,wk,no:ph*4+wk,w:b[0]+(wk===3?5:0),r:slow?Math.max(30,b[1]):b[1],sets:LV[L].s[ph][wk-1],rir:LV[L].r[ph][wk-1],tempo:TP[ph],tp:wk===4,pk:wk===3,test:dd>=28}}
-const weekOf=no=>{const ph=Math.floor((no-1)/4),w=(no-1)%4,a=PH[ph].a+w*7;return{ph,w,a,b:w===3?PH[ph].b:a+6,name:WKN[w],goal:[PH[ph].g,'',''][0],rec:REC[w],po:PO[w],ql:QL[ph][w]}};
+function step(p,day){const L0=lvl(p),ph=phase(day),{k,dl}=PH[ph],L=Math.min(2,L0+dl),b=IV[L][k],dd=day-PH[ph].a,wk=Math.min(4,Math.floor(dd/7)+1),g=gate(p),slow=p.goal==='str'||p.age>=65||g.cap;return{ph,wk,no:ph*4+wk,w:b[0]+(wk===3?5:0),r:slow?Math.max(30,b[1]):b[1],sets:LV[L].s[k][wk-1]+(dl&&L0===2&&wk<3?1:0),rir:LV[L].r[k][wk-1],tempo:TP[k],tt:CK.includes(PH[ph].b),tp:wk===4,pk:wk===3,test:dd>=28}}
+const weekOf=no=>{const ph=Math.floor((no-1)/4),w=(no-1)%4,a=PH[ph].a+w*7,t=w<3||CK.includes(PH[ph].b);return{ph,w,a,b:w===3?PH[ph].b:a+6,name:t?WKN[w]:'تخفيف',goal:PH[ph].g,rec:t?REC[w]:'امشِ وتحرك بلطف، ونم جيداً، وادخل المرحلة القادمة مرتاحاً.',po:PO[w],ql:t?QL[PH[ph].k][w]:'الاستشفاء'}};
 // what each day is for: training, tests, active rest or full rest. The last rest day before a session week restarts is a full rest
-function kind(p,day,wd){const d=(p.d||[]);if([1,30,60,90].includes(day))return d.includes(wd)?'tt':'test';if(d.includes(wd))return'tr';const off=[0,1,2,3,4,5,6].filter(x=>!d.includes(x)),full=off.includes(5)?5:off.at(-1);return wd===full?'full':'act'}
+function kind(p,day,wd){const d=(p.d||[]);if(CK.includes(day))return d.includes(wd)?'tt':'test';if(d.includes(wd))return'tr';const off=[0,1,2,3,4,5,6].filter(x=>!d.includes(x)),full=off.includes(5)?5:off.at(-1);return wd===full?'full':'act'}
 // ---------- building a session ----------
 const avoid=p=>{const a=new Set(p.lim||[]);if((p.cd||[]).includes('her'))a.add('her');return a};
 function ladder(slot,p){const a=avoid(p);if(a.has('her')&&/core/.test(slot))return null;const o=L[slot];if(!o)return null;
@@ -150,11 +159,11 @@ function cycle(p){const n=p.time>=30?6:p.time>=20?5:3,d=(p.d||[]).length||3,fit=
 const NM=['أ','ب','ج'],TL={squat:'الحصة أ: سكوات ودفع وسحب',hinge:'الحصة ب: ورك ودفع وثبات',cardio:'الحصة ج: لياقة وجذع وتوازن',full:'الحصة ج: الجسم كله وجذع وثبات'};
 function session(S,day,o={}){const p=S.p,cy=cycle(p),ix=(S.n||0)%cy.length,want=cy[ix],ph=phase(day),g=gate(p),used=new Set(),sp=step(p,day),it=[],skip=new Set(o.skip||[]),pp={...p,lim:[...(p.lim||[]),...skip]};
  for(const w of want){let sl=null,ld=null;for(const c of[w,...(FB[w]||[])]){if(used.has(c))continue;const q=ladder(c,pp);if(q){sl=c;ld=q;break}}if(!ld)continue;used.add(sl);
-  const st=S.s?.[ld.id],i=Math.max(0,Math.min(ld.s.length-1,st?st.i:first(ld.s.length,p))),[k,l]=ld.s[i],[lo0,hi0,sec]=range(k,sl,p,ph),sd=sided(k,l),set=S.set||{},ww=Math.max(15,sp.w+(set.w||0)),eff=sd?Math.max(15,Math.round(ww*2/15)*5):ww,hi=sl==='cardio'?eff:Math.min(hi0,sec?eff:Math.max(4,Math.floor(eff/((sp.tempo[0]+sp.tempo[1]+sp.tempo[2])*.95)))),lo=sl==='cardio'?eff-10:Math.min(lo0,Math.max(3,hi-(sec?5:2)));let t=sl==='cardio'?eff:Math.max(lo,Math.min(hi,st?st.t:lo));
+  const st=S.s?.[ld.id],i=Math.max(0,Math.min(ld.s.length-1,st?st.i:first(ld.s.length,p))),[k,l]=ld.s[i],[lo0,hi0,sec]=range(k,sl,p,PH[ph].k),sd=sided(k,l),set=S.set||{},ww=Math.max(15,sp.w+(set.w||0)),eff=sd?Math.max(15,Math.round(ww*2/15)*5):ww,hi=sl==='cardio'?eff:Math.min(hi0,sec?eff:Math.max(4,Math.floor(eff/((sp.tempo[0]+sp.tempo[1]+sp.tempo[2])*.95)))),lo=sl==='cardio'?eff-10:Math.min(lo0,Math.max(3,hi-(sec?5:2)));let t=sl==='cardio'?eff:Math.max(lo,Math.min(hi,st?st.t:lo));
   if(o.light)t=Math.max(sec?10:3,Math.round(t*.75));const wk=sd?eff*2+4:ww,rs=Math.max(5,sp.r+(set.r||0));
   it.push({slot:sl,id:ld.id,k,l,i,len:ld.s.length,lo,hi,t,sec:!!sec,sd,w:wk,eff,rest:rs,txt:E[k].l[l],q:ld.q,sub:sl!==w})}
  const T=p.time*60,warm=T>=1800?150:T>=1200?90:60,cool=T>=1800?120:T>=1200?60:0,one=it.reduce((a,x)=>a+x.w+x.rest,0)||1;let R=Math.floor((T-warm-cool+45)/(63*(it.length||1)));while(R>2&&warm+cool+one*R>T*1.35)R--;R=Math.max(2,Math.min(sp.sets,sp.pk&&warm+cool+one*(R+1)<=T*1.35?R+1:R));
- const why=[];if(sp.tp)why.push('أسبوع خفيف: مجموعات أقل بنفس التقنية، ليتعافى جسمك قبل الاختبار.');if(sp.pk)why.push('أسبوع الذروة: أعلى حجم في هذه المرحلة.');if(o.light&&R>1){R--;why.push('حصة أخف: مجموعة أقل وعدد أقل.')}
+ const why=[];if(sp.tp)why.push('أسبوع خفيف: مجموعات أقل بنفس التقنية، ليتعافى جسمك'+(sp.tt?' قبل الاختبار.':' قبل المرحلة القادمة.'));if(sp.pk)why.push('أسبوع الذروة: أعلى حجم في هذه المرحلة.');if(o.light&&R>1){R--;why.push('حصة أخف: مجموعة أقل وعدد أقل.')}
  const rir=Math.max(sp.rir,g.cap?3:0)+(o.light?1:0);
  return{ix,name:NM[want[0]==='squat'?0:want[0]==='hinge'?1:2],title:TL[want[0]],it,R,warm,cool,rir,ph,why,sp,sec:warm+cool+one*R-(it.at(-1)?.rest||0),light:!!o.light}}
 const WU=['walk','hinge','chest','reach','onel'],CD=['walk','ham','hip','chest','calfw'],TAG={chest:'',ham:'fl',calfw:''};
@@ -176,5 +185,5 @@ function progress(S,x,e,pain,light){S.s??={};const out=[];for(const v of x){cons
 // signs of poor recovery in the last four sessions: maximal effort, tired before starting, or falling well short of target
 function fatigue(logs){const l=logs.filter(x=>x.v===2&&!x.lt).slice(-4);if(l.length<4)return 0;return l.filter(x=>x.e>=5||x.f||(x.x||[]).some(v=>v.r.length&&v.r.reduce((a,b)=>a+b,0)/v.r.length<v.t*.75)).length}
 const back=(S,days)=>{if(days<14)return 0;for(const k in S.s||{}){S.s[k].i=Math.max(0,S.s[k].i-1);S.s[k].t=0;S.s[k].up=0}return 1};
-window.P90E={PH3:1,LV,weekOf,kind,TP,WKN,md,step,lvl,E,M,CAT,SAFE,EQ,L,SN,GR,PH,phase,gate,ladder,cycle,session,parts,volume,progress,fatigue,back,sided,range};
+window.P90E={PH3:1,use,LV,weekOf,kind,TP,WKN,md,step,lvl,E,M,CAT,SAFE,EQ,L,SN,GR,PH,phase,gate,ladder,cycle,session,parts,volume,progress,fatigue,back,sided,range};
 }
