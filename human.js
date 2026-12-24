@@ -14,7 +14,7 @@ for(const p of D.child?.P||[]){p.fl=[-.55,.06,.13];p.fr=[-.55,.06,-.13]}
 if(D.climber)D.climber.kp=[1,.3,0];
 let G=null;
 let Q=R,LS=[];
-async function load(){const q=await fetch('human.bin?v=30');if(!q.ok)throw Error('human '+q.status);const a=await new Response(q.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),l=new DataView(a).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(a,4,l))),n=h.n;let o=4+l;const T=(C,k)=>{const b=k*C.BYTES_PER_ELEMENT,v=new C(a.slice(o,o+b));o+=b;return v};
+async function load(){const q=await fetch('human.bin');if(!q.ok)throw Error('human '+q.status);const a=await new Response(q.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),l=new DataView(a).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(a,4,l))),n=h.n;let o=4+l;const T=(C,k)=>{const b=k*C.BYTES_PER_ELEMENT,v=new C(a.slice(o,o+b));o+=b;return v};
  const P=Float32Array.from(T(Int16Array,3*n),v=>v/16000),I=T(Uint16Array,h.t),N=Float32Array.from(T(Int8Array,3*n),v=>v/127),BI=T(Uint8Array,4*n),BW=Float32Array.from(T(Uint8Array,4*n),v=>v/255),A=T(Uint8Array,n),K=T(Uint8Array,n),O=new Float32Array(2*n);for(let i=0;i<n;i++){O[2*i]=A[i]/255;O[2*i+1]=K[i]}
  Q=h.Q;LS=h.LS;MG=h.m;G={n,P,I,N,BI,BW,O,M:h.m.map(()=>Float32Array.from(T(Uint8Array,n),v=>v/255)),hl:h.hl,eye:h.eye,nip:h.nip}}
 let MG=[];
@@ -63,12 +63,12 @@ const ptr=(i,b,n)=>{g.bindBuffer(g.ARRAY_BUFFER,b);g.enableVertexAttribArray(i);
 const act=k=>{if(!acts[k]){const[a,b]=(A[k]||'|').split('|').map(x=>x.split(' ').filter(Boolean)),v=new Float32Array(G.n);G.M.forEach((m,j)=>{const w=a.includes(MG[j])?1:b.includes(MG[j])?.45:0;if(w)for(let i=0;i<v.length;i++)v[i]=Math.max(v[i],m[i]*w)});acts[k]=vb(v)}return acts[k]};
 const on=()=>window.ANA&&ANA.ready,hl=()=>on()?(Demo.skin&&ANA.man?ANA.man.hl:ANA.H.hl):G.hl;
 // pose
-function pose(d,t){const q=d.seq||[0,1],n=q.length,f=((t/d.t)%1+1)%1*n,i=Math.floor(f),u=clamp((f-i-.12)/.76),e=u*u*(3-2*u),a=d.P[q[i]],b=d.P[q[(i+1)%n]],o={},Z=[0,0,1];for(const k of['H','S','hl','hr','fl','fr'])o[k]=mix(a[k],b[k],e);const df=(k,z)=>mix(a[k]||z,b[k]||z,e);o.sz=nor(df('sz',Z));o.hz=nor(df('hz',Z));const hd=p=>p.hd||add(p.S,nor(sub(p.S,p.H)),.27),md=p=>p.M||mix(p.H,p.S,.5);o.hd=mix(hd(a),hd(b),e);o.M=mix(md(a),md(b),e);o.toe=a.toe;return o}
+function pose(d,t){const q=d.seq||[0,1],n=q.length,f=((t/d.t)%1+1)%1*n,i=Math.floor(f),u=clamp((f-i-.12)/.76),e=u*u*(3-2*u),a=d.P[q[i]],b=d.P[q[(i+1)%n]],o={},Z=[0,0,1];for(const k of['H','S','hl','hr','fl','fr'])o[k]=mix(a[k],b[k],e);const df=(k,z)=>mix(a[k]||z,b[k]||z,e);o.sz=nor(df('sz',Z));o.nz=a.nz||b.nz?nor(mix(a.nz||a.sz||Z,b.nz||b.sz||Z,e)):o.sz;o.hz=nor(df('hz',Z));const hd=p=>p.hd||add(p.S,nor(sub(p.S,p.H)),.27),md=p=>p.M||mix(p.H,p.S,.5);o.hd=mix(hd(a),hd(b),e);o.M=mix(md(a),md(b),e);o.toe=a.toe;return o}
 function ik(a,b,l1,l2,pole){let d=sub(b,a),n=len(d);const u=nor(d),m=l1+l2-.002;n=clamp(n,.05,m);b=add(a,u,n);const c=(l1*l1-l2*l2+n*n)/(2*n),h=Math.sqrt(Math.max(0,l1*l1-c*c)),p=orth(pole,u);return{j:add(add(a,u,c),p,h),e:b,f1:add(mul(p,Math.max(c,.02)),u,-h),f2:add(mul(p,Math.max(n-c,.02)),u,h)}}
 const TUCK=/^(push|pike|close|plank|climber|walkout)$/,GRIP=/^(squat|press|tri|row|fpress|pover|curl|march|thr|towel|bpress|bohp|btri|bsquat|brow|bapart|bcurl|bthr)$/;
 const low=(a,b,l1,l2,p,z)=>{let r;for(const t of[0,.25,.5,.75,1]){r=ik(a,b,l1,l2,mix(nor(p),[0,.35,z],t));if(r.j[1]>.045)break}return r};
 function frames(key,o){const d=D[key],J=[],flip=p=>[p[0],p[1],-p[2]],ep=d.ep||[-1,-.3,.2],kp=d.kp||[1,0,0],sp=(a,b,l)=>{const s=sub(b,a);return F(a,s,cross(nor(s),l))};
- J[0]={...sp(o.H,o.M,o.hz)};J[1]=F(o.M,sub(o.S,o.H),cross(nor(sub(o.S,o.H)),nor(add(o.sz,o.hz))));J[2]=F(o.S,sub(o.S,o.M),cross(nor(sub(o.S,o.M)),o.sz));J[3]=F(o.S,sub(o.hd,o.S),cross(nor(sub(o.hd,o.S)),o.sz));
+ J[0]={...sp(o.H,o.M,o.hz)};J[1]=F(o.M,sub(o.S,o.H),cross(nor(sub(o.S,o.H)),nor(add(o.sz,o.hz))));J[2]=F(o.S,sub(o.S,o.M),cross(nor(sub(o.S,o.M)),o.sz));J[3]=F(o.S,sub(o.hd,o.S),cross(nor(sub(o.hd,o.S)),o.nz));
  const grip=[];
  [1,-1].forEach((z,q)=>{const sh=add(o.S,o.sz,.18*z),hp=add(o.H,o.hz,.1*z),b=4+8*q;let w=z>0?o.hl:o.hr,a;
   if(key==='side'&&z<0){const e=[sh[0],.05,0];a={j:e,e:[sh[0],.05,.27],f1:[0,0,-1],f2:[0,1,0]}}else a=low(sh,w,.3,.27,z>0?(d.epl||ep):key==='side'?[0,0,1]:flip(ep),z);
