@@ -65,3 +65,5 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pg').hidden)shut()});
 {const set=localStorage.setItem.bind(localStorage);let last='';setInterval(()=>{if(!N.on)return;const o=all(),k=JSON.stringify([o.tr?.p?.d,Object.keys(o.log||{}).length,o.plan?.main?.start,o.fx?.plan?.k]);if(last&&k!==last)plan();last=k},4000)}
 window.P90APP={more,page,shut,back,list,toast,PG,esc,plan,read};
 }
+// web page only: if the browser kept an old copy, load the new one once
+(()=>{const v=document.querySelector('script[src*="?v="]')?.src.split('?v=')[1];if(!v||!/^https?:$/.test(location.protocol)||window.Capacitor?.isNativePlatform?.())return;const ck=()=>fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const n=t.match(/\?v=(\d+)/)?.[1];if(n&&+n>+v&&sessionStorage['p90-nv']!==n&&!window.P90T?.busy()){sessionStorage['p90-nv']=n;location.replace(location.pathname+'?v='+n+location.hash)}}).catch(()=>{});ck();document.addEventListener('visibilitychange',()=>document.hidden||ck())})();
