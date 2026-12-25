@@ -192,17 +192,36 @@ i_leg|flex|CE|rect psoa ilia|obl rf|ffl lat trva
 i_ccr|flex|CE|rect|obl|trva lat
 i_pal|anti|HH|obl trva|rect dA tri|gmed gmax
 i_wood|twist|CE|obl|rect serr rotl lat|gmax quad
+pk_kn|iso|HH|rect trva|obl+|gmax serr dA
+pk_hi|iso|HH|rect trva|obl+ serr|gmax quad dA tri
+pk_ll|iso|HH|rect trva|obl lat|gmax quad serr dA
+pk_br|iso|CHHE|rect trva|quad obl+|flx+ serr dA
+pk_sk|iso|HH|obl ql|gmed|trva dL ere
+pk_sh|iso|EC|obl ql|gmed gmin|trva dL gmax ere
+pk_sl|iso|CE|obl ql gmed|gmin tfl|trva dL gmax ere
+pk_st|twist|CE|obl|ql gmed serr|trva dL rect ere
+pk_cx|iso|CECE|obl rect|psoa ilia serr|trva dA tri quad
+pk_ak|iso|CECE|rect obl|serr dA|trva ham tri gmed
+pk_ks|iso|CECE|obl rect|psoa ilia tfl|trva serr dA quad
+pk_cm|iso|CCEE|rect obl tri|pecS dA serr|trva gmax quad
+pk_rc|iso|CECE|rect obl|dA serr|trva gmax tri trA
+pk_lu|iso|CECE|rect gmax|obl ham|trva serr quad
+pk_jk|iso|CE|rect trva|gmed addL addM|obl serr dA
+pk_hd|iso|CECE|obl|rect ql|trva serr dA
+pk_sw|iso|CE|rect trva|obl lat serr|dA gmax quad
+pk_dp|iso|CE|rect trva|serr dA trA|obl ham gasM
+pk_bl|iso|CECE|rect obl gmax|dA ham serr|trva ere quad
 i_abw|iso|EC|rect|obl lat serr|tri gmax trva`.split('\n').forEach(l=>{const[k,f,h,a,b,c]=l.split('|');X[k]=[f,h,a,b,c,0,0]});
 X.tandem=['bal','HH','ta tp fib','calf gmed foot','core quad',0,'onel'];X.onel[0]='bal';
 // one side works: 1 is the figure's left
 Object.assign(SD,{m_teep:[-1,.3],m_kn:[-1,.3],m_ck:[1,.3],m_rk:[-1,.3],k_swing:[-1,.15],k_side:[-1,.2],k_crane:[-1,.25],c_h1:[-1,.1],f_hop:[-1,.1],c_er:[-1,.1],c_star:[-1,.25],c_turn:[-1,.25],h_cat:[-1,.25],h_down:[-1,.4],x_pad:[-1,.2],x_bo1:[-1,.2],x_rdl1:[-1,.15],x_air:[-1,.2],x_sq1:[-1,.15],x_clk:[-1,.2],x_per:[-1,.3],x_thr:[-1,.3],x_kbp:[-1,.3],x_lh:[-1,.4],x_fh:[-1,.25],x_ll:[-1,.4],x_kjp:[-1,.1],x_sjp:[-1,.1],x_bw:[-1,.15],h_slide:[-1,.1],i_bulg:[1,.3],i_wlu:[1,.4],i_step:[1,.35],i_cabk:[-1,.1],i_cabl:[-1,.1],i_pre:[-1,.05],i_kbc:[-1,.4],s_jab:[1,.2],s_crs:[-1,.2],s_hok:[1,.2],s_upc:[-1,.2],s_elb:[-1,.2]});
 // ---------- the same exercise listed in two sections: shown once, and still used by both ----------
-const DU='p.bridge c.bridge|i.dro p.row|i.flp p.fpress m.fpress|i.dbc p.curl|i.ovh p.tri|i.gsq p.gob m.squat|m.rdl p.rdl|i.pov p.pov m.pover|m.w p.w c.wup|p.pike m.pike|m.wall c.wall|p.thor c.thor|f.shx c.shx|f.neck c.lat|f.fly c.fly|p.hip c.hipf|p.calfs c.calf|p.hop c.hop|p.strc c.step|p.land c.land|p.one c.h1|m.hinge c.hinge|m.sitst c.sit|m.bkick c.kick|m.brow c.row|m.onel c.onel|m.tandem c.tan|i.far p.carry|p.ham i.ham c.hand|i.thr m.thr|i.rd1 c.prd|p.wcf c.wrF|p.wce c.wrE|p.rot c.pron|m.reach p.squat|m.march c.march|p.side c.side|c.grip m.towel'.split('|').map(s=>s.split(' ')),by=P90LI.by,ALT={};
+const DU='p.bridge c.bridge|i.dro p.row|i.flp p.fpress m.fpress|i.dbc p.curl|i.ovh p.tri|i.gsq p.gob m.squat|m.rdl p.rdl|i.pov p.pov m.pover|m.w p.w c.wup|p.pike m.pike|m.wall c.wall|p.thor c.thor|f.shx c.shx|f.neck c.lat|f.fly c.fly|p.hip c.hipf|p.calfs c.calf|p.hop c.hop|p.strc c.step|p.land c.land|p.one c.h1|m.hinge c.hinge|m.sitst c.sit|m.bkick c.kick|m.brow c.row|m.onel c.onel|m.tandem c.tan|i.far p.carry|p.ham i.ham c.hand|i.thr m.thr|i.rd1 c.prd|p.wcf c.wrF|p.wce c.wrE|p.rot c.pron|m.reach p.squat|m.march c.march|p.side c.side|m.rplank p.plre|m.side p.plsd|c.ptp p.pltp|c.grip m.towel'.split('|').map(s=>s.split(' ')),by=P90LI.by,ALT={};
 for(const[a,...r]of DU){const o=by(a);if(!o)continue;o.sps=[o.sp];o.also=[];for(const b of r){const q=by(b);if(!q)continue;q.dup=a;o.also.push(b);if(!o.sps.includes(q.sp))o.sps.push(q.sp);ALT[b]=a}}
 for(const[t,l]of Object.entries({kick:'p.stance p.jab p.teep p.knee p.check p.round p.slip p.weave p.rope',mt:'p.jab p.rope p.slip p.sol',box:'p.stance p.shuf i.fac',kar:'p.jab p.teep p.round p.crane',tkd:'p.round p.teep m.onel',run:'p.strc p.one p.sol p.tib p.hop p.bridge i.stp c.psq m.stepj',ten:'p.wce p.rot c.er c.plh p.lunge i.woo',gymn:'p.hang i.pul i.chi i.dip i.hlr c.ptp p.pike',cross:'p.rope i.thr i.kbs i.cle i.far i.pul',wre:'i.pul i.far p.fing c.iso',jud:'i.far c.psq',bjj:'p.bridge p.hang p.sprawl',kf:'p.horse c.par'}))for(const k of l.split(' ')){const o=by(k);o.sps??=[o.sp];if(!o.sps.includes(t))o.sps.push(t)}
 for(const k of['i.cle','i.pup','i.kbs','i.kbc'])by(k).q='pow';
 // ---------- corrected names and levels ----------
-const NM={'i.lex':'تمديد الركبة على الجهاز','i.dl':'الرفعة الميتة بالبار (ديدلفت)','i.sum':'الرفعة الميتة سومو','i.fra':'رفع أمامي بالدمبل','i.lat':'رفع جانبي بالدمبل','i.cla':'رفع جانبي بالكيبل','i.rev':'رفع خلفي منحنياً','m.pover':'بول أوفر على الأرض','p.pov':'بول أوفر','i.stp':'صعود على صندوق بالدمبل','p.bug':'الحشرة الميتة','c.tuck':'سحب الذقن للداخل','c.er':'الدوران الخارجي بالإلاستيك','p.twist':'عصر المنشفة','c.grip':'شد المنشفة بثبات','c.side':'رفع الرجل جانباً واقفاً'},LF={'m.close':1,'m.pike':1,'p.pike':1,'m.rplank':1,'m.walkout':1,'m.split':0,'m.side':0,'i.lpd':0,'p.arch':0,'p.horse':0,'c.slid':1,'c.down':1,'c.land':1,'p.weave':1,'p.sup':1,'p.lunge':1,'p.jack':1,'m.thr':1,'m.bthr':1,'c.hop':2,'i.row':1};
+const NM={'i.lex':'تمديد الركبة على الجهاز','i.dl':'الرفعة الميتة بالبار (ديدلفت)','i.sum':'الرفعة الميتة سومو','i.fra':'رفع أمامي بالدمبل','i.lat':'رفع جانبي بالدمبل','i.cla':'رفع جانبي بالكيبل','i.rev':'رفع خلفي منحنياً','m.pover':'بول أوفر على الأرض','p.pov':'بول أوفر','i.stp':'صعود على صندوق بالدمبل','p.bug':'الحشرة الميتة','c.tuck':'سحب الذقن للداخل','c.er':'الدوران الخارجي بالإلاستيك','p.twist':'عصر المنشفة','c.grip':'شد المنشفة بثبات','c.side':'رفع الرجل جانباً واقفاً'},LF={'p.plhi':0,'p.plhd':1,'m.close':1,'m.pike':1,'p.pike':1,'m.rplank':1,'m.walkout':1,'m.split':0,'m.side':0,'i.lpd':0,'p.arch':0,'p.horse':0,'c.slid':1,'c.down':1,'c.land':1,'p.weave':1,'p.sup':1,'p.lunge':1,'p.jack':1,'m.thr':1,'m.bthr':1,'c.hop':2,'i.row':1};
 for(const o of L){if(NM[o.id]){o.n=NM[o.id];if(XF[o.id])XF[o.id].n=o.n;if(XF['x.'+o.id])XF['x.'+o.id].n=o.n;if(P90E.E['x.'+o.id])P90E.E['x.'+o.id].n=o.n}if(LF[o.id]!=null)o.lv=LF[o.id]}
 if(P90IR)for(const k in P90IR.E){const n=NM['i.'+k];if(n)P90IR.E[k].n=n}
 // ---------- scientific names ----------
@@ -401,6 +420,28 @@ i.abw|Ab wheel rollout
 i.far|Farmer's carry
 i.cle|Power clean
 i.kbc|Kettlebell clean
+p.plkn|Knee plank
+p.plhi|High plank
+p.plbr|Bear plank hold
+p.plre|Reverse plank
+p.pllg|Long-lever plank
+p.plsk|Side plank on knees
+p.plsd|Side plank
+p.plsh|Side plank hip dip
+p.plst|Side plank thread-through
+p.plsl|Side plank with leg raise
+p.pltp|Plank shoulder tap
+p.plcx|Cross-body mountain climber
+p.plak|Plank to opposite ankle touch
+p.plks|Forearm plank knee to elbow (spider plank)
+p.plcm|Plank up-down (commando plank)
+p.plrc|Plank arm reach
+p.pllu|Plank leg lift
+p.plhd|Plank hip twist
+p.pljk|Plank jack
+p.pldp|Dolphin plank
+p.plsw|Body saw plank
+p.plbl|Two-point plank (arm and leg)
 i.thr|Dumbbell thruster`.split('\n').forEach(l=>{const i=l.indexOf('|');EN[l.slice(0,i)]=l.slice(i+1)});
 for(const o of L){const c=o.dup||o.id;o.en=EN[o.id]||EN[c]||(o.src==='main'||c.startsWith('m.')?P90E.M[c.slice(2)]?.[0]:'')||''}
 // ---------- easier to harder, inside one movement ----------
@@ -446,15 +487,19 @@ i.cbc i.pre
 i.dbc p.ham
 p.wcf p.twist p.fing
 p.wce p.rot
-p.bug m.bird p.plank p.hollow i.abw
-m.side c.ptp p.climb
+p.plkn p.plhi p.plank p.hollow p.pllg p.plsw i.abw
+p.bug m.bird p.plbr
+p.plsk m.side p.plsh p.plst p.plsl
+p.plrc c.ptp p.plcm p.plbl
+p.pllu p.pldp
+p.plhd p.plks p.plcx p.plak
 i.pal i.woo
 i.ccr i.hlr
 m.march i.far
 m.bthr i.thr i.kbc i.cle
 c.walk m.walk m.stepj p.jack p.rope
 p.askip p.sprnt
-m.walkout p.climb p.sprawl
+m.walkout p.climb p.pljk p.sprawl
 p.land c.pfh c.plh c.pqt
 p.fast p.land
 m.tandem c.ptw c.pbk
@@ -510,11 +555,13 @@ const SP={};`نم على ظهرك، الركبتان مثنيتان والقدم
 نم على ظهرك والرجلان ممدودتان.|slr qset saq g_hol h_slide ham aham
 نم على ظهرك على الأرض، الركبتان مثنيتان والوزن فوق صدرك.|fpress pover
 نم على بطنك والوجه للأسفل.|w g_arc
-استند على يديك وركبتيك، والظهر مستقيم.|bird bdog cat thor
+استند على يديك وركبتيك، والظهر مستقيم.|bird bdog cat thor pk_br
 نم على جنبك والرأس مسنود.|abd
-كفّاك على الأرض تحت كتفيك، والجسم خط واحد من الرأس إلى الكعب.|push pu2 close climber mc2 g_sup x_tap w_sprl walkout
-استند على ساعديك وأصابع قدميك، والجسم خط واحد.|plank
-استند على ساعد واحد وجانب القدم، والجسم خط واحد.|side
+كفّاك على الأرض تحت كتفيك، والجسم خط واحد من الرأس إلى الكعب.|push pu2 close climber mc2 g_sup x_tap w_sprl walkout pk_hi pk_cx pk_ak pk_rc pk_jk pk_bl
+استند على ساعديك وأصابع قدميك، والجسم خط واحد.|plank pk_ll pk_ks pk_cm pk_lu pk_hd pk_sw pk_dp
+استند على ساعديك وركبتيك، والقدمان مرفوعتان.|pk_kn
+استند على ساعد واحد وركبتيك المثنيتين، والورك مرفوع.|pk_sk
+استند على ساعد واحد وجانب القدم، والجسم خط واحد.|side pk_sh pk_sl pk_st
 يداك على الأرض وحوضك عالٍ كحرف V مقلوب.|pike
 يداك على الأرض، وقدماك على الحائط، وظهرك مستقيم.|g_wall
 يداك على الأرض خلفك والجسم مرفوع ووجهك للأعلى.|rplank

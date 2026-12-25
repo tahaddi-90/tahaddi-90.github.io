@@ -21,7 +21,7 @@ if(mode>1.5&&mode<2.5)P=vec3(P.x+P.y*(.28+(mode-2.)*.22),.002,P.z-P.y*(.22-(mode
 vm=N;vw=P;vr=q.xyz;vn=vec3(dot(V[0].xyz,N),dot(V[1].xyz,N),dot(V[2].xyz,N));vf=fb/20000.;vo=mm;vs=vec4(st.x,fl,id,0.);
 vec3 e=vec3(dot(V[0].xyz,P),dot(V[1].xyz,P),dot(V[2].xyz,P));float w=1.-e.z*persp;gl_Position=vec4((e.x-fit.x)*fit.z,(e.y-fit.y)*fit.w,-(e.z+lift)*.22*w,w);if(st.x<-.5)gl_Position=vec4(2.,2.,2.,0.);}`;
 const FS=`#extension GL_OES_standard_derivatives : enable
-precision highp float;varying vec3 vn,vm,vr,vw;varying vec2 vf;varying vec4 vo;varying vec4 vs;uniform float mode,cutk,calm,kind,pulse,over;uniform vec3 rimc;
+precision highp float;varying vec3 vn,vm,vr,vw;varying vec2 vf;varying vec4 vo;varying vec4 vs;uniform float mode,cutk,calm,kind,pulse,over,xr;uniform vec3 rimc;
 ${SHF}float h2(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
 float n2(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
 float h3(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
@@ -30,6 +30,8 @@ void main(){if(vo.w>.5&&(vs.y>.5&&vs.y<1.5||cutk>.5&&vr.x>0.))discard;
 if(mode>3.5){gl_FragColor=vec4((vs.z+1.)/255.,0.,0.,1.);return;}
 if(mode>2.5){gl_FragColor=vec4(1.);return;}
 if(mode>1.5){gl_FragColor=vec4(.012,.030,.040,1.)*.17;return;}
+// X-ray look: bright bones, the working ones glow
+if(xr>-.5){vec3 n=normalize(vn);if(!gl_FrontFacing)n=-n;float d=.5+.5*dot(n,normalize(vec3(-.45,.65,.62))),e=pow(1.-abs(n.z),2.),q=clamp(vs.x,0.,1.),o=mix(.45,1.,vo.x),k=n3(vr*160.);vec3 c=mix(vec3(.30,.50,.62),vec3(.93,.98,1.),d)*o*(.90+.14*k)+vec3(.35,.70,.95)*e*.55;vec3 w=mix(vec3(.95,.30,.03),vec3(1.,.66,.22),d*o)+vec3(1.,.45,.10)*e*.7;if(kind<.5)w=mix(vec3(.80,.06,.03),vec3(1.,.25,.12),d)+vec3(1.,.3,.2)*e*.5;c=mix(c,w*(.72+.38*xr),smoothstep(0.,.5,q));gl_FragColor=vec4(min(c,1.),1.);return;}
 vec3 N=normalize(vn);float X=vs.x>1.5?clamp(vs.x-2.,0.,1.):0.,A=vs.x>1.5?0.:clamp(vs.x,0.,1.),sel=step(1.5,vs.y),T=vo.z;
 float w=length(fwidth(vf))+1e-6;vec2 f=vf+.0009*(vec2(n3(vr*70.),n3(vr*70.+9.))-.5);
 float a1=1.-smoothstep(.25,.9,w*330.),a2=1.-smoothstep(.25,.9,w*1100.);float f1=n2(f*330.),f2=n2(f*1100.),f3=n2(f*120.);
@@ -71,7 +73,7 @@ if(mode>1.5&&mode<2.5)P=vec3(P.x+P.y*(.28+(mode-2.)*.22),.002,P.z-P.y*(.22-(mode
 vm=N;vw=P;vr=v.xyz/16000.;vn=vec3(dot(V[0].xyz,N),dot(V[1].xyz,N),dot(V[2].xyz,N));vo=vec4(mm.x/255.,(mm.y-128.)/127.,p.w,mm.w);
 vec3 e=vec3(dot(V[0].xyz,P),dot(V[1].xyz,P),dot(V[2].xyz,P));float w=1.-e.z*persp;gl_Position=vec4((e.x-fit.x)*fit.z,(e.y-fit.y)*fit.w,-(e.z+lift)*.22*w,w);}`;
 const FK=`#extension GL_OES_standard_derivatives : enable
-precision highp float;varying vec3 vn,vm,vr,vw;varying vec4 vo,vf;varying vec4 va;uniform float mode,pulse;uniform vec3 rimc,eye,nip;uniform vec4 VQ[3];uniform sampler2D tx,tc,tn;varying vec2 vu;
+precision highp float;varying vec3 vn,vm,vr,vw;varying vec4 vo,vf;varying vec4 va;uniform float mode,pulse,xr;uniform vec3 rimc,eye,nip;uniform vec4 VQ[3];uniform sampler2D tx,tc,tn;varying vec2 vu;
 ${SHF}float hs(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float ns(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hs(i),hs(i+vec3(1,0,0)),f.x),mix(hs(i+vec3(0,1,0)),hs(i+vec3(1,1,0)),f.x),f.y),mix(mix(hs(i+vec3(0,0,1)),hs(i+vec3(1,0,1)),f.x),mix(hs(i+vec3(0,1,1)),hs(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float h2(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
@@ -82,6 +84,8 @@ float lobe(float nh,float nl,float nv,float r){float k=r*r*.5;return gx(nh,r)*nl
 void main(){float kd=vo.w;vec3 q=vec3(vr.xy,abs(vr.z));
 if(kd<.5&&q.y>.90&&q.y<.985&&q.z<.26)discard;
 if(mode>3.5){gl_FragColor=vec4((floor(vo.z+.5)+1.)/255.,0.,0.,1.);return;}if(mode>2.5){gl_FragColor=vec4(1.);return;}if(mode>1.5){gl_FragColor=vec4(.012,.030,.040,1.)*.17;return;}
+// X-ray look: the skin is only a clear edge, and warm light comes through where the work is
+if(xr>-.5){vec3 n=normalize(vn);float z=abs(n.z),e=pow(1.-z,2.1),y=(q.y-.93)/.15,h=exp(-y*y)*(1.-smoothstep(.10,.24,q.z)),s=pow(max(0.,dot(n,normalize(vec3(-.45,.60,.66)))),18.);float cl=step(1.5,kd);if(cl>.5&&(q.y>1.031+.01*q.x||q.y<.782+.25*max(0.,q.z-.1)))discard;vec3 c=vec3(.26,.62,.88)*(e*.95+.055)+vec3(.55,.80,.95)*s*.13;float a=.10+.42*e+.30*cl;c=mix(c,vec3(.10,.20,.29)*(.55+.9*e),cl*.45)+vec3(1.,.40,.07)*h*(.10+.42*xr)*(.35+.65*z);gl_FragColor=vec4(c,a);return;}
 vec3 N=normalize(vn),b,ph=vec3(.3),rl=vec3(.5,.5,.4);float cav=1.,ow=1.,dk=1.,rf=.46,sp=1.,sk=0.,hr=0.,H=0.;float vk1=va.w,A=clamp(va.x,0.,1.),M=smoothstep(.22,.31,A),hi=smoothstep(.50,.72,A);
 vec3 rx=dFdx(vr),ry=dFdy(vr),tw=pow(abs(normalize(cross(rx,ry)+1e-9)),vec3(3.));tw/=tw.x+tw.y+tw.z;float px=length(fwidth(vr));
 vec3 t1=texture2D(tx,vr.zy*17.).rgb*tw.x+texture2D(tx,vr.xz*17.).rgb*tw.y+texture2D(tx,vr.xy*17.).rgb*tw.z,t2=texture2D(tx,vr.zy*3.1+.37).rgb*tw.x+texture2D(tx,vr.xz*3.1+.37).rgb*tw.y+texture2D(tx,vr.xy*3.1+.37).rgb*tw.z;
@@ -125,15 +129,15 @@ c+=rimc*pow(1.-nv,3.)*(.05+.42*max(0.,dot(N,l2)+.1))*o;c+=vec3(.9,.03,.015)*hi*M
 c*=.80*dk;c=clamp((c*(2.51*c+.03))/(c*(2.43*c+.59)+.14),0.,1.);gl_FragColor=vec4(pow(c,vec3(1./2.2)),1.);}`;
 const API0={};let g,pr,pk,UK={},sh=null,man=null,manl=null,U={},H=null,L=null,W=new Float32Array(NI*2),bad=0;
 const mat=new Float32Array(NB*12),ID={};
-async function read(f){const q=await fetch(f+'?v=39');if(!q.ok)throw Error(f+' '+q.status);const a=await new Response(q.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),l=new DataView(a).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(a,4,l))),n=h.n;let o=4+l;const T=(C,k)=>{const b=k*C.BYTES_PER_ELEMENT,v=new C(a.slice(o,o+b));o+=b;return v};
+async function read(f){const q=await fetch(f+'?v=40');if(!q.ok)throw Error(f+' '+q.status);const a=await new Response(q.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),l=new DataView(a).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(a,4,l))),n=h.n;let o=4+l;const T=(C,k)=>{const b=k*C.BYTES_PER_ELEMENT,v=new C(a.slice(o,o+b));o+=b;return v};
  const P=T(Int16Array,3*n),fb=T(Int16Array,2*n),I=T(Uint32Array,h.t),N=T(Int8Array,3*n),bi=T(Uint8Array,4*n),bw=T(Uint8Array,4*n),a1=T(Uint8Array,n),a2=T(Uint8Array,n),id=T(Uint8Array,n),te=T(Uint8Array,n),cu=T(Uint8Array,n),p=new Int16Array(4*n),nn=new Int8Array(4*n),mm=new Uint8Array(4*n);
  for(let i=0;i<n;i++){for(let j=0;j<3;j++){p[4*i+j]=P[3*i+j];nn[4*i+j]=N[3*i+j]}p[4*i+3]=id[i];mm[4*i]=a1[i];mm[4*i+1]=a2[i];mm[4*i+2]=te[i];mm[4*i+3]=cu[i]}
  const to=h.ids.reduce((q,e)=>q+e[2],0);let s=0,z=to;h.ids.forEach((e,i)=>{ID[e[0]]=i;h.ids[i]={k:e[0],kind:e[0]==='eye'?4:e[0]==='cart'||e[0]==='ccart'||e[0]==='disk'?3:e[1],a:s,n:e[2],z,b:e[3]};s+=e[2];z+=e[3]});
  return{...h,p,nn,fb,bi,bw,mm,I}}
 // two sizes of the same body: a light one for small pictures and shadows, a detailed one for the big views
-let TX=null,TC=null,TN=null,tex=null,texc=null,texn=null;const pic=(f='skin.webp')=>new Promise((y,n)=>{const i=new Image();i.onload=()=>y(i);i.onerror=()=>n(Error(f));i.src=f+'?v=39'});
+let TX=null,TC=null,TN=null,tex=null,texc=null,texn=null;const pic=(f='skin.webp')=>new Promise((y,n)=>{const i=new Image();i.onload=()=>y(i);i.onerror=()=>n(Error(f));i.src=f+'?v=40'});
 const load=async()=>{[L,manl,TX,TC,TN]=await Promise.all([read('lite.bin'),readMan('manlo.bin'),pic(),pic('body.webp'),pic('relief.webp')]);man=manl;H=L;return H},more=async()=>{const m=await readMan('man.bin');if(g)bufs(m);man=m;const h=await read('anat.bin');reps(h);if(g)bufs(h);H=h;ready();return h},ready=()=>{API.full=1};
-const readMan=async f=>{const q=await fetch(f+'?v=39');if(!q.ok)throw Error(f+' '+q.status);const a=await new Response(q.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),l=new DataView(a).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(a,4,l))),n=h.n;let o=4+l;const T=(C,k)=>{const b=k*C.BYTES_PER_ELEMENT,v=new C(a.slice(o,o+b));o+=b;return v};
+const readMan=async f=>{const q=await fetch(f+'?v=40');if(!q.ok)throw Error(f+' '+q.status);const a=await new Response(q.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),l=new DataView(a).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(a,4,l))),n=h.n;let o=4+l;const T=(C,k)=>{const b=k*C.BYTES_PER_ELEMENT,v=new C(a.slice(o,o+b));o+=b;return v};
  const P=T(Int16Array,3*n),V=T(Int16Array,3*n),X=T(Int16Array,2*n),I=T(Uint32Array,h.t),N=T(Int8Array,3*n),bi=T(Uint8Array,4*n),bw=T(Uint8Array,4*n),ao=T(Uint8Array,n),gr=T(Uint8Array,n),kd=T(Uint8Array,n),i1=T(Uint8Array,n),i2=T(Uint8Array,n),mx=T(Uint8Array,n),te=T(Uint8Array,n),rd=T(Uint8Array,n),uvs=T(Uint16Array,2*n),x=new Int16Array(4*n),cn=new Uint32Array(256),p=new Int16Array(4*n),v=new Int16Array(4*n),nn=new Int8Array(4*n),mm=new Uint8Array(4*n);
  for(let i=0;i<n;i++){for(let j=0;j<3;j++){p[4*i+j]=P[3*i+j];v[4*i+j]=V[3*i+j];nn[4*i+j]=N[3*i+j]}p[4*i+3]=i1[i];v[4*i+3]=i2[i];mm.set([ao[i],gr[i],mx[i],kd[i]],4*i);x.set([X[2*i],X[2*i+1],te[i],rd[i]],4*i);cn[i1[i]]++}return{...h,uvs,p,v,x,nn,bi,bw,mm,I,on:i=>cn[i]>n*.0012}};
 // one point on the outside of every part, for its label
@@ -142,7 +146,7 @@ function setup(){
  if(!g.getExtension('OES_element_index_uint')||!g.getExtension('OES_standard_derivatives'))throw Error('no index');if(g.getParameter(g.MAX_VERTEX_UNIFORM_VECTORS)<NB*3+NI/2+8)throw Error('few uniforms');
  const e=L.c[ID.eye],eye=[e[0]+.0085,e[1],e[2]];
  const fs=FS.replace('vec3 Vx=vec3(VX0),dN','vec3 dN').replace(/VR(\d)/g,'VQ[$1].xyz').replace('uniform vec3 rimc;','uniform vec3 rimc;uniform vec4 VQ[3];').replace(/EYE/g,`vec3(${eye.map(v=>v.toFixed(5))})`);
- const mk=(vs,f,at)=>{const pr=g.createProgram();for(const[t,s]of[[g.VERTEX_SHADER,vs],[g.FRAGMENT_SHADER,f]]){const x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);if(!g.getShaderParameter(x,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(x));g.attachShader(pr,x)}at.forEach((a,i)=>g.bindAttribLocation(pr,i,a));g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS))throw Error(g.getProgramInfoLog(pr));const U={};for(const u of['B','V','VQ','S','fit','mode','persp','cutk','calm','kind','pulse','rimc','only','lift','over','sm','SV','shon','eye','nip','tx','tc','tn'])U[u]=g.getUniformLocation(pr,u);return[pr,U]};
+ const mk=(vs,f,at)=>{const pr=g.createProgram();for(const[t,s]of[[g.VERTEX_SHADER,vs],[g.FRAGMENT_SHADER,f]]){const x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);if(!g.getShaderParameter(x,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(x));g.attachShader(pr,x)}at.forEach((a,i)=>g.bindAttribLocation(pr,i,a));g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS))throw Error(g.getProgramInfoLog(pr));const U={};for(const u of['B','V','VQ','S','fit','mode','persp','cutk','calm','kind','pulse','rimc','only','lift','over','xr','sm','SV','shon','eye','nip','tx','tc','tn'])U[u]=g.getUniformLocation(pr,u);return[pr,U]};
  [pr,U]=mk(VS,fs,['p','n','bi','bw','mm','fb']);[pk,UK]=mk(VK,FK,['p','n','bi','bw','mm','v','x','uv']);
  const up=I=>{const t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,I);g.generateMipmap(g.TEXTURE_2D);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR);const e=g.getExtension('EXT_texture_filter_anisotropic');if(e)g.texParameterf(g.TEXTURE_2D,e.TEXTURE_MAX_ANISOTROPY_EXT,4);return t};tex=up(TX);texc=up(TC);texn=up(TN);g.bindTexture(g.TEXTURE_2D,null);
  sh=null;if(g.getExtension('WEBGL_depth_texture')){const z=1024,t=g.createTexture(),c=g.createTexture();for(const[x,a]of[[t,g.DEPTH_COMPONENT],[c,g.RGBA]]){g.bindTexture(g.TEXTURE_2D,x);for(const q of[g.TEXTURE_MIN_FILTER,g.TEXTURE_MAG_FILTER])g.texParameteri(g.TEXTURE_2D,q,g.NEAREST);for(const q of[g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T])g.texParameteri(g.TEXTURE_2D,q,g.CLAMP_TO_EDGE);g.texImage2D(g.TEXTURE_2D,0,a,z,z,0,a,a===g.RGBA?g.UNSIGNED_BYTE:g.UNSIGNED_SHORT,null)}
@@ -157,7 +161,7 @@ function bones(J,h){const Q=L.Q;for(const q of[0,1]){const b=4+8*q;J[22+q]=half(
 function states(st={},hide){W.fill(0);L.ids.forEach((e,i)=>{const s=st[e.k]||{};W[2*i]=s.hide||hide?.has(e.k)?-1:s.a||0;W[2*i+1]=(s.sel?2:s.cut?1:0)+(s.o?4:0)+clamp((s.c||0)*.98,0,.98)});}
 function parts(h,all){const by=[[],[],[],[],[]];h.ids.forEach((e,i)=>{if(W[2*i]>-.5)by[e.kind].push(e)});by.forEach((P,k)=>{if(!P.length)return;g.uniform1f(U.kind,k);for(const[s,c]of all?[['a','n'],['z','b']]:[['a','n']]){let a=0,n=0;const fl=()=>{if(n)g.drawElements(g.TRIANGLES,n*3,g.UNSIGNED_INT,a*12)};for(const e of P){if(!e[c])continue;if(n&&a+n===e[s])n+=e[c];else{fl();a=e[s];n=e[c]}}fl()}})}
 const RI=[.45,.62,.70];
-function common(U,q,V,fit,persp){g.uniform4fv(U.B,mat);g.uniform4fv(U.S,W);g.uniform4fv(U.V,V);if(U.VQ)g.uniform4fv(U.VQ,V);g.uniform4fv(U.fit,fit);g.uniform1f(U.persp,persp);g.uniform2f(U.only,...(q.only||[0,0]));if(U.lift)g.uniform1f(U.lift,0);if(U.over)g.uniform1f(U.over,0);if(U.pulse)g.uniform1f(U.pulse,Math.sin((q.t||0)*5));if(U.rimc)g.uniform3f(U.rimc,...(q.rim||RI));if(U.cutk)g.uniform1f(U.cutk,q.cut===false?0:1);if(U.calm)g.uniform1f(U.calm,q.calm??.6);if(U.eye)g.uniform3f(U.eye,...man.eye);if(U.nip)g.uniform3f(U.nip,...man.nip)}
+function common(U,q,V,fit,persp){g.uniform4fv(U.B,mat);g.uniform4fv(U.S,W);g.uniform4fv(U.V,V);if(U.VQ)g.uniform4fv(U.VQ,V);g.uniform4fv(U.fit,fit);g.uniform1f(U.persp,persp);g.uniform2f(U.only,...(q.only||[0,0]));if(U.lift)g.uniform1f(U.lift,0);if(U.over)g.uniform1f(U.over,0);g.uniform1f(U.xr,q.xr??-1);if(U.pulse)g.uniform1f(U.pulse,Math.sin((q.t||0)*5));if(U.rimc)g.uniform3f(U.rimc,...(q.rim||RI));if(U.cutk)g.uniform1f(U.cutk,q.cut===false?0:1);if(U.calm)g.uniform1f(U.calm,q.calm??.6);if(U.eye)g.uniform3f(U.eye,...man.eye);if(U.nip)g.uniform3f(U.nip,...man.nip)}
 // depth of the body seen from the key light, which stays beside the camera
 function light(q,m){const V=q.V,ld=m?[-.62,.62,.48]:[-.50,.62,.60],w=nor([0,1,2].map(a=>V[a]*ld[0]+V[4+a]*ld[1]+V[8+a]*ld[2])),x=nor(cross([0,1,0],w)),y=cross(w,x),c=mul(add(q.J[0].o,q.J[2].o),.5),R=1.32,ax=(a,s)=>[...mul(a,s),-dot(a,c)*s];
  const vp=g.getParameter(g.VIEWPORT);g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,null);g.bindFramebuffer(g.FRAMEBUFFER,sh.f);g.viewport(0,0,sh.z,sh.z);g.clearColor(1,1,1,1);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);g.disable(g.BLEND);g.disable(g.STENCIL_TEST);g.enable(g.DEPTH_TEST);
@@ -168,7 +172,15 @@ function light(q,m){const V=q.V,ld=m?[-.62,.62,.48]:[-.50,.62,.60],w=nor([0,1,2]
  g.bindFramebuffer(g.FRAMEBUFFER,null);g.viewport(...vp);return sv}
 // the lamp has a size, so the shadow on the floor has a soft edge: three directions, each place darkened once by each
 API0.soft=(g,f)=>{g.enable(g.BLEND);g.disable(g.DEPTH_TEST);g.enable(g.STENCIL_TEST);for(let i=0;i<3;i++){const b=1<<i;g.stencilMask(b);g.stencilFunc(g.NOTEQUAL,b,b);g.stencilOp(g.KEEP,g.KEEP,g.REPLACE);f(1.7+.3*i)}g.stencilMask(255);g.disable(g.STENCIL_TEST);g.enable(g.DEPTH_TEST)};
-function body(q){const m=q.skin&&man&&!q.all;states(q.st,q.hide);g.disable(g.CULL_FACE);
+// bones first, then a clear skin over them: only its nearest layer, so arms and legs do not pile up
+const XB={hip:1,sacr:1,pelv:1};
+function xray(q){const h=q.lite||API.slow?manl:man,a=H,all=()=>g.drawElements(g.TRIANGLES,h.I.length,g.UNSIGNED_INT,0),v=clamp(q.xr,0,1);g.disable(g.CULL_FACE);
+ L.ids.forEach((e,i)=>{W[2*i]=e.kind<2&&e.k!=='pelv'||e.k==='eye'?-1:XB[e.k]?.5+.5*v:e.k==='fem'?.12*v:0;W[2*i+1]=0});
+ g.useProgram(pr);bones(q.J,a);common(U,{...q,cut:false,xr:v},q.V,q.fit,q.persp||0);if(q.shadow!==false){use(L);API0.soft(g,m=>{g.uniform1f(U.mode,m);parts(L,false)})}
+ g.disable(g.BLEND);g.enable(g.DEPTH_TEST);g.uniform1f(U.mode,0);use(a);parts(a,true);
+ g.useProgram(pk);bones(q.J,h);common(UK,{...q,xr:v},q.V,q.fit,q.persp||0);use(h);g.clear(g.DEPTH_BUFFER_BIT);g.uniform1f(UK.mode,0);g.colorMask(false,false,false,false);all();g.colorMask(true,true,true,true);
+ g.depthFunc(g.LEQUAL);g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);all();g.disable(g.BLEND);g.depthFunc(g.LESS);for(let i=0;i<8;i++)g.disableVertexAttribArray(i)}
+function body(q){if(q.xr!=null&&man&&!q.pick)return xray(q);const m=q.skin&&man&&!q.all;states(q.st,q.hide);g.disable(g.CULL_FACE);
  let sv=null;if(sh&&!q.pick&&!q.lite&&!API.slow){sv=light(q,m)}API.sv=sv;API.st=sh?.t;
  const son=U=>{g.uniform1f(U.shon,sv?1:0);if(sv){g.uniform4fv(U.SV,sv);g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,sh.t);g.uniform1i(U.sm,0)}};
  if(m){const h=q.lite||API.slow?manl:man;g.useProgram(pk);bones(q.J,h);common(UK,q,q.V,q.fit,q.persp||0);

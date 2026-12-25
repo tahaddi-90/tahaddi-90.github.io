@@ -74,3 +74,4 @@ html .frm label,html .chk{color:var(--ink)}html #vhw .hero button{background:var
 
 html #bnav [aria-current=true] svg{color:var(--ctat)}html[data-th=light] #bnav [aria-current=true] svg{color:#fff}
 html[data-th=light] :is(canvas[data-t9],canvas[data-fx],canvas[data-pose],canvas[data-pro],#f1c,#kpose){background:radial-gradient(ellipse 80% 70% at 50% 40%,#74838f,#46535e 85%)!important}
+.dz{color:var(--c-care,#0b7a6f)}
