@@ -23,10 +23,10 @@ $('bnav').addEventListener('click',e=>{const k=e.target.closest('button')?.datas
 // ---------- full pages ----------
 let cur=null;const PG={};
 // anatomy pages open one another: the back button walks the same way back
-const BK=[],XP=/^(anat|ex|cmp)$/;let ca;
+const BK=[],XP=/^(anat|ex|cmp|lib|qual)$/;let ca;
 const page=(k,arg,bk)=>{if(k==='help'){P90TOUR();return}if(!bk&&cur&&XP.test(cur)&&XP.test(k)&&!(cur===k&&ca===arg)){BK.push([cur,ca]);if(BK.length>12)BK.shift()}if(!XP.test(k))BK.length=0;cur=k;ca=arg;const p=PG[k];$('pg').innerHTML=`<header><button data-close="1" aria-label="رجوع"></button><h1 id="pgt">${p.t}</h1></header><div></div>`;$('pg').hidden=false;B.style.overflow='hidden';p.draw($('pg').lastChild,arg);$('pg').scrollTop=0;$('pg').querySelector('button').focus({preventScroll:true})};
 const shut=()=>{if(XP.test(cur||'')&&BK.length){const[k,v]=BK.pop();page(k,v,1);return}cur=null;$('pg').hidden=true;B.style.overflow=''};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(b)page(b.dataset.pg);else if(e.target.closest('[data-close]'))shut()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(b)page(b.dataset.pg,b.dataset.arg);else if(e.target.closest('[data-close]'))shut()});
 // ---------- reminders ----------
 const RM=()=>({on:{},t:{},...(all().rm||{})}),setRM=o=>{try{localStorage.setItem(LS,JSON.stringify({...all(),rm:o}))}catch{}};
 const items=()=>{const k=P90S.keys().filter(x=>x!=='main');return['main',...k]},timeOf=(r,k)=>r.t[k]||(k==='main'?'17:30':P90S.T.t[k]),MSG={main:'حصة اليوم بانتظارك. ابدأ ولو بجولة واحدة.'};
