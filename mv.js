@@ -31,5 +31,32 @@ class Judge{constructor(r,o={}){this.r=r;this.hold=!!o.hold;this.sl=r.step?.2:o.
  msg(w){return SAY[base(w.f)]?.[w.d<0?0:1]||'طابق وضع المجسم'}
  miss(w){const m=this.msg(w);this.er[m]=(this.er[m]||0)+1;return{e:[m],c:'b',hold:1}}
  sum(){const n=this.R.length,c=this.R.filter(r=>!r.e.length).length,t=this.h.g+this.h.b;return{n,c,h:this.h,er:this.er,q:this.hold?t>2?Math.round(100*this.h.g/t):null:n?Math.round(100*c/n):null}}}
-const api={feats,ref,pts,view,Judge,SAY,swap};if(typeof window!=='undefined')window.P90MV=api;if(typeof module!=='undefined')module.exports=api;
+// Any other movement: the path of the whole body in the model (head, hands and heels too) is one curve, and the person is followed along the same curve.
+// Left and right are never told apart (middle and distance of each pair), so it works from both sides and for arms or legs that take turns.
+const PR=[[7,8],[11,12],[13,14],[15,16],[19,20],[25,26],[27,28],[29,30],[31,32]];
+function body(J){const w=pts(J),at=(j,a,b,c)=>[0,1,2].map(n=>J[j].o[n]+J[j].s[n]*a+J[j].u[n]*b+J[j].v[n]*c);w[0]=at(3,.17,.11,0);w[7]=at(3,.17,.01,-.08);w[8]=at(3,.17,.01,.08);w[19]=J[7].o;w[20]=J[15].o;for(const[h,t,a]of[[29,31,11],[30,32,19]]){w[h]=at(a,-.05,-.04,0);w[t]=at(a,.17,-.04,0)}return w}
+const torso=q=>Math.hypot(...[0,1].map(i=>(q(11)[i]+q(12)[i]-q(23)[i]-q(24)[i])/2));
+function vec(q,T,ok=()=>true){const h=mid(q(23),q(24)),v=[],n=ok(0)?q(0):null;v.push(n?(n[0]-h[0])/T:null,n?(n[1]-h[1])/T:null);for(const[a,b]of PR){const A=ok(a)?q(a):null,B=ok(b)?q(b):null;if(!A&&!B){v.push(null,null,null,null);continue}const m=A&&B?mid(A,B):A||B;v.push((m[0]-h[0])/T,(m[1]-h[1])/T,A&&B?Math.abs(A[0]-B[0])/T:null,A&&B?Math.abs(A[1]-B[1])/T:null)}return v}
+const FL=i=>i===0||i>1&&(i-2)%4===0;
+const TC={};
+// main direction of a cloud of positions, and how far it goes along it
+function fit(X){const n=X[0].length,N=X.length,m=Array.from({length:n},(_,j)=>{let s=0,k=0;for(const x of X)if(x[j]!=null){s+=x[j];k++}return k?s/k:0}),Y=X.map(x=>x.map((c,j)=>c==null?0:c-m[j]));let w=Y.reduce((a,x)=>x.reduce((s,c)=>s+c*c,0)>a.reduce((s,c)=>s+c*c,0)?x:a);
+ for(let z=0;z<40;z++){const o=Array(n).fill(0);for(const x of Y){let p=0;for(let j=0;j<n;j++)p+=x[j]*w[j];for(let j=0;j<n;j++)o[j]+=p*x[j]}const l=Math.hypot(...o)||1;w=o.map(c=>c/l)}
+ let S=Y.map(x=>x.reduce((s,c,j)=>s+c*w[j],0));if(Math.abs(Math.min(...S)-S[0])>Math.abs(Math.max(...S)-S[0])){w=w.map(c=>-c);S=S.map(c=>-c)}return{w,m,S,A:Math.max(...S)-Math.min(...S)}}
+function track(k,D=Demo.D,joints=Demo.joints){if(TC[k]!==undefined)return TC[k];const d=D[k];if(!d)return TC[k]=null;const N=48,W=Array.from({length:N},(_,i)=>body(joints(k,d.t*i/N+1e-6)));let best=null;
+ for(const[v,yaw]of[['s',0],['f',Math.PI/2]]){const L=W.map(w=>torso(view(w,yaw))),T=Math.max(...L);if(T<.3)continue;const X=W.map(w=>vec(view(w,yaw),T)),fx=fit(X),m=fx.m;let{w,A,S}=fx;const c9=window.P90MVR?.[k]?.[2]?window.P90MVR[k]:null;if(c9){if(c9[0]!==v)continue;A=c9[1];const b=atob(c9[2]);w=Array.from(b,c=>((c.charCodeAt(0)+128&255)-128)/127);const l=Math.hypot(...w)||1;w=w.map(c=>c/l);S=X.map(x=>x.reduce((s,c,j)=>s+(c-m[j])*w[j],0))}
+  const F=W.map(q=>feats(view(q,yaw),.5)),G={};for(const f in F[0])if(f[0]!=='_'&&!/^s[LR]$/.test(f)){const a=F.map(x=>x[f]),lo=Math.min(...a),hi=Math.max(...a);if(hi-lo<14&&Math.min(...F.map(x=>x['_'+f]??1))>.42)G[f]=(lo+hi)/2}
+  const r={k,v,yaw,w,m,A,nd:c9?.[3]||.42,T:d.t,G,lie:F.some(x=>x.tr>55),q:A*(Math.min(...L)<.3?.8:1),n:d.seq?.length||d.P.length};if(!best||r.q>best.q*1.1)best=r}
+ return TC[k]=best}
+class Track{constructor(r,o={}){this.r=r;this.R=[];this.h={g:0,b:0};this.er={};this.L=[];this.H=[0,1].map(()=>({B:[],up:0,lo:null,hi:null,R:[],amp:0}));this.win=Math.min(.3,r.T*.12);this.gap=Math.max(.22,r.T*.24)}
+ push(p,asp,t){const ok=i=>(p[i].visibility??1)>.3;if(![11,12,23,24].every(ok))return null;const q=i=>[p[i].x*asp,-p[i].y];this.L.push([t,torso(q)]);while(this.L[0][0]<t-Math.max(4,this.r.T*1.3))this.L.shift();const T=Math.max(...this.L.map(x=>x[1]))||1,x0=vec(q,T,ok);let ev=null;
+  for(const z of[0,1]){const h=this.H[z],x=z?x0.map((c,i)=>c!=null&&FL(i)?-c:c):x0;let s=0;h.l??=x.map((c,i)=>c??this.r.m[i]);h.l=h.l.map((c,i)=>x[i]??c);for(let i=0;i<x.length;i++)s+=(h.l[i]-this.r.m[i])*this.r.w[i];h.B.push([t,s,h.l]);while(h.B[0][0]<t-this.win)h.B.shift();const a=h.B.map(b=>b[1]).sort((m,n)=>m-n),u=a[a.length>>1],P={t,u,x:h.l};
+   const A=this.r.A,need=A*this.r.nd;h.lo??=P;h.hi??=P;
+   if(!h.up){if(u<h.lo.u)h.lo=P;if(u-h.lo.u>need){h.up=1;h.hi=P;h.st=h.lo}}
+   else{if(u>h.hi.u){h.hi=P;h.pp=p}if(h.hi.u-u>need){h.up=0;h.lo=P;const d=h.hi.x.map((c,i)=>c-h.st.x[i]),l=Math.hypot(...d)||1,co=d.reduce((s,c,i)=>s+c*this.r.w[i],0)/l,am=(h.hi.u-h.st.u)/A;if(co>.4&&t-(h.lt??-9)>this.gap){h.R.push({t,d:t-h.st.t,am,co,p:h.pp});h.amp=h.amp*.7+Math.min(1.3,am)*co;if(z===this.z||this.z==null)ev=z}h.lt=t}}}
+  // the side the person faces is the one that follows the model better
+  const z=this.H[1].amp>this.H[0].amp*1.15?1:this.H[0].amp>this.H[1].amp*1.15?0:this.z??0;if(z!==this.z){this.z=z;ev=this.H[z].R.length>this.R.length?z:null}const n=this.H[z].R;let r=null;while(this.R.length<n.length)r=this.grade(n[this.R.length],asp);if(this.R.length>n.length)this.R.length=n.length;return r}
+ grade(x,asp){const e=[];if(x.am<.6&&this.r.A>.6)e.push('زد مدى الحركة حتى نهايتها');if(x.p&&this.r.T>=2.2){const f=feats(i=>[x.p[i].x*asp,-x.p[i].y]);let o=null;for(const k in this.r.G){const n=JT[k]||VT[k];if(!n.every(i=>(x.p[i].visibility??1)>.5)||f['_'+k]<.4)continue;const a=f[k]-this.r.G[k],s=swap(k),b=f[s]!=null?f[s]-this.r.G[k]:a,d=Math.abs(a)<Math.abs(b)?a:b;if(Math.abs(d)>32&&(!o||Math.abs(d)>Math.abs(o.d)))o={f:k,d}}if(o)e.push(SAY[base(o.f)]?.[o.d<0?0:1]||'طابق وضع المجسم')}if(this.r.T>=2.8&&x.d<this.r.T*.22)e.push('أبطأ قليلاً');const r={t:x.t,d:x.d,e,c:e.length?'b':'c'};this.R.push(r);e.forEach(m=>this.er[m]=(this.er[m]||0)+1);return r}
+ sum(){const n=this.R.length,c=this.R.filter(r=>!r.e.length).length;return{n,c,h:this.h,er:this.er,q:n?Math.round(100*c/n):null}}}
+const api={feats,ref,pts,view,Judge,SAY,swap,track,Track,body,fit,vec,torso,TC};if(typeof window!=='undefined')window.P90MV=api;if(typeof module!=='undefined')module.exports=api;
 })();

@@ -2,8 +2,8 @@
 {
 const $=i=>document.getElementById(i),R=document.documentElement,B=document.body,all=()=>{try{return JSON.parse(localStorage.getItem('p90-data'))||{}}catch{return{}}},mq=matchMedia('(prefers-color-scheme:light)');
 // ---------- colours ----------
-const get=()=>localStorage.getItem('p90-look')||'dark',set=()=>{const v=get(),l=v==='light'||v==='auto'&&mq.matches;R.dataset.th=l?'light':'dark';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=l?'#eef4f4':'#10232b';window.P90N?.call?.('StatusBar','setStyle',{style:l?'LIGHT':'DARK'}).catch(()=>{})};set();mq.addEventListener('change',set);
-const LK=[['dark','داكن','#10232b','#1a333c','#f6fafa','#ff8a6b'],['light','فاتح','#eef4f4','#fff','#10262d','#d9512f']];
+const get=()=>localStorage.getItem('p90-look')||'dark',set=()=>{const v=get(),l=v==='light'||v==='auto'&&mq.matches;R.dataset.th=l?'light':'dark';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=l?'#f4f6f8':'#0f1317';window.P90N?.call?.('StatusBar','setStyle',{style:l?'LIGHT':'DARK'}).catch(()=>{})};set();mq.addEventListener('change',set);
+const LK=[['dark','داكن','#0f1317','#181e24','#f3f6f8','#4fc3ad'],['light','فاتح','#f4f6f8','#fff','#131b22','#0b7061']];
 P90APP.PG.look={t:'الألوان',draw(el){const v=get();el.innerHTML=`<p>اختر ما يريح عينك. يتغير التطبيق كله فوراً.</p><div class="thp">${LK.map(([k,n,a,b,c,d])=>`<button data-lk="${k}" aria-pressed="${k===v}"><i style="background:${a}"><u style="background:${c};width:60%"></u><u style="background:${b}"></u><u style="background:${d}"></u></i>${n}</button>`).join('')}</div><button class="t9b t9o" data-lk="auto" aria-pressed="${v==='auto'}" style="margin-top:14px">${v==='auto'?'مثل إعداد الهاتف (الآن)':'مثل إعداد الهاتف'}</button>`;el.onclick=e=>{const k=e.target.closest('[data-lk]')?.dataset.lk;if(!k)return;localStorage.setItem('p90-look',k);set();P90APP.PG.look.draw(el)}}};
 // ---------- folded sections ----------
 const OPEN=/توقف|للسلامة|سعراتك|آخر 7|اضبط حصتك|اضبط بدايتك|المطلوب|وجبات اليوم|بياناتك|أضف نتيجة|منحنى|حصة الظهر|ماذا عملت|ينقصك|خطتك اليوم|تقدمك|برنامج|مدة الثبات|علم التدريب/,st={};
@@ -20,7 +20,7 @@ const plan=()=>{B.classList.add('shq');P90.open('vpl');const h=document.querySel
 document.addEventListener('click',e=>{if(e.target.closest('[data-hw]')){const t=P90IB.ago(0);P90D.S.w[t]=(P90D.S.w[t]||0)+250;P90D.save();P90T.render();return}const k=e.target.closest('[data-go9^="t:"]')?.dataset.go9;if(k){e.stopPropagation();P90.open(k.slice(2));scrollTo(0,0)}},true);
 $('bnav').addEventListener('click',()=>B.classList.remove('shq'),true);
 // before a program exists the home still shows every tool, right under the program choice
-const disc=()=>{const w=$('wm');if(!w)return;let d=$('disc');if(P90T.S.p){d?.remove();return}if(!d){d=document.createElement('section');d.className='band soft';d.id='disc';d.innerHTML='<div class="in"></div>';w.after(d)}d.firstChild.innerHTML='<h2>أدواتك</h2>'+tiles()};
+const disc=()=>{const w=$('wm');if(!w)return;let d=$('disc');if(P90T.S.p){d?.remove();return}if(!d){d=document.createElement('section');d.className='band soft';d.id='disc';d.innerHTML='<div class="in"></div>';w.after(d)}d.firstChild.innerHTML=(window.P90DY?P90DY.card():'')+'<h2>أدواتك</h2>'+tiles()};
 addEventListener('p90view',e=>{if(e.detail==='vpl')disc()});document.addEventListener('click',e=>{if(e.target.closest('#disc [data-hw]'))setTimeout(disc)});
 window.P90UI={tiles,plan,fold,set,disc};P90T.render();disc();
 }

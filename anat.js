@@ -82,42 +82,40 @@ float lobe(float nh,float nl,float nv,float r){float k=r*r*.5;return gx(nh,r)*nl
 void main(){float kd=vo.w;vec3 q=vec3(vr.xy,abs(vr.z));
 if(kd<.5&&q.y>.90&&q.y<.985&&q.z<.26)discard;
 if(mode>3.5){gl_FragColor=vec4((floor(vo.z+.5)+1.)/255.,0.,0.,1.);return;}if(mode>2.5){gl_FragColor=vec4(1.);return;}if(mode>1.5){gl_FragColor=vec4(.012,.030,.040,1.)*.17;return;}
-vec3 N=normalize(vn),b,ph=vec3(.3),rl=vec3(.5,.5,.4);float dk=1.,rf=.46,sp=1.,sk=0.,hr=0.,H=0.;float vk1=va.w,A=clamp(va.x,0.,1.),M=smoothstep(.17,.40,A),hi=smoothstep(.45,.92,A);
+vec3 N=normalize(vn),b,ph=vec3(.3),rl=vec3(.5,.5,.4);float cav=1.,ow=1.,dk=1.,rf=.46,sp=1.,sk=0.,hr=0.,H=0.;float vk1=va.w,A=clamp(va.x,0.,1.),M=smoothstep(.22,.31,A),hi=smoothstep(.50,.72,A);
 vec3 rx=dFdx(vr),ry=dFdy(vr),tw=pow(abs(normalize(cross(rx,ry)+1e-9)),vec3(3.));tw/=tw.x+tw.y+tw.z;float px=length(fwidth(vr));
 vec3 t1=texture2D(tx,vr.zy*17.).rgb*tw.x+texture2D(tx,vr.xz*17.).rgb*tw.y+texture2D(tx,vr.xy*17.).rgb*tw.z,t2=texture2D(tx,vr.zy*3.1+.37).rgb*tw.x+texture2D(tx,vr.xz*3.1+.37).rgb*tw.y+texture2D(tx,vr.xy*3.1+.37).rgb*tw.z;
 float fine=1.-smoothstep(.0005,.0022,px),n1=ns(vr*30.);
 // fibres of the muscle below, along its own direction
 vec2 f=vf.xy;float w=length(fwidth(f))+1e-6,a1=(1.-smoothstep(.2,.8,w*200.))*step(w,.02),a2=(1.-smoothstep(.2,.8,w*760.))*step(w,.02),f1=n2(f*200.),f2=n2(f*760.);
 if(kd<.5){sk=1.;float mt=t2.b-.5,rd=vf.w;
- ph=pow(texture2D(tc,vu).rgb,vec3(2.2));rl=texture2D(tn,vu).rgb;b=ph*(1.+.14*mt)*(1.+.16*(t1.b-.5));b=mix(b,b*vec3(1.12,.86,.80),clamp(rd*.4+.2*max(0.,mt),0.,1.));
- float gv=clamp(-vo.y,0.,1.),cr=clamp(vo.y,0.,1.);b*=mix(vec3(1.),vec3(.66,.50,.45),gv);b*=1.+.08*cr;b*=vec3(.94,.90,.92);
+ vec3 bk=texture2D(tc,vu).rgb;ph=vec3(.24*(.6+.8*bk.b));rl=texture2D(tn,vu).rgb;b=vec3(.178,.182,.190)*(1.+.05*mt)*(.90+.20*bk.b);cav=clamp(bk.g*1.04,0.,1.);cav*=cav;ow=smoothstep(.05,.95,bk.r);b*=mix(vec3(.34,.35,.38),vec3(1.),cav);
+ float gv=clamp(-vo.y,0.,1.),cr=clamp(vo.y,0.,1.);b*=mix(vec3(1.),vec3(.52,.53,.56),gv);b*=1.+.20*cr;
  b*=1.-.16*fine*smoothstep(.45,.2,t1.r);
- H=(t1.r-.5)*.00034*fine+(t2.g-.5)*.0005+(t2.r-.5)*.00018;rf=.60-.22*(rl.b-.40)-.05*cr+.10*gv+.10*(t2.b-.5)+.05*(t1.r-.5);
- // veins of a trained arm and lower leg
- float vm1=smoothstep(.36,.44,q.z)*smoothstep(.80,.72,q.z)+smoothstep(.42,.36,q.y)*smoothstep(.10,.18,q.y)*.5;if(vm1>.01){vec3 z=vr*vec3(11.,7.5,7.5)+1.6*(vec3(ns(vr*9.),ns(vr*9.+5.),ns(vr*9.+11.))-.5);float ve=1.-abs(2.*ns(z)-1.);ve=smoothstep(.93,.995,ve)*vm1*smoothstep(.42,.62,ns(vr*6.+2.));b=mix(b,b*vec3(.80,.92,.98),ve*.55);H+=ve*.0011;}
- b=mix(b,vec3(.25,.105,.078)*(.85+.4*t2.b),smoothstep(.0128,.0088,length((q-nip)*vec3(.6,1.,1.)))*.85);
+ H=(t1.r-.5)*.00034*fine+(t2.g-.5)*.0005+(t2.r-.5)*.00018;rf=.56-.10*(rl.b-.40)-.05*cr+.10*gv+.10*(t2.b-.5)+.05*(t1.r-.5);
+ b*=1.-.22*smoothstep(.0128,.0070,length((q-nip)*vec3(.6,1.,1.)));
  vec3 e=q-eye;if(q.y>1.5){float sx=smoothstep(.045,.105,q.x),fz=ns(vr*vec3(520.,300.,520.)),ed=mix(.012,.007,sx)*(ns(vr*230.)-.5)+.006*(fz-.5),hb=mix(1.672,1.727,sx)-.045*smoothstep(.02,-.05,q.x)+.012*smoothstep(.028,.05,q.z)*sx,wd=mix(.034,.009,smoothstep(.07,.11,q.x));
   hr=smoothstep(-.35*wd,wd,q.y-hb+ed)*mix(.80,1.,smoothstep(1.70,1.74,q.y+.3*max(0.,q.x-.09)))*mix(1.,.80+.4*fz,fine);hr=min(hr,1.);
   float br=(e.y-.0225-.10*(q.z-.03)+18.*(q.z-.034)*(q.z-.034)),bm=smoothstep(.0056,.0014,abs(br)+.0022*(fz-.5))*smoothstep(.0115,.0165,q.z)*smoothstep(.061,.048,q.z)*step(.08,q.x);hr=max(hr,bm*(.55+.5*fz));
-  b=mix(b,vec3(.36,.145,.115)*(.9+.25*ns(vr*vec3(120.,60.,500.))),smoothstep(1.,.5,length(vec2((q.y-1.612)/.0095,q.z/.0245)))*step(.13,q.x)*.22);
-  float bd=smoothstep(1.624,1.600,q.y-.35*max(0.,.10-q.x))*smoothstep(1.545,1.575,q.y)*smoothstep(.02,.05,q.x),up=smoothstep(.026,.018,q.z)*smoothstep(1.614,1.620,q.y)*smoothstep(1.633,1.626,q.y)*step(.12,q.x);b=mix(b,b*vec3(.40,.43,.48),max(bd,up*.8)*mix(.55,.30+.75*fz,fine));
+  b=mix(b,b*.72*(.9+.25*ns(vr*vec3(120.,60.,500.))),smoothstep(1.,.5,length(vec2((q.y-1.612)/.0095,q.z/.0245)))*step(.13,q.x)*.22);
+  float bd=smoothstep(1.624,1.600,q.y-.35*max(0.,.10-q.x))*smoothstep(1.545,1.575,q.y)*smoothstep(.02,.05,q.x),up=smoothstep(.026,.018,q.z)*smoothstep(1.614,1.620,q.y)*smoothstep(1.633,1.626,q.y)*step(.12,q.x);b=mix(b,b*vec3(.62),max(bd,up*.8)*mix(.55,.30+.75*fz,fine));
   // darker lash line
   b*=1.-.55*smoothstep(.0052,.0018,abs(length(vec2((e.y+.0004)*1.75,q.z-eye.z))-.0135))*smoothstep(-.004,.003,e.y)*step(.09,q.x);}
- b=mix(b,vec3(.030,.021,.016)*(.35+2.6*dot(ph,vec3(.3,.6,.1))/.24*ns(vr*vec3(420.,160.,420.))),hr);sk*=1.-hr;rf=mix(rf,.62,hr);sp*=1.-.55*hr;H+=hr*(ns(vr*vec3(380.,150.,380.))-.5)*.0012;
-}else if(kd<1.5){float r=length((q-eye).yz),ir=ns(vec3(atan(q.y-eye.y,q.z-eye.z)*9.,r*300.,1.));b=vec3(.56,.51,.48);b=mix(b,vec3(.42,.20,.17),smoothstep(.010,.0135,r)*.22);b=mix(b,mix(vec3(.13,.062,.028),vec3(.055,.026,.014),ir),smoothstep(.0066,.0058,r));b*=1.-.6*smoothstep(.0009,.0,abs(r-.0062));b=mix(b,vec3(.004),smoothstep(.0030,.0025,r));rf=.12;sp=1.3;}
-else{float wd=1.031+.01*q.x;if(q.y>wd||q.y<.782+.25*max(0.,q.z-.1))discard;float hem=q.y-.795-.25*max(0.,q.z-.1),ln=smoothstep(.0012,.0004,abs(q.y-wd+.034)-.0006)+smoothstep(.0012,.0004,abs(hem)-.0006),wv=sin(vr.y*2600.)*sin((vr.z+vr.x)*2600.)*(1.-smoothstep(.0002,.0008,px));b=vec3(.013,.022,.027)*(.80+.30*ns(vr*vec3(90.,30.,90.))+.14*wv);b*=1.-.5*min(1.,ln);b=mix(b,vec3(.10,.125,.135),smoothstep(.0045,.0037,abs(q.z-.165+.12*(q.y-.9)))*step(q.y,wd-.034));float el=step(wd-.034,q.y);b=mix(b,vec3(.017,.030,.037)*(.85+.3*step(.5,fract(q.y*220.))),el);rf=.74;sp=.55;H=(ns(vr*vec3(46.,13.,46.))-.5)*.0075*(1.-el)+(ns(vr*vec3(130.,30.,130.))-.5)*.0016+wv*.00008;}
+ b=mix(b,vec3(.030,.031,.034)*(.35+2.2*dot(ph,vec3(.3,.6,.1))/.24*ns(vr*vec3(420.,160.,420.))),hr);sk*=1.-hr;rf=mix(rf,.62,hr);sp*=1.-.55*hr;H+=hr*(ns(vr*vec3(380.,150.,380.))-.5)*.0012;
+}else if(kd<1.5){float r=length((q-eye).yz),ir=ns(vec3(atan(q.y-eye.y,q.z-eye.z)*9.,r*300.,1.));b=vec3(.34,.345,.36);b=mix(b,vec3(.16),smoothstep(.009,.0135,r)*.5);b=mix(b,mix(vec3(.085,.09,.10),vec3(.035,.038,.042),ir),smoothstep(.0066,.0058,r));b*=1.-.6*smoothstep(.0009,.0,abs(r-.0062));b=mix(b,vec3(.004),smoothstep(.0030,.0025,r));rf=.12;sp=1.3;}
+else{float wd=1.031+.01*q.x;if(q.y>wd||q.y<.782+.25*max(0.,q.z-.1))discard;float hem=q.y-.795-.25*max(0.,q.z-.1),ln=smoothstep(.0012,.0004,abs(q.y-wd+.034)-.0006)+smoothstep(.0012,.0004,abs(hem)-.0006),wv=sin(vr.y*2600.)*sin((vr.z+vr.x)*2600.)*(1.-smoothstep(.0002,.0008,px));b=vec3(.0165,.0175,.020)*(.80+.30*ns(vr*vec3(90.,30.,90.))+.14*wv);b*=1.-.5*min(1.,ln);b=mix(b,vec3(.085,.09,.10),smoothstep(.0045,.0037,abs(q.z-.165+.12*(q.y-.9)))*step(q.y,wd-.034));float el=step(wd-.034,q.y);b=mix(b,vec3(.022,.024,.028)*(.85+.3*step(.5,fract(q.y*220.))),el);rf=.74;sp=.55;H=(ns(vr*vec3(46.,13.,46.))-.5)*.0075*(1.-el)+(ns(vr*vec3(130.,30.,130.))-.5)*.0016+wv*.00008;}
 // the working muscle shows through: strong red for the main ones, light red for the helpers
 if(M>.001&&kd!=1.){float g1=smoothstep(.15,.6,f1),st=mix(1.,.36+.80*g1,a1)*mix(1.,.74+.50*f2,a2)*(.92+.16*n1),rm=1.-smoothstep(.50,.62,vk1);
- vec3 li=vec3(.60,.150,.105),re=mix(li,vec3(.60,.016,.012),hi)*st;re=mix(re,re*vec3(.42,.36,.40),rm*.45);re=mix(re,mix(vec3(.52,.36,.27),re,.45),smoothstep(.45,.95,vf.z)*.8);
- float am=M*(1.-hr)*mix(.80,.94,hi);if(kd>1.5){/* cloth over a working muscle: the same cloth, dyed */b=mix(b,mix(vec3(.17,.030,.026),vec3(.26,.010,.012),hi)*(b.g/.022),am*.80);}else{b=mix(b,re*mix(1.,b.r/.42,.35),am);H=mix(H,H*.45+(g1-.6)*.0020*a1+(f2-.5)*.00030*a2-rm*.0006,am);rf=mix(rf,.50,am);sp=mix(sp,.72,am);sk=mix(sk,.8,am);}}
+ vec3 li=vec3(.52,.175,.150),re=mix(li,vec3(.56,.020,.018),hi)*mix(1.,st,.50);re=mix(re,re*vec3(.40,.34,.38),rm*.55);re*=mix(vec3(.40,.30,.32),vec3(1.),cav)*mix(vec3(1.),vec3(.52,.44,.46),clamp(-vo.y,0.,1.));re=mix(re,mix(vec3(.46,.30,.28),re,.55),smoothstep(.45,.95,vf.z)*.7);
+ float am=M*(1.-hr)*mix(.92,.98,hi);if(kd>1.5){/* cloth over a working muscle: the same cloth, dyed */b=mix(b,mix(vec3(.17,.030,.026),vec3(.26,.010,.012),hi)*(b.g/.0175),am*.80);}else{b=mix(b,re,am);H=mix(H,H*.45+(g1-.6)*.0020*a1+(f2-.5)*.00030*a2-rm*.0006,am);rf=mix(rf,.50,am);sp=mix(sp,.72,am);sk=mix(sk,.8,am);}}
 b=mix(b,vec3(.07,.27,.50),smoothstep(.05,.8,va.y)*.45*step(kd,.5));b=mix(b,vec3(.05,.42,.52),va.z*.85);
 vec3 dx=dFdx(vw),dy=dFdy(vw),Nw=normalize(vm),r1=cross(dy,Nw),r2=cross(Nw,dx);float det=dot(dx,r1);vec3 gr=sign(det)*(dFdx(H)*r1+dFdy(H)*r2),dN=normalize(abs(det)*Nw-gr)-Nw,Ns=N;N=normalize(N+vec3(dot(VQ[0].xyz,dN),dot(VQ[1].xyz,dN),dot(VQ[2].xyz,dN))*.9);if(kd<.5){vec2 du=dFdx(vu),dv=dFdy(vu);float sg=sign(du.x*dv.y-dv.x*du.y);vec3 TT=dx*dv.y-dy*du.y,BB=dy*du.x-dx*dv.x;float lt=max(dot(TT,TT),dot(BB,BB));if(lt>0.){float il=sg/sqrt(lt);vec2 rq=(rl.rg*2.-1.)*(1.-.6*hr)*mix(1.,.45,M);vec3 dq=(TT*rq.x-BB*rq.y)*il;dq-=Nw*dot(dq,Nw);N=normalize(N+vec3(dot(VQ[0].xyz,dq),dot(VQ[1].xyz,dq),dot(VQ[2].xyz,dq))*.9);}}
 if(!gl_FrontFacing&&kd<.5&&q.y>.85&&q.y<1.2&&q.z<.25){b*=.05;sp=0.;dk=.12;}if(!gl_FrontFacing&&kd>1.5){N=-N;Ns=-Ns;b*=.12;sp=0.;dk=.12;}
-float sh=lit(vw,Nw),o=mix(.10,1.,smoothstep(.02,.95,vo.x));vec3 l=normalize(vec3(-.62,.62,.48)),l2=normalize(vec3(.92,.20,-.10)),v=vec3(0.,0.,1.);
+float sh=lit(vw,Nw),o=mix(.10,1.,smoothstep(.02,.95,vo.x))*mix(.30,1.,ow);vec3 l=normalize(vec3(-.62,.62,.48)),l2=normalize(vec3(.92,.20,-.10)),v=vec3(0.,0.,1.);
 // light goes a little way into skin: red travels furthest, so the edge of the shade turns warm
-float nl=dot(N,l),ns0=dot(Ns,l);vec3 nc=vec3(mix(nl,ns0,.75*sk),mix(nl,ns0,.35*sk),mix(nl,ns0,.15*sk)),wr=vec3(.24,.10,.06)*sk+.02,d=max(vec3(0.),(nc+wr)/((1.+wr)*(1.+wr)));vec3 sv=mix(vec3(sh),vec3(pow(sh,.75),sh,sh),sk)*.94+vec3(.06,.05,.047);
-vec3 oc=mix(vec3(o),pow(vec3(o),vec3(.62,.95,1.1)),sk);float upw=.5+.5*N.y,bk=.5+.5*N.x;
-vec3 am=mix(vec3(.085,.062,.052),vec3(.205,.235,.275),upw*upw)+vec3(.075,.092,.11)*bk*bk;
+float nl=dot(N,l),ns0=dot(Ns,l);vec3 nc=vec3(mix(nl,ns0,.75*sk),mix(nl,ns0,.35*sk),mix(nl,ns0,.15*sk)),wr=vec3(.09,.075,.07)*sk+.02,d=max(vec3(0.),(nc+wr)/((1.+wr)*(1.+wr)));vec3 sv=vec3(sh)*.93+vec3(.066,.067,.070);
+vec3 oc=vec3(o);float upw=.5+.5*N.y,bk=.5+.5*N.x;
+vec3 am=mix(vec3(.070,.070,.076),vec3(.230,.250,.280),upw*upw)+vec3(.075,.092,.11)*bk*bk;
 vec3 c=b*(d*sv*vec3(2.95,2.80,2.64)*mix(.50,1.,o)+am*oc*1.05+vec3(.80,.92,1.05)*pow(max(0.,dot(N,l2)+.10),1.6)*oc*1.55);
 float nv=max(.02,N.z),fr=pow(1.-nv,5.),F=(.0195+.36*fr)*sp;vec3 h=normalize(l+v),hb=normalize(l2+v);float nh=max(0.,dot(N,h)),sl=max(0.,nl);
 c+=vec3(1.,.96,.90)*(lobe(nh,sl,nv,rf)*.75+lobe(nh,sl,nv,rf*.62)*.35)*F*4.6*sh*o;
@@ -127,15 +125,15 @@ c+=rimc*pow(1.-nv,3.)*(.05+.42*max(0.,dot(N,l2)+.1))*o;c+=vec3(.9,.03,.015)*hi*M
 c*=.80*dk;c=clamp((c*(2.51*c+.03))/(c*(2.43*c+.59)+.14),0.,1.);gl_FragColor=vec4(pow(c,vec3(1./2.2)),1.);}`;
 const API0={};let g,pr,pk,UK={},sh=null,man=null,manl=null,U={},H=null,L=null,W=new Float32Array(NI*2),bad=0;
 const mat=new Float32Array(NB*12),ID={};
-async function read(f){const q=await fetch(f+'?v=37');if(!q.ok)throw Error(f+' '+q.status);const a=await new Response(q.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),l=new DataView(a).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(a,4,l))),n=h.n;let o=4+l;const T=(C,k)=>{const b=k*C.BYTES_PER_ELEMENT,v=new C(a.slice(o,o+b));o+=b;return v};
+async function read(f){const q=await fetch(f+'?v=38');if(!q.ok)throw Error(f+' '+q.status);const a=await new Response(q.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),l=new DataView(a).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(a,4,l))),n=h.n;let o=4+l;const T=(C,k)=>{const b=k*C.BYTES_PER_ELEMENT,v=new C(a.slice(o,o+b));o+=b;return v};
  const P=T(Int16Array,3*n),fb=T(Int16Array,2*n),I=T(Uint32Array,h.t),N=T(Int8Array,3*n),bi=T(Uint8Array,4*n),bw=T(Uint8Array,4*n),a1=T(Uint8Array,n),a2=T(Uint8Array,n),id=T(Uint8Array,n),te=T(Uint8Array,n),cu=T(Uint8Array,n),p=new Int16Array(4*n),nn=new Int8Array(4*n),mm=new Uint8Array(4*n);
  for(let i=0;i<n;i++){for(let j=0;j<3;j++){p[4*i+j]=P[3*i+j];nn[4*i+j]=N[3*i+j]}p[4*i+3]=id[i];mm[4*i]=a1[i];mm[4*i+1]=a2[i];mm[4*i+2]=te[i];mm[4*i+3]=cu[i]}
  const to=h.ids.reduce((q,e)=>q+e[2],0);let s=0,z=to;h.ids.forEach((e,i)=>{ID[e[0]]=i;h.ids[i]={k:e[0],kind:e[0]==='eye'?4:e[0]==='cart'||e[0]==='ccart'||e[0]==='disk'?3:e[1],a:s,n:e[2],z,b:e[3]};s+=e[2];z+=e[3]});
  return{...h,p,nn,fb,bi,bw,mm,I}}
 // two sizes of the same body: a light one for small pictures and shadows, a detailed one for the big views
-let TX=null,TC=null,TN=null,tex=null,texc=null,texn=null;const pic=(f='skin.webp')=>new Promise((y,n)=>{const i=new Image();i.onload=()=>y(i);i.onerror=()=>n(Error(f));i.src=f+'?v=37'});
+let TX=null,TC=null,TN=null,tex=null,texc=null,texn=null;const pic=(f='skin.webp')=>new Promise((y,n)=>{const i=new Image();i.onload=()=>y(i);i.onerror=()=>n(Error(f));i.src=f+'?v=38'});
 const load=async()=>{[L,manl,TX,TC,TN]=await Promise.all([read('lite.bin'),readMan('manlo.bin'),pic(),pic('body.webp'),pic('relief.webp')]);man=manl;H=L;return H},more=async()=>{const m=await readMan('man.bin');if(g)bufs(m);man=m;const h=await read('anat.bin');reps(h);if(g)bufs(h);H=h;ready();return h},ready=()=>{API.full=1};
-const readMan=async f=>{const q=await fetch(f+'?v=37');if(!q.ok)throw Error(f+' '+q.status);const a=await new Response(q.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),l=new DataView(a).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(a,4,l))),n=h.n;let o=4+l;const T=(C,k)=>{const b=k*C.BYTES_PER_ELEMENT,v=new C(a.slice(o,o+b));o+=b;return v};
+const readMan=async f=>{const q=await fetch(f+'?v=38');if(!q.ok)throw Error(f+' '+q.status);const a=await new Response(q.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),l=new DataView(a).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(a,4,l))),n=h.n;let o=4+l;const T=(C,k)=>{const b=k*C.BYTES_PER_ELEMENT,v=new C(a.slice(o,o+b));o+=b;return v};
  const P=T(Int16Array,3*n),V=T(Int16Array,3*n),X=T(Int16Array,2*n),I=T(Uint32Array,h.t),N=T(Int8Array,3*n),bi=T(Uint8Array,4*n),bw=T(Uint8Array,4*n),ao=T(Uint8Array,n),gr=T(Uint8Array,n),kd=T(Uint8Array,n),i1=T(Uint8Array,n),i2=T(Uint8Array,n),mx=T(Uint8Array,n),te=T(Uint8Array,n),rd=T(Uint8Array,n),uvs=T(Uint16Array,2*n),x=new Int16Array(4*n),cn=new Uint32Array(256),p=new Int16Array(4*n),v=new Int16Array(4*n),nn=new Int8Array(4*n),mm=new Uint8Array(4*n);
  for(let i=0;i<n;i++){for(let j=0;j<3;j++){p[4*i+j]=P[3*i+j];v[4*i+j]=V[3*i+j];nn[4*i+j]=N[3*i+j]}p[4*i+3]=i1[i];v[4*i+3]=i2[i];mm.set([ao[i],gr[i],mx[i],kd[i]],4*i);x.set([X[2*i],X[2*i+1],te[i],rd[i]],4*i);cn[i1[i]]++}return{...h,uvs,p,v,x,nn,bi,bw,mm,I,on:i=>cn[i]>n*.0012}};
 // one point on the outside of every part, for its label
