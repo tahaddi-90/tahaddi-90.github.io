@@ -192,6 +192,22 @@ i_leg|flex|CE|rect psoa ilia|obl rf|ffl lat trva
 i_ccr|flex|CE|rect|obl|trva lat
 i_pal|anti|HH|obl trva|rect dA tri|gmed gmax
 i_wood|twist|CE|obl|rect serr rotl lat|gmax quad
+ck_ng|hpush|EC|pecS tri|dA pecM|serr core
+ck_hf|hpush|EC|pecS tri|dA pecM|serr core
+ck_kp|hpush|EC|pecS tri|dA pecM|serr core
+ck_kd|hpush|EC|tri|pecS dA|serr core
+ck_aw|hpull|CE|lat rhom trA|dP bic+|ffl core
+ck_an|hpull|CE|lat bic|rhom trA|ffl core
+ck_db|hpush|EC|tri|dA pecS|lat trA core
+ck_kr|iso|CE|rect psoa|obl ilia|tri lat trA
+ck_ls|iso|HH|rect psoa|quad obl|tri lat trA
+ck_tk|iso|HH|rect trva|psoa obl|quad
+ck_cr|iso|CE|rect|obl|trva
+ck_sj|squat|CECE|quad gmax|gasM addM|ham core
+ck_bx|vpush|HH|dA tri|serr trA|core
+ck_sp|vpull|CE|lat trA|tmaj rhom|ffl core
+ck_sh|iso|HH|obl ql|gmed dL|trva serr
+ck_fg|iso|HH|dA serr|tri rect|ffl psoa
 pk_kn|iso|HH|rect trva|obl+|gmax serr dA
 pk_hi|iso|HH|rect trva|obl+ serr|gmax quad dA tri
 pk_ll|iso|HH|rect trva|obl lat|gmax quad serr dA
@@ -420,6 +436,25 @@ i.abw|Ab wheel rollout
 i.far|Farmer's carry
 i.cle|Power clean
 i.kbc|Kettlebell clean
+p.cneg|Slow negative push-up
+p.chlf|Half-rep push-up
+p.ckpu|Knee push-up
+p.ckdm|Knee diamond push-up
+p.caur|Wide Australian pull-up
+p.caun|Close underhand Australian pull-up
+p.cdpb|Bench dip
+p.cspt|Parallel bar knee raise
+p.ctck|Tuck hollow hold
+p.ccrn|Crunch
+p.cspj|Split jump
+p.cbxp|Box pike hold
+p.cscp|Scapular pull-up
+p.chsp|High side plank
+p.cchn|Negative chin-up
+p.cpul|Pull-up
+p.cdip|Parallel bar dip
+p.clst|L-sit
+p.cfrg|Frog stand
 p.plkn|Knee plank
 p.plhi|High plank
 p.plbr|Bear plank hold
@@ -463,13 +498,13 @@ c.heel m.calf p.strc p.one p.hop
 p.sol i.cas i.cal
 p.tib p.rope
 c.toe p.tib
-m.wall p.push i.flp i.dbp i.bpr i.ibp
+m.wall p.ckpu p.cneg p.push i.flp i.dbp i.bpr i.ibp
 m.bpress i.mcp i.dbp i.idb
 i.pec i.cro i.fly
-p.push m.close i.cgb i.dip
+p.ckdm p.push m.close i.cgb i.dip
 m.bohp p.press i.sdp i.ohp i.pup
 c.wsl i.fra i.sdp
-p.sup p.pike p.hs
+p.sup p.cbxp p.pike p.hs
 i.lat i.cla
 i.shr i.far
 c.scap m.w i.fac i.rev
@@ -477,7 +512,12 @@ c.grip m.bapart i.fac
 c.er i.fac
 m.brow i.sro i.dro i.row
 i.lpd i.cpd i.chi i.pul
-p.hang i.chi
+p.hang p.cscp p.cchn i.chi
+p.caun p.caur m.brow
+p.cdpb p.cdip
+p.cspt i.hlr p.clst
+p.ccrn p.ctck p.hollow
+p.lunge p.cspj
 m.rplank i.pov
 p.arch i.bex i.gm
 m.btri i.pdn i.ovh i.sku
@@ -557,9 +597,17 @@ const SP={};`نم على ظهرك، الركبتان مثنيتان والقدم
 نم على بطنك والوجه للأسفل.|w g_arc
 استند على يديك وركبتيك، والظهر مستقيم.|bird bdog cat thor pk_br
 نم على جنبك والرأس مسنود.|abd
-كفّاك على الأرض تحت كتفيك، والجسم خط واحد من الرأس إلى الكعب.|push pu2 close climber mc2 g_sup x_tap w_sprl walkout pk_hi pk_cx pk_ak pk_rc pk_jk pk_bl
+كفّاك على الأرض تحت كتفيك، والجسم خط واحد من الرأس إلى الكعب.|ck_ng ck_hf push pu2 close climber mc2 g_sup x_tap w_sprl walkout pk_hi pk_cx pk_ak pk_rc pk_jk pk_bl
 استند على ساعديك وأصابع قدميك، والجسم خط واحد.|plank pk_ll pk_ks pk_cm pk_lu pk_hd pk_sw pk_dp
 استند على ساعديك وركبتيك، والقدمان مرفوعتان.|pk_kn
+كفّاك على الأرض وركبتاك على منشفة، والقدمان مرفوعتان.|ck_kp ck_kd
+أمسك العارضة المنخفضة وأنت تحتها، وركبتاك مثنيتان وقدماك على الأرض.|ck_aw ck_an
+يداك على حافة المقعد خلفك، ورجلاك أمامك.|ck_db
+استلقِ على ظهرك واثنِ ركبتيك.|ck_tk ck_cr
+قف بقدم أمام وقدم خلف.|ck_sj
+كفّاك على الأرض وقدماك على المقعد خلفك.|ck_bx
+استند على كف واحدة وجانب القدم، والجسم خط واحد.|ck_sh
+انزل قرفصاء وضع كفيك على الأرض بعرض الكتفين.|ck_fg
 استند على ساعد واحد وركبتيك المثنيتين، والورك مرفوع.|pk_sk
 استند على ساعد واحد وجانب القدم، والجسم خط واحد.|side pk_sh pk_sl pk_st
 يداك على الأرض وحوضك عالٍ كحرف V مقلوب.|pike
@@ -593,8 +641,8 @@ const SP={};`نم على ظهرك، الركبتان مثنيتان والقدم
 قف خطوة أمامية وقدمك الخلفية على أصابعها.|split lunge k_front
 قف أمام الكيبل، وابتعد خطوة حتى يشد.|i_pdn i_face i_cros i_cabc i_cabl i_cabk i_pal i_wood
 اركع أمام الكيبل واليدان بجانب رأسك.|i_ccr
-أمسك العارضة وتعلّق وكتفاك للأسفل قليلاً.|i_pull i_chin i_leg f_hang
-ارفع نفسك على العارضتين وذراعاك مفرودتان.|i_dip dip
+أمسك العارضة وتعلّق وكتفاك للأسفل قليلاً.|i_pull i_chin i_leg f_hang ck_sp
+ارفع نفسك على العارضتين وذراعاك مفرودتان.|i_dip dip ck_kr ck_ls
 حوضك على المسند والكاحلان مثبتان.|i_bext
 اركع وأمسك العجلة تحت كتفيك، والبطن مشدود.|i_abw
 قف على رجل واحدة بجانب شيء تستند إليه عند الحاجة.|onel h_cat c_turn c_star k_crane x_pad x_bo1 x_rdl1 x_air x_sq1 x_clk x_per x_thr x_kbp c_h1 quad k_side k_swing
@@ -644,7 +692,7 @@ const card=o=>`<button class="lbx lbg" data-ex="${key(o)}"><canvas data-fx="x.${
 const sel=(k,t,O,all)=>`<label>${t}<select data-f="${k}"><option value="${k==='t'?'all':''}">${all}</option>${Object.entries(O).map(([a,b])=>`<option value="${a}"${FT[k]===a?' selected':''}>${b}</option>`).join('')}</select></label>`;
 PG.lib.draw=(el,a)=>{if(a?.[0]==='@'){FT={q:'',m:'',t:'all',l:'',c:'',s:'',i:a.slice(1)};lim=24}else if(a&&by(a)){PG.ex.draw(el,key(by(real(a))));return}
  const A=P90LI.select();el.innerHTML=`<div class="t9c"><h2>اختيارنا لك اليوم</h2>${A.length?`<ol class="lbs">${A.map(a=>`<li><button data-ex="${key(by(real(a.id)))}"><b>${a.o.n}</b><small>${esc(a.why)}.</small></button></li>`).join('')}</ol><p class="mut">تدخل تلقائياً في إحماء حصة اليوم.</p>`:`<p>${LS0.mode==='off'?'أوقفت الإضافات.':LS0.mode==='man'?'اختر تمريناً من المكتبة واضغط «أضفه».':'ابنِ برنامجك أولاً.'}</p>`}<details class="t9d"><summary><b>من يختار؟</b></summary><div class="t9r" style="flex-wrap:wrap">${[['auto','التطبيق'],['man','أنا أختار'],['mix','رياضات مختلطة'],['reh','تأهيل'],['off','بلا إضافات']].map(([k,t])=>`<button data-md="${k}" aria-pressed="${LS0.mode===k}">${t}</button>`).join('')}</div></details></div>
- <div class="lb2"><button class="t9o" data-pg="qual">القدرات والاختبارات</button><button class="t9o" data-pg="anat">مستكشف العضلات</button></div>
+ <div class="lb2"><button class="t9o" data-pg="qual">القدرات والاختبارات</button><button class="t9o" data-pg="anat">مستكشف الجسم</button></div>
  <input type="search" id="lbq" placeholder="ابحث: صدر، squat، دمبل، توازن" aria-label="بحث في التمارين" value="${esc(FT.q)}"><div class="t9f lbf">${sel('m','العضلة',RG,'الكل')}${sel('t','الأداة',TL,'الكل')}${sel('l','المستوى',LV,'الكل')}${sel('c','القدرة',QN,'الكل')}${sel('s','الرياضة',SPN,'الكل')}<button class="t9o" data-clr="1">امسح الفلاتر</button></div><div id="lbl"></div>`;
  const list=()=>{const R=hits(),y=$('lbl');y.innerHTML=`<p class="mut" role="status">${FT.i?`عضلة ${M[FT.i][0]}: `:''}${R.length?R.length+' تمرين':'لا يوجد تمرين بهذه الشروط. امسح فلتراً واحداً.'}</p>${R.slice(0,lim).map(card).join('')}${R.length>lim?'<button class="t9b t9o" data-mo="1">المزيد</button>':''}`};list();
  $('lbq').oninput=e=>{FT.q=e.target.value;lim=24;list()};el.onchange=e=>{const f=e.target.dataset.f;if(f){FT[f]=e.target.value;lim=24;list()}};

@@ -37,7 +37,7 @@ html .cmpb .b1{fill:var(--ac)}html .cmpb text{fill:var(--ink)}html .sw:checked::
 html .lbt button,html .axe button,html .axb button{background:var(--s2);color:var(--ink)}html .lbt small{color:var(--mut)}html .stg button{background:var(--s2);box-shadow:none}html .stg .now{box-shadow:inset 0 0 0 2px var(--c-train)}html .stg .op{background:var(--sel);color:var(--selt)}html .stg .op :is(small,svg){color:var(--selt);stroke:var(--selt)}
 html .t9x li{border-top-color:var(--line)}html .t9x li:first-child{border-top:0}html .t9x .n{color:var(--ttl)}
 /* the moving man always stands on the same dark stage */
-html :is(canvas[data-t9],canvas[data-fx],canvas[data-pose],canvas[data-pro],#f1c,#kpose){background:radial-gradient(ellipse 80% 70% at 50% 40%,#3c4853,#171d23 85%)!important}html .axv{background:radial-gradient(ellipse 75% 60% at 50% 42%,#3c4853,#171d23 82%);box-shadow:none}html .axv,html #live{color:#fff}
+html :is(canvas[data-t9],canvas[data-fx],canvas[data-pose],canvas[data-pro],#f1c,#kpose){background:radial-gradient(ellipse 80% 70% at 50% 40%,#1d3654,#070d17 85%)!important}html .axv{background:radial-gradient(ellipse 75% 60% at 50% 42%,#1d3654,#070d17 82%);box-shadow:none}html .axv,html #live{color:#fff}
 html .lvl{background:color-mix(in srgb,var(--c-food) 28%,var(--bg));color:var(--ttl)}html .lvl.m{background:color-mix(in srgb,var(--c-body) 30%,var(--bg))}html .lvl.l{background:color-mix(in srgb,var(--c-train) 30%,var(--bg))}
 /* home */
 .hasp #vpl:not([hidden]){display:flex;flex-direction:column}.hasp #vpl>*{order:5}.hasp #t9home{order:0!important}.hasp #vpl>#wm{order:1}.hasp #vpl>#td{order:2}.hasp:not(.shq) #vpl>.hero{display:none}
@@ -73,5 +73,9 @@ html .frm label,html .chk{color:var(--ink)}html #vhw .hero button{background:var
 .hq .wd{grid-column:1/-1}.hq .wd svg{padding:8px}
 
 html #bnav [aria-current=true] svg{color:var(--ctat)}html[data-th=light] #bnav [aria-current=true] svg{color:#fff}
-html[data-th=light] :is(canvas[data-t9],canvas[data-fx],canvas[data-pose],canvas[data-pro],#f1c,#kpose){background:radial-gradient(ellipse 80% 70% at 50% 40%,#74838f,#46535e 85%)!important}
+html[data-th=light] :is(canvas[data-t9],canvas[data-fx],canvas[data-pose],canvas[data-pro],#f1c,#kpose){background:radial-gradient(ellipse 80% 70% at 50% 40%,#24405f,#0b1422 85%)!important}
 .dz{color:var(--c-care,#0b7a6f)}
+html #fl,html #live,html #live.v2{background:radial-gradient(ellipse 90% 60% at 50% 34%,#16304d,#070d17 78%)!important}html #live #ldemo{background:none!important}
+.mbx{display:flex;gap:2px;pointer-events:none}.mbx[hidden]{display:none}.mbx canvas{width:62px!important;height:118px!important;background:none!important}#ldemo{position:relative}#ldemo .mbx{position:absolute;top:8px;inset-inline-start:8px}#ldemo .mbx canvas{width:46px!important;height:88px!important}
+#frow{display:flex;align-items:center;justify-content:center;gap:26px;margin:8px 0 4px}#frow #fs{position:relative;display:grid!important;place-items:center;width:126px;height:126px;margin:0!important;font-size:46px!important;line-height:1!important;flex:none}#frow #fs::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--c-train,#4fc3ad) calc(var(--p,100)*1%),#ffffff1f 0);-webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 9px),#000 calc(100% - 8px));mask:radial-gradient(farthest-side,#0000 calc(100% - 9px),#000 calc(100% - 8px))}#fl #fb{opacity:0;height:0!important;margin:0!important}
+html[data-th=light] .axp button{color:var(--ink)}
