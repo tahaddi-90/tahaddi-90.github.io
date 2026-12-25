@@ -20,8 +20,7 @@ const def=(o,k,v)=>{try{Object.defineProperty(o,k,{value:v,configurable:true})}c
 def(navigator,'wakeLock',{request:async()=>{await N.call('KeepAwake','keepAwake');return{release:()=>N.call('KeepAwake','allowSleep').catch(()=>{})}}});
 // ---------- vibration ----------
 def(navigator,'vibrate',p=>{const a=[].concat(p);let t=0;a.forEach((d,i)=>{if(i%2===0&&d)setTimeout(()=>N.call('Haptics','vibrate',{duration:Math.min(400,d)}).catch(()=>{}),t);t+=d});return true});
-// ---------- Arabic voice: Android's web view has none, so the phone's own voice is used ----------
-if(!window.speechSynthesis&&P.TextToSpeech){window.SpeechSynthesisUtterance=function(t){this.text=t};def(window,'speechSynthesis',{cancel:()=>N.call('TextToSpeech','stop').catch(()=>{}),speak:u=>N.call('TextToSpeech','speak',{text:u.text,lang:'ar-SA',rate:1,queueStrategy:1}).catch(()=>{}),getVoices:()=>[]})}
+// the voice of the coach lives in voice.js
 // ---------- saving a file means opening the phone's share sheet ----------
 const b64=b=>new Promise((y,n)=>{const r=new FileReader;r.onload=()=>y(String(r.result).split(',')[1]);r.onerror=n;r.readAsDataURL(b)});
 N.share=async(name,blob,title)=>{const f=await N.call('Filesystem','writeFile',{path:name,data:await b64(blob),directory:'CACHE'});await N.call('Share','share',{title:title||name,files:[f.uri]})};
