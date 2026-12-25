@@ -8,6 +8,9 @@ const {X,F,SD,M}=SCI,L=P90LI.L,XF=P90F.X,D=Demo.D;
 P('calfw')[0].H=[-.1,.86,0];P('calfw')[0].S=[.12,1.31,0];P('calfw')[1].H=[-.01,.84,0];P('calfw')[1].S=[.23,1.27,0];for(const p of P('calfw'))p.fr=[-.38,.07,-.12];
 P('i_pre')[0].hr=[.42,.48,-.1];for(const k of['heel','c_h1']){D[k].rods=rail(.27);for(const p of P(k)){p.hl=[.26,1.08,.2];p.hr=[.26,1.08,-.2]}}
 P('h_down')[1].H=[-.12,.84,-.05];P('h_down')[1].S=[.08,1.31,-.04];P('h_down')[1].fl=[.3,.09,.12];P('x_kbp')[1].hr=[.27,1.0,.02];D.h_down.gear=[['block',[-.14,0,-.1],{s:[1,3,.55]}]];D.f_str.fy=.1;D.f_str.gear=[['block',[.05,0,0],{s:[.8,1.7,1.1]}]]}
+// walking, knee lifts, skips and runs: arms against legs, hips and chest turning against each other, weight over the standing foot
+{const step=(h,x,ar,lean,t)=>{const L=q=>{const z=q,m=p=>[p[0],p[1],p[2]*z],P={H:m([0,.945,-.022]),S:m([lean,1.445,-.012]),sz:[-.16*z,0,.987],hz:[.10*z,0,.995]};const up=[x,h,.10],dn=[-.02,.07,-.105],f=[.05+ar*.62,1.03+ar*.42,-.17],b=[-.10-ar*.35,.93+ar*.10,.27];if(z>0){P.fl=up;P.fr=dn;P.hr=f;P.hl=b}else{P.fr=m(up);P.fl=m(dn);P.hl=m(f);P.hr=m(b)}return P},mid=z=>({H:[0,.925,0],S:[lean*.8,1.425,0],fl:[z>0?.06:-.03,z>0?.105:.07,.105],fr:[z>0?-.03:.06,z>0?.07:.105,-.105],hl:[.03,.92,.26],hr:[.03,.92,-.26]});return{seq:[0,1,2,3],P:[L(1),mid(-1),L(-1),mid(1)],cyc:1,t,bx:0,ep:[-1,-.35,.25]}};
+Object.assign(D.walk,step(.30,.10,.34,.01,1.5));Object.assign(D.hknee,step(.56,.18,.5,.02,1.0));Object.assign(D.r_a,step(.58,.20,.62,.03,.95));D.r_run.cyc=1;D.f_rope.hop=D.f_hop.hop=1}
 // ---------- movement families that were missing: joint actions, moments, goal ----------
 Object.assign(F,{
 vpull:{j:['الكتف: تقريب ومدّ عند السحب، ثم رجوع الذراع للأعلى','الكوع: ثني ثم مدّ','لوح الكتف: ينزل وينضم عند السحب'],w:'السحب',r:'الرجوع',o:'قوة الظهر وعرضه وقوة القبضة'},

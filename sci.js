@@ -138,7 +138,7 @@ hip:['st','SS','flx','','gmax core',0,'lng'],child:['st','SS','ere lat','gmax tr
 const SD={};'press row curl btri hip lng quad calfw ham hams aham knee pir trix sol qset slr laq saq abd bkick onel side thor'.split(' ').forEach(k=>SD[k]=[-1,.12]);'hsit shx sideb neck'.split(' ').forEach(k=>SD[k]=[1,.12]);SD.lunge=SD.split=[1,.5];
 const TY={C:'انقباض مركزي: العضلة تقصر وهي تعمل',E:'انقباض لامركزي: العضلة تطول وهي تكبح الحركة',H:'انقباض ثابت: لا يتغير طول العضلة تقريباً',S:'إطالة: العضلة تتمدد ولا تنقبض بقوة'};
 // where the movement is now: step, eased progress between two poses, distance from the first pose
-const where=(k,t)=>{const d=Demo.D[k],q=d.seq||[0,1],n=q.length,f=((t/d.t)%1+1)%1*n,i=Math.floor(f),u=Math.min(1,Math.max(0,(f-i-.12)/.76)),e=u*u*(3-2*u),x=X[k],h=x?x[1][i%x[1].length]:'H',mv=Math.min(1,Math.min(u,1-u)*7);return{i,n,u,e,h,mv,far:q[i]?1-e:e}};
+const where=(k,t)=>{const d=Demo.D[k],q=d.seq||[0,1],{i,n,u,e}=Demo.clock(k,t),x=X[k],h=x?x[1][i%x[1].length]:'H',mv=Math.min(1,Math.min(u,1-u)*7);return{i,n,u,e,h,mv,far:q[i]?1-e:e}};
 // main 1, helper .42, stabiliser .16. A little less while lengthening, because effort for the same load is then lower.
 const roles={};const role=k=>roles[k]??=(()=>{const x=X[k];if(!x)return null;const o={};[[x[4],.16,'b'],[x[3],.42,'s'],[x[2],1,'p']].forEach(([s,v,r])=>ex(s).forEach(([i,m])=>o[i]={v:m==='+'?.56:v,r,m}));return o})();
 const work=(k,d,t,o={})=>{const R=role(k),st={};if(!R)return{st};const w=where(k,t),S=w.h==='S';for(const i in R){const r=R[i];let a=r.v;const o=SD[k]&&r.r!=='b';if(S){st[i]=r.r==='b'?{a:.1}:{a:2+(r.r==='p'?1:.5),o};continue}

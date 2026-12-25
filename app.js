@@ -42,7 +42,7 @@ PG.remind={t:'التذكيرات',draw(el){const r=RM(),has=P90T.S.p;el.innerHTM
 // offered once a first session is saved: that is when a reminder makes sense
 new MutationObserver(()=>{const m=$('t9m');if(!N.on||m.querySelector('#rmo')||!P90T.S.p||!P90T.done(P90T.n())||RM().on.main||RM().no||!/^اليوم/.test($('t9h').textContent.trim()))return;m.insertAdjacentHTML('afterbegin','<div class="t9c" id="rmo"><h2>هل نذكّرك بالحصة القادمة؟</h2><p>إشعار واحد في أيام تمرينك، في الساعة التي تختارها.</p><button data-pg="remind">اختر الساعة</button> <button class="t9o" id="rmn">لا شكراً</button></div>');$('rmn').onclick=()=>{setRM({...RM(),no:1});$('rmo').remove()}}).observe($('t9m'),{childList:true});
 // ---------- backup ----------
-const KN=['plan','log','body','tr','fx','kg','pr','tm','rn','old','rm','fd','fs','wt','dy','cr','sp','ml','lb','vd','nx','fn','pf','rh','li','sk','ir'];
+const KN=['plan','log','body','tr','fx','kg','pr','tm','rn','old','rm','fd','fs','wt','dy','cr','sp','ml','lb','vd','nx','fn','pf','rh','li','sk','ir','dp'];
 const read=t=>{const o=JSON.parse(t),d=o.app==='tahaddi-90'?o.data:o;if(!d||typeof d!=='object'||Array.isArray(d)||!KN.some(k=>d[k]&&typeof d[k]==='object'))throw 0;const c={};for(const k of KN)if(d[k]!==undefined)c[k]=d[k];const s=c.plan?.main?.start;if(s&&!/^\d{4}-\d\d-\d\d$/.test(s))throw 0;if(c.log)for(const k in c.log)if(!/^d\d{2,3}$/.test(k))delete c.log[k];return c};
 const info=d=>{const n=Object.values(d.log||{}).filter(x=>x?.done).length,f=Object.keys(d.fx?.log||{}).length;return `${n} حصة من تحدي 90، و${f} يوم في الأقسام الأخرى${d.plan?.main?.start?'، والبداية يوم '+esc(d.plan.main.start):''}`};
 PG.backup={t:'النسخ الاحتياطي',draw(el){el.innerHTML=`<div class="t9c"><h2>احفظ نسخة</h2><p>سجلك محفوظ على هذا الهاتف فقط. احفظ نسخة كل أسبوع في ملفاتك أو أرسلها إلى نفسك.</p><button class="cta t9b" id="zbx">صدّر ملف النسخة</button><button class="t9b t9o" id="zbc">انسخها كنص</button></div>
@@ -68,7 +68,7 @@ function back(){const vis=i=>$(i)&&!$(i).hidden,tour=$('tour');
  if(vis('pg')){shut();return 1}if(vis('live')){history.back();toast('الحصة محفوظة. تكملها من «اليوم».');return 1}if(vis('fl')){$('fe').click();return 1}if(vis('kl')){$('kclose').click();return 1}
  if(B.classList.contains('mm')){P90.open('vpl');scrollTo(0,0);return 1}if(from==='x'){more();return 1}
  const v=document.querySelector('#tabs [aria-selected=true]')?.dataset.v;if(v==='vmain'&&P90T.S.p&&document.querySelector('#t9n [aria-current=true]')?.dataset.t!=='day'&&!$('t9n').hidden){P90T.goto('day');return 1}if(v!=='vpl'){P90.open('vpl');scrollTo(0,0);return 1}return 0}
-if(N.on){N.P.App?.addListener('backButton',()=>{if(!back())N.call('App','exitApp')});N.P.App?.addListener('appStateChange',s=>{if(s.isActive)plan()});N.P.LocalNotifications?.addListener('localNotificationActionPerformed',a=>{const v=a.notification?.extra?.v;if(v==='vmain')P90T.goto('day');else if(v)P90.open(v)});
+if(N.on){N.P.App?.addListener('backButton',()=>{if(!back())N.call('App','exitApp')});N.P.App?.addListener('appStateChange',s=>{if(s.isActive)plan()});N.P.LocalNotifications?.addListener('localNotificationActionPerformed',a=>{const v=a.notification?.extra?.v;if(v==='vmain')P90T.goto('day');else if(v?.startsWith('p:'))page(v.slice(2));else if(v)P90.open(v)});
  N.ready.then(()=>{plan();setTimeout(()=>N.call('SplashScreen','hide').catch(()=>{}),250)})}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pg').hidden)shut()});
 // replan when a session is saved or the programme changes

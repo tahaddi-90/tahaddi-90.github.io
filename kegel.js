@@ -95,7 +95,7 @@ function anat(cv,b,f){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;
  const fy=222-f*30,on=Math.max(0,f),col=`rgb(${255-on*47},${154-on*102},${128-on*102})`,L=()=>{g.moveTo(90,220);g.quadraticCurveTo(125,2*fy-220,160,220)};P(L,null,ink,14+on*3);P(L,null,col,10+on*3);
  if(Math.abs(f)>.12){const u=f>0?-1:1,y=f>0?168:240;P(()=>{for(const x of[125]){g.moveTo(x,y-u*12);g.lineTo(x,y+u*10);g.moveTo(x-8,y+u*2);g.lineTo(x,y+u*10);g.lineTo(x+8,y+u*2)}},null,ink,8);P(()=>{const x=125;g.moveTo(x,y-u*12);g.lineTo(x,y+u*10);g.moveTo(x-8,y+u*2);g.lineTo(x,y+u*10);g.lineTo(x+8,y+u*2)},null,f>0?'#fff':'#ffd23c',4)}
  g.setTransform(1,0,0,1,0,0)}
-const poseAt=(cv,k,m,b)=>{const key=X[k].d,d=D[key],q=/lie|child/.test(key)?b:m;Demo.draw(cv,key,d.t*(.12+.76*q)/2,{still:true})};
+const poseAt=(cv,k,m,b)=>{const key=X[k].d,d=D[key],q=/lie|child/.test(key)?b:m;Demo.draw(cv,key,Demo.at?Demo.at(key,q):d.t*(.12+.76*q)/2,{still:true})};
 const ease=(c,s,dt,t)=>{const z=Math.min(1,dt*(t<2?9:s?3/Math.min(t,5)*1.6:3));return z};
 const N={},rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const go=(o,s,dt)=>{const z=ease(0,1,dt,s[0]);o.b+=(s[2]-o.b)*z;o.f+=(s[3]-o.f)*z;o.m+=(s[4]-o.m)*z};
