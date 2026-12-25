@@ -63,7 +63,7 @@ const ptr=(i,b,n)=>{g.bindBuffer(g.ARRAY_BUFFER,b);g.enableVertexAttribArray(i);
 const act=k=>{if(!acts[k]){const[a,b]=(A[k]||'|').split('|').map(x=>x.split(' ').filter(Boolean)),v=new Float32Array(G.n);G.M.forEach((m,j)=>{const w=a.includes(MG[j])?1:b.includes(MG[j])?.45:0;if(w)for(let i=0;i<v.length;i++)v[i]=Math.max(v[i],m[i]*w)});acts[k]=vb(v)}return acts[k]};
 const on=()=>window.ANA&&ANA.ready,hl=()=>on()?(Demo.skin&&ANA.man?ANA.man.hl:ANA.H.hl):G.hl;
 // pose
-function pose(d,t){const q=d.seq||[0,1],n=q.length,f=((t/d.t)%1+1)%1*n,i=Math.floor(f),u=clamp((f-i-.12)/.76),e=u*u*(3-2*u),a=d.P[q[i]],b=d.P[q[(i+1)%n]],o={},Z=[0,0,1];for(const k of['H','S','hl','hr','fl','fr'])o[k]=mix(a[k],b[k],e);const df=(k,z)=>mix(a[k]||z,b[k]||z,e);o.sz=nor(df('sz',Z));o.nz=a.nz||b.nz?nor(mix(a.nz||a.sz||Z,b.nz||b.sz||Z,e)):o.sz;o.hz=nor(df('hz',Z));const hd=p=>p.hd||add(p.S,nor(sub(p.S,p.H)),.27),md=p=>p.M||mix(p.H,p.S,.5);o.hd=mix(hd(a),hd(b),e);o.M=mix(md(a),md(b),e);o.toe=a.toe;return o}
+function pose(d,t){const q=d.seq||[0,1],n=q.length,f=((t/d.t)%1+1)%1*n,i=Math.floor(f),u=clamp((f-i-.12)/.76),e=u*u*(3-2*u),a=d.P[q[i]],b=d.P[q[(i+1)%n]],o={},Z=[0,0,1];for(const k of['H','S','hl','hr','fl','fr'])o[k]=mix(a[k],b[k],e);const df=(k,z)=>mix(a[k]||z,b[k]||z,e);o.sz=nor(df('sz',Z));o.nz=a.nz||b.nz?nor(mix(a.nz||a.sz||Z,b.nz||b.sz||Z,e)):o.sz;o.hz=nor(df('hz',Z));const hd=p=>p.hd||add(p.S,nor(sub(p.S,p.H)),.27),md=p=>p.M||mix(p.H,p.S,.5);o.hd=mix(hd(a),hd(b),e);o.M=mix(md(a),md(b),e);o.toe=a.toe;if(a.epl||b.epl)o.epl=mix(a.epl||d.epl||d.ep||[-1,-.3,.2],b.epl||d.epl||d.ep||[-1,-.3,.2],e);return o}
 function ik(a,b,l1,l2,pole){let d=sub(b,a),n=len(d);const u=nor(d),m=l1+l2-.002;n=clamp(n,.05,m);b=add(a,u,n);const c=(l1*l1-l2*l2+n*n)/(2*n),h=Math.sqrt(Math.max(0,l1*l1-c*c)),p=orth(pole,u);return{j:add(add(a,u,c),p,h),e:b,f1:add(mul(p,Math.max(c,.02)),u,-h),f2:add(mul(p,Math.max(n-c,.02)),u,h)}}
 const TUCK=/^(push|pike|close|plank|climber|walkout)$/,GRIP=/^(squat|press|tri|row|fpress|pover|curl|march|thr|towel|bpress|bohp|btri|bsquat|brow|bapart|bcurl|bthr)$/;
 const low=(a,b,l1,l2,p,z)=>{let r;for(const t of[0,.25,.5,.75,1]){r=ik(a,b,l1,l2,mix(nor(p),[0,.35,z],t));if(r.j[1]>.045)break}return r};
@@ -71,7 +71,7 @@ function frames(key,o){const d=D[key],J=[],flip=p=>[p[0],p[1],-p[2]],ep=d.ep||[-
  J[0]={...sp(o.H,o.M,o.hz)};J[1]=F(o.M,sub(o.S,o.H),cross(nor(sub(o.S,o.H)),nor(add(o.sz,o.hz))));J[2]=F(o.S,sub(o.S,o.M),cross(nor(sub(o.S,o.M)),o.sz));J[3]=F(o.S,sub(o.hd,o.S),cross(nor(sub(o.hd,o.S)),o.nz));
  const grip=[];
  [1,-1].forEach((z,q)=>{const sh=add(o.S,o.sz,.18*z),hp=add(o.H,o.hz,.1*z),b=4+8*q;let w=z>0?o.hl:o.hr,a;
-  if(key==='side'&&z<0){const e=[sh[0],.05,0];a={j:e,e:[sh[0],.05,.27],f1:[0,0,-1],f2:[0,1,0]}}else a=low(sh,w,.3,.27,z>0?(d.epl||ep):key==='side'?[0,0,1]:flip(ep),z);
+  if(key==='side'&&z<0){const e=[sh[0],.05,0];a={j:e,e:[sh[0],.05,.27],f1:[0,0,-1],f2:[0,1,0]}}else a=low(sh,w,.3,.27,z>0?(o.epl||d.epl||ep):key==='side'?[0,0,1]:flip(ep),z);
   J[b]=F(sh,sub(a.j,sh),mul(a.f1,-1));const fs=nor(sub(a.e,a.j)),flat=a.e[1]<.1;J[b+1]=F(a.j,fs,flat&&Math.abs(fs[1])<.5?[0,-1,0]:mul(a.f2,-1));
   let hs=fs,hu=J[b+1].u,cr=.35;if(flat){hs=Math.abs(fs[1])>.6?[1,0,.12*z]:[fs[0],0,fs[2]];hu=/^(bridge|tilt|bug|fly|ham|knee|b90|lie)$/.test(key)?[0,-1,0]:[0,-1,0];cr=.06}
   else if(!/curl|lie/.test(key)){const tw=(/^(pike|bpress|press|bohp|thr|bthr)$/.test(key)?1.2:.95)*z,v=cross(fs,hu);hu=add(mul(hu,Math.cos(tw)),v,Math.sin(tw)*-1)}
