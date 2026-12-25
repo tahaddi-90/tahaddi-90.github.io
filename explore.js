@@ -7,11 +7,11 @@ const ok=()=>window.ANA&&ANA.ready,isM=i=>!!M[i],nm=i=>SCI.name(i),lt=i=>(M[i]||
 const VW=[['أمام',-Math.PI/2],['جانب',0],['خلف',Math.PI/2]];
 let live=0;const loop=f=>{const my=++live,host=$("pg").lastChild;let last=0,slow=0,n=0;const run=t=>{if(my!==live||$("pg").hidden||!host.isConnected)return;requestAnimationFrame(run);if(t-last<30)return;const dt=Math.min(100,t-last);last=t;if(document.hidden)return;f(dt/1000);
  // a phone that cannot keep up gets the light body
- if(++n>25&&!ANA.slow){slow+=dt>75?1:-.5;if(slow<0)slow=0;if(slow>40)ANA.slow=1}};requestAnimationFrame(run)};
+ if(++n>25&&!ANA.slow){slow+=dt>75?1:-.5;if(slow<0)slow=0;if(slow>40){slow=0;if(ANA.res!==2&&devicePixelRatio>2)ANA.res=2;else ANA.slow=1}}};requestAnimationFrame(run)};
 const wait=el=>{el.innerHTML='<div class="ax0" role="status"><i></i>يُحمَّل النموذج التشريحي</div>'};
 const none='<div class="t9c"><h2>تعذر عرض النموذج</h2><p>هاتفك لا يدعم الرسم ثلاثي الأبعاد المطلوب. المعلومات أدناه تعمل كاملة.</p></div>';
 // ---------- drawing the standing body ----------
-function stand(c,o){const g=Demo.g,cv=Demo.cv,w=c.clientWidth,h=c.clientHeight;if(!w||!h||!g||g.isContextLost())return;const r=Math.min(2,devicePixelRatio||1),W=Math.round(w*r),H=Math.round(h*r);if(c.width!==W||c.height!==H){c.width=W;c.height=H}if(cv.width<W||cv.height<H){cv.width=Math.max(cv.width,W);cv.height=Math.max(cv.height,H)}
+function stand(c,o){const g=Demo.g,cv=Demo.cv,w=c.clientWidth,h=c.clientHeight;if(!w||!h||!g||g.isContextLost())return;const r=Math.min(w*h>50000&&!ANA.slow?ANA.res||3:2,devicePixelRatio||1),W=Math.round(w*r),H=Math.round(h*r);if(c.width!==W||c.height!==H){c.width=W;c.height=H}if(cv.width<W||cv.height<H){cv.width=Math.max(cv.width,W);cv.height=Math.max(cv.height,H)}
  g.viewport(0,0,W,H);g.disable(g.SCISSOR_TEST);g.depthMask(true);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT|g.STENCIL_BUFFER_BIT);const cy=Math.cos(o.yaw),sy=Math.sin(o.yaw),cp=Math.cos(o.pitch),sp=Math.sin(o.pitch),k=Math.min(h/1.95,w/1.12)*o.zoom;
  const q=c.q={J:ANA.stand(),V:[cy,0,sy,0,sy*sp,cp,-cy*sp,0,-sy*cp,sp,cy*cp,0],fit:[o.x,o.y,2*k/w,2*k/h],persp:.1,shadow:false,calm:.12,rim:[.35,.55,.65],...o};ANA.body(q);o.after?.(q);const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);x.drawImage(cv,0,cv.height-H,W,H,0,0,W,H)}
 // which part is under the finger: the same picture drawn with one colour per part
