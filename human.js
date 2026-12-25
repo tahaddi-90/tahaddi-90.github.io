@@ -14,7 +14,7 @@ for(const p of D.child?.P||[]){p.fl=[-.55,.06,.13];p.fr=[-.55,.06,-.13]}
 if(D.climber)D.climber.kp=[1,.3,0];
 let G=null;
 let Q=R,LS=[];
-async function load(){const q=await fetch('human.bin?v=44');if(!q.ok)throw Error('human '+q.status);const a=await new Response(q.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),l=new DataView(a).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(a,4,l))),n=h.n;let o=4+l;const T=(C,k)=>{const b=k*C.BYTES_PER_ELEMENT,v=new C(a.slice(o,o+b));o+=b;return v};
+async function load(){const q=await fetch('human.bin?v=45');if(!q.ok)throw Error('human '+q.status);const a=await new Response(q.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),l=new DataView(a).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(a,4,l))),n=h.n;let o=4+l;const T=(C,k)=>{const b=k*C.BYTES_PER_ELEMENT,v=new C(a.slice(o,o+b));o+=b;return v};
  const P=Float32Array.from(T(Int16Array,3*n),v=>v/16000),I=T(Uint16Array,h.t),N=Float32Array.from(T(Int8Array,3*n),v=>v/127),BI=T(Uint8Array,4*n),BW=Float32Array.from(T(Uint8Array,4*n),v=>v/255),A=T(Uint8Array,n),K=T(Uint8Array,n),O=new Float32Array(2*n);for(let i=0;i<n;i++){O[2*i]=A[i]/255;O[2*i+1]=K[i]}
  Q=h.Q;LS=h.LS;MG=h.m;G={n,P,I,N,BI,BW,O,M:h.m.map(()=>Float32Array.from(T(Uint8Array,n),v=>v/255)),hl:h.hl,eye:h.eye,nip:h.nip}}
 let MG=[];
@@ -107,7 +107,7 @@ function frames(key,o){const d=D[key],J=[],flip=p=>[p[0],p[1],-p[2]],ep=d.ep||[-
   J[b+7]=F(l.e,s,u)});return[J,grip]}
 // ---------- equipment modelled in Blender (tools3d/gear.py): shape, soft shadow in the corners, and real materials ----------
 let GR=null,pg=null,UG={};
-const readGear=async()=>{const q=await fetch('gear.bin?v=44');if(!q.ok)throw Error('gear '+q.status);const a=await new Response(q.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),l=new DataView(a).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(a,4,l))),n=h.n,o=4+l;return{...h,P:new Int16Array(a.slice(o,o+6*n)),I:new Uint16Array(a.slice(o+6*n,o+6*n+2*h.t)),N:new Int8Array(a.slice(o+6*n+2*h.t,o+9*n+2*h.t)),A:new Uint8Array(a.slice(o+9*n+2*h.t,o+10*n+2*h.t))}};
+const readGear=async()=>{const q=await fetch('gear.bin?v=45');if(!q.ok)throw Error('gear '+q.status);const a=await new Response(q.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),l=new DataView(a).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(a,4,l))),n=h.n,o=4+l;return{...h,P:new Int16Array(a.slice(o,o+6*n)),I:new Uint16Array(a.slice(o+6*n,o+6*n+2*h.t)),N:new Int8Array(a.slice(o+6*n+2*h.t,o+9*n+2*h.t)),A:new Uint8Array(a.slice(o+9*n+2*h.t,o+10*n+2*h.t))}};
 const GV=`precision highp float;attribute vec3 p,n;attribute float ao;uniform vec4 M[3];uniform vec3 sc;uniform float ps,sh,lf;uniform vec4 V[3],fit;varying vec3 vn,vw,vl,vp;varying float vo;void main(){vec3 q=p*ps;vec4 w=vec4(q,1.);vec3 P=vec3(dot(M[0],w),dot(M[1],w),dot(M[2],w)),k=n/(sc*sc),N=normalize(vec3(dot(M[0].xyz,k),dot(M[1].xyz,k),dot(M[2].xyz,k)));if(sh>.5&&sh<1.5)P=vec3(P.x+P.y*(.28+(sh-1.)*.22),.002,P.z-P.y*(.22-(sh-1.)*.16));vw=N;vp=P;vl=q*sc;vo=ao;vn=vec3(dot(V[0].xyz,N),dot(V[1].xyz,N),dot(V[2].xyz,N));vec3 e=vec3(dot(V[0].xyz,P),dot(V[1].xyz,P),dot(V[2].xyz,P));gl_Position=vec4((e.x-fit.x)*fit.z,(e.y-fit.y)*fit.w,-(e.z+lf)*.22,1.);}`;
 const GF=()=>`precision highp float;varying vec3 vn,vw,vl,vp;varying float vo;uniform vec3 col;uniform vec2 rm;uniform float sh,wd;
 ${ANA.SHF}
