@@ -18,16 +18,23 @@ const cv=k=>{if(k)put('p90-cv',k);const v=get('p90-cv');return v==='m'||v==='x'?
 const hash=s=>{let x=2166136261;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);x=Math.imul(x^(c&255),16777619)>>>0;x=Math.imul(x^(c>>8),16777619)>>>0}return x.toString(16).padStart(8,'0')};
 let au=null,CL=null;const clip=(t,l)=>{const g=cv();if(g==='x'||!window.P90VO?.[l])return null;CL??={};const L=CL[l]??=new Set(P90VO[l].match(/.{8}/g)),h=hash(t.trim());return L.has(h)?`voice/${l}-${g}/${h}.mp3`:null};
 const play=(u,r)=>new Promise(y=>{const a=au??=new Audio;let end=0;const z=v=>{if(end)return;end=1;clearTimeout(w);a.onended=a.onerror=a.onpause=null;y(v)},w=setTimeout(()=>z(true),15000);a.onended=()=>z(true);a.onerror=()=>z(null);a.src=u;a.playbackRate=r;a.preservesPitch=true;a.play().then(()=>{a.onpause=()=>{if(!a.ended)z(false)}},e=>z(e?.name==='AbortError'?false:null))});
-async function speak(t,o={}){const me=++id,l=o.lang||lang(),r=Math.max(.5,Math.min(2,(o.rate||1)*rate()));t=String(t||'');if(!t)return false;if(l!=='ar'&&/[\u0600-\u06ff]/.test(t))t=window.P90L?.tr(t,l)||t;
- {au?.pause();const c=clip(t,l);if(c){if(app)N.call('TextToSpeech','stop').catch(()=>{});else wstop?.();const ok=await play(c,Math.max(.75,Math.min(1.5,r)));if(ok!==null||me!==id){if(ok)last={ok:true,l};return!!ok}}}
+// a text whose pieces are all recorded is played piece by piece: "راحة. التالي. سكوات"
+const pieces=(t,l)=>{const a=(t.match(/[^.!؟:]+[.!؟:]*/g)||[]).map(x=>x.trim()).filter(Boolean);if(a.length<2)return null;const u=a.map(x=>{const b=x.replace(/[.!؟:]+$/,'');return clip(x,l)||clip(b,l)||clip(b+'.',l)||clip(b+'!',l)});return u.every(Boolean)?u:null};
+let now=null;const speak=(t,o={})=>{const k={n:o.n,t:Date.now()};now=k;return speak0(t,o).finally(()=>{if(now===k)now=null})},busy=()=>!!now&&!now.n&&Date.now()-now.t<9000;
+const ONE=['','واحد','اثنان','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة','عشرة','أحد عشر','اثنا عشر','ثلاثة عشر','أربعة عشر','خمسة عشر','ستة عشر','سبعة عشر','ثمانية عشر','تسعة عشر'],TEN=['','','عشرون','ثلاثون','أربعون','خمسون'],word=n=>n<20?ONE[n]:n>59?String(n):(n%10?ONE[n%10]+' و':'')+TEN[n/10|0];
+// the count: said only when nothing more important is being said
+const count=(n,more='',r)=>busy()?false:(speak(word(n)+'.'+(more?' '+more:''),{n:!more,rate:r}),true),soft=t=>busy()?false:(speak(t),true),warm=L=>{const l=lang();for(const t of L)for(const u of[clip(t,l)||pieces(t,l)].flat())if(u&&!app)fetch(u).catch(()=>{})};
+async function speak0(t,o={}){const me=++id,l=o.lang||lang(),r=Math.max(.5,Math.min(2,(o.rate||1)*rate()));t=String(t||'');if(!t)return false;if(l!=='ar'&&/[\u0600-\u06ff]/.test(t))t=window.P90L?.tr(t,l)||t;
+ {au?.pause();const c=clip(t,l);if(c){if(app)N.call('TextToSpeech','stop').catch(()=>{});else wstop?.();const ok=await play(c,Math.max(.75,Math.min(1.5,r)));if(ok!==null||me!==id){if(ok)last={ok:true,l};return!!ok}}
+ else{const q=pieces(t,l);if(q){if(app)N.call('TextToSpeech','stop').catch(()=>{});else wstop?.();let ok=true;for(const u of q){ok=await play(u,Math.max(.75,Math.min(1.5,r)));if(me!==id||!ok)break}if(me!==id)return false;if(ok!==null){if(ok)last={ok:true,l};return!!ok}}}}
  // a sentence that has no translation yet is read with an Arabic voice, never spelled by a foreign one
  const s=/[\u0600-\u06ff]/.test(t)?'ar':l;
  if(!VL?.length)await(load._p=load._p||load().finally(()=>{load._p=null}));if(me!==id)return false;const v=pick(s);
  if(app){for(let k=0;k<6;k++){const tags=v?[v.lang]:TAG[s];for(const g of tags){if(me!==id)return false;try{await N.call('TextToSpeech','speak',{text:t,lang:g,rate:r,queueStrategy:0,...(v?{voice:v.i}:{})});last={ok:true,l:s};return true}catch(e){if(/initiali|available/i.test(e?.message||''))break}}await wait(350)}if(me===id)miss(s);return false}
  if(!web){miss(s);return false}if(!v&&VL?.length){miss(s);return false}
  return new Promise(y=>{wstop();const u=new window.SpeechSynthesisUtterance(t);u.lang=v?.lang||TAG[s][0];if(v?.o)u.voice=v.o;u.rate=r;u.onend=()=>{last={ok:true,l:s};y(true)};u.onerror=e=>{if(!/cancel|interrupt|not-allowed/.test(e.error||''))miss(s);y(false)};window.P90SAY._u=u;wspeak(u)})}
-const stop=()=>{id++;au?.pause();if(app)N.call('TextToSpeech','stop').catch(()=>{});else wstop?.()};
-window.P90SAY={cv,clip,speak,stop,load,of,pick,lang,LS,NM,app,get last(){return last}};
+const stop=()=>{id++;now=null;au?.pause();if(app)N.call('TextToSpeech','stop').catch(()=>{});else wstop?.()};
+window.P90SAY={count,soft,busy,word,warm,pieces,cv,clip,speak,stop,load,of,pick,lang,LS,NM,app,get last(){return last}};
 // the pages' own calls go through the same door
 const over=(o,k,v)=>{try{Object.defineProperty(o,k,{value:v,configurable:true,writable:true})}catch{}};
 if(app||!web){window.SpeechSynthesisUtterance=function(t){this.text=t};over(window,'speechSynthesis',{cancel:stop,speak:u=>speak(u.text,{rate:u.rate}).then(ok=>(ok?u.onend:u.onerror)?.({})),getVoices:()=>[]})}

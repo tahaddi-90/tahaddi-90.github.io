@@ -250,7 +250,7 @@ function report(s,p,o={}){const f=F[s.k],lv=s.lv||0,vs=versus(s,p),N=[1,2,3][lv]
  if(!s.h&&lv&&s.rom!=null)h+=`<p class="frm">المدى ${Math.min(100,s.rom)}%${s.tm?'، ومدة التكرار '+s.tm+' ثانية':''}${lv>1&&s.cs!=null?'، والثبات بين التكرارات '+s.cs+'%':''}.</p>`;
  for(const x of unseen(s))h+=`<p class="frm">${x}</p>`;return h}
 // one spoken line for the rest
-function speak(s,p){const e=top(s,1)[0],vs=versus(s,p);if(s.q==null)return'';return(s.h?`ثبات صحيح ${s.h.g} ثانية. `:`${s.done===1?'تكرار واحد':s.done===2?'تكراران':s.done+(s.done<11?' تكرارات':' تكراراً')}، ${s.c?s.c===s.done?'كلها صحيحة':'الصحيح منها '+s.c:'ولا واحد صحيح'}. `)+(vs?.fix.length?'تحسّنت. ':'')+(e?'ركّز: '+txt(e[0],s.k,1).s+'. ':'تقنية ممتازة. ')}
+function speak(s,p){const e=top(s,1)[0],vs=versus(s,p);if(s.q==null)return'';return(s.h?s.h.g<5?'ثبات قصير. ':`ثبات صحيح ${Math.min(60,Math.floor(s.h.g/5)*5)} ثانية. `:`${s.done===1?'تكرار واحد':s.done===2?'تكراران':s.done+(s.done<11?' تكرارات':' تكراراً')}. ${s.c?s.c===s.done?'كلها صحيحة':'الصحيح منها '+s.c:'ولا واحد صحيح'}. `)+(vs?.fix.length?'تحسّنت. ':'')+(e?'ركّز: '+txt(e[0],s.k,1).s+'. ':'تقنية ممتازة. ')}
 const focus=(s,old)=>{const e=s&&top(s,1)[0];return e?'ركّز: '+txt(e[0],s.k,1).s+(old?'. '+T[e[0]].x:''):''};
 // small record for the diary
 const pack=(a)=>{const s=A.merge(a);if(!s)return null;const o={c:s.c,b:s.b,i:s.i,u:s.u,q:s.q,er:s.er,s:a.filter(Boolean).map(x=>x.q)};if(s.h)o.h=s.h;for(const k of['rom','tm','cs'])if(s[k]!=null)o[k]=s[k];return o.c+o.b+o.i+o.u||o.h&&o.h.g+o.h.b?o:null};
