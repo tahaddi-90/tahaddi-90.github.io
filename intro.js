@@ -55,7 +55,7 @@ const show=()=>{const t=T[L],i=K.indexOf(L)+1;D.dir=L==='ar'?'rtl':'ltr';D.lang=
 const end=v=>{put('p90-intro','1');D.close();if(v)P90.open(v)};
 D.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.l){L=d.l;put('p90-lang',L);show();D.querySelector(`[data-l=${L}]`).focus()}else if(d.x)end();else if(d.g)end(d.g);else if(d.n){if(n===3&&d.n>0)return end('vpl');n=Math.max(0,Math.min(3,n+ +d.n));show();D.querySelector('.nx').focus()}};
 D.addEventListener('cancel',()=>put('p90-intro','1'));
-const open=()=>{n=0;show();if(!D.open)D.showModal();D.querySelector('.nx').focus()};H.onclick=()=>{L='ar';open()};
+const open=()=>{n=0;show();if(!D.open)D.showModal();D.querySelector('.nx').focus()};H.onclick=()=>{L=window.P90L?.lg||'ar';open()};
 let l=0,t0=0;const tick=q=>{requestAnimationFrame(tick);if(!D.open||q-l<34)return;l=q;const s=rm?1.6:q/1000;D.querySelectorAll('canvas[data-k]').forEach(c=>Demo.draw(c,c.dataset.k,s,c.dataset.y?{floor:[.33,.4,.42],yaw:+c.dataset.y}:c.closest('.c')?{}:{floor:[.11,.23,.27]}));const a=document.getElementById('spn');if(a&&!rm){a.textContent=Math.floor(s/3)%12+1;document.getElementById('spt').textContent=30-Math.floor(s)%30}};requestAnimationFrame(tick);
 show();if(!get('p90-intro'))open();window.P90TOUR=H.onclick;
 }

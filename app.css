@@ -92,3 +92,6 @@ html .axv.axv2{height:min(62dvh,640px);background:radial-gradient(ellipse 70% 55
 #hplc{margin:0 0 14px}#hplc b,#hplc small{display:block}#hplc small{font-weight:400;font-size:15px;color:var(--mut)}
 /* the live screen's buttons: always full rows, with the sound button */
 html #live.v2 #lbar button:not(#lplay){grid-column:span 2!important}html #live.v2 #lbar #lsay:not(#lplay),html #live.v2 #lbar #lend:not(#lplay){grid-column:span 3!important}html #live.v2.nc #lbar:not(:has(#ladd:not([hidden]))) button:not(#lplay){grid-column:span 3!important}html #live.v2:not(.nc) #lbar:has(#ladd:not([hidden])) button:not(#lplay){grid-column:span 2!important}
+
+html[dir=ltr] #pg header button::before{transform:rotate(-135deg)}html[dir=ltr] summary::before{transform:rotate(-135deg)}html[dir=ltr] details[open]>summary::before{transform:rotate(-45deg)}html[dir=ltr] .ml button::after{transform:rotate(-135deg)}
+html[dir=ltr] nav button{font-size:12px!important;letter-spacing:-.6px}html[dir=ltr] :is(#wm,#axw,#vmain .t9m,#pfb,#vwr,#plb,.tkr,#more .mg) button,html[dir=ltr] .t9m button{padding-inline:3px;font-size:13.5px;letter-spacing:-.2px;overflow-wrap:break-word;hyphens:auto}html[dir=ltr] :is(#pg td,#pg label){overflow-wrap:anywhere;hyphens:auto}html[dir=ltr] #pfb button{flex:none;width:auto;padding-inline:10px}
