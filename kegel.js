@@ -114,7 +114,7 @@ function anat(cv,b,f){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;
  g.setTransform(1,0,0,1,0,0)}
 const poseAt=(cv,k,m,b,f=0)=>{const key=X[k].d,d=D[key],q=/lie|child/.test(key)?b:m;Demo.draw(cv,key,Demo.at?Demo.at(key,q):d.t*(.12+.76*q)/2,{still:true,xr:.12+.88*Math.max(0,f),floor:[.05,.13,.17]})};
 const ease=(c,s,dt,t)=>{const z=Math.min(1,dt*(t<2?9:s?3/Math.min(t,5)*1.6:3));return z};
-const N={},rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const N={},rm=false;
 const go=(o,s,dt)=>{const z=ease(0,1,dt,s[0]);o.b+=(s[2]-o.b)*z;o.f+=(s[3]-o.f)*z;o.m+=(s[4]-o.m)*z};
 const WN=['الخطوات الأولى','تجد العضلة بسهولة','شد أطول','تحكم أفضل','الآن جالساً','ثبات أقوى','تنسيق مع النفس','تحمّل أطول','الآن واقفاً','سرعة وتحكم','أقوى شد','حافظ على قوتك'];let SHOW=null,run=null,ac,lock,last=0;
 const beep=(f,n=.18)=>{try{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.2,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+n);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+n)}catch{}};
@@ -125,9 +125,9 @@ function start(ks,kind){try{ac=ac||new(window.AudioContext||webkitAudioContext)(
 function end(ok){const r=run;if(!r)return;run=null;$('kl').hidden=true;B.style.overflow='';lock?.release?.().catch(()=>{});try{speechSynthesis.cancel()}catch{}
  const m=$(r.kind==='h'?'hm':r.kind==='c'?'cm':'km');if(ok){beep(880,.6);if(r.kind!=='try'){if(r.skip)m.textContent='تخطيت جزءاً، فلم تُحسب الحصة.';else{const w=week(),t={...today()};if(r.kind==='k'&&t.k>=3)m.textContent='أكملت 3 حصص اليوم، فلم تُحسب هذه.';else{if(r.kind!=='k')t[r.kind]=1;if(r.kind!=='h'&&t.k<3){t.k++;S.tot++}S.log[ago(0)]=t;m.textContent=!save()?'لم يتم الحفظ. تأكد من وجود مساحة في الهاتف.':week()>w?'أسبوع جديد. الخطة ارتفعت قليلاً.':'حُفظت الحصة.'}}}}
  ui();if(r.kind==='c'&&window.P90K21){P90K21.end(ok,r.skip);if(ok&&S.voice)P90SAY.speak(P90K21.bye(),{lang:P90K21.lg()})}r.from?.focus?.({preventScroll:true})}
-function frame(n){requestAnimationFrame(frame);const dt=Math.min(.25,(n-last)/1000);if(dt<.03)return;last=n;
- if(run){if(run.p)return;run.e+=dt;run.all+=dt;let q=run.a[run.i];if(run.e>=q.s[0]){run.e-=q.s[0];if(++run.i>=run.a.length)return end(true);q=run.a[run.i];cue()}
-  go(run.o,q.s,dt);$('ksec').textContent=Math.max(1,Math.ceil(q.s[0]-run.e));$('krg').style.strokeDashoffset=100*Math.min(1,run.e/q.s[0]);$('krw').style.transform=`scale(${1-.1*Math.max(0,run.o.f)})`;$('kbar').firstChild.style.width=run.all/run.T*100+'%';anat($('kan'),run.o.b,run.o.f);if(X[q.k].d)poseAt($('kpose'),q.k,run.o.m,run.o.b,run.o.f);return}
+function frame(n){requestAnimationFrame(frame);const rd=Math.min(4,(n-last)/1000),dt=Math.min(.25,rd);if(dt<.03)return;last=n;
+ if(run){if(run.p)return;run.e+=rd;run.all+=rd;let q=run.a[run.i];if(run.e>=q.s[0]){run.e-=q.s[0];if(++run.i>=run.a.length)return end(true);q=run.a[run.i];cue()}
+  if(!q.r&&X[q.k].d){const u=.5-.5*Math.cos(run.e/q.s[0]*4*Math.PI);run.o.m=u;run.o.b=.15+.7*u;run.o.f*=.9}else go(run.o,q.s,dt);$('ksec').textContent=Math.max(1,Math.ceil(q.s[0]-run.e));$('krg').style.strokeDashoffset=100*Math.min(1,run.e/q.s[0]);$('krw').style.transform=`scale(${1-.1*Math.max(0,run.o.f)})`;$('kbar').firstChild.style.width=run.all/run.T*100+'%';anat($('kan'),run.o.b,run.o.f);if(X[q.k].d)poseAt($('kpose'),q.k,run.o.m,run.o.b,run.o.f);return}
  if($('vkg').hidden&&$('vhw').hidden)return;
  {const c=$('chp'),r=c.getBoundingClientRect();if(r.width&&r.bottom>0&&r.top<innerHeight){const a=SHOW??=['fly','wind','crab'].flatMap(k=>[...X[k].c(),...X[k].c()].map(s=>[k,s])),o=N.chp??={b:.3,f:0,m:0,i:0,e:0};if(rm){o.i=a.length-1;o.f=.8;o.m=1}else{o.e+=dt;if(o.e>=a[o.i][1][0]){const k=a[o.i][0];o.e=0;o.i=(o.i+1)%a.length;if(a[o.i][0]!==k)o.m=a[o.i][1][4]}go(o,a[o.i][1],dt)}const[k,s]=a[o.i],t=X[k].n+': '+s[1];if($('chc').textContent!==t)$('chc').textContent=t;poseAt(c,k,o.m,o.b,o.f)}}
  document.querySelectorAll('canvas[data-an]').forEach(c=>{const r=c.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)return;const k=c.dataset.an,o=N[k]??={b:.3,f:0,m:0,i:0,e:0},a=cyc(k);o.i%=a.length;

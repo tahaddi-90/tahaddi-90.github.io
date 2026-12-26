@@ -1,6 +1,6 @@
 // The 90-day challenge: questions and readiness screen, today's session, player, plan, progress, tests, library, settings, phone navigation.
 {
-const X=P90E,{E,M}=X,$=i=>document.getElementById(i),LS='p90-data',LV='p90-live',pad=n=>String(n).padStart(2,'0'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches,esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const X=P90E,{E,M}=X,$=i=>document.getElementById(i),LS='p90-data',LV='p90-live',pad=n=>String(n).padStart(2,'0'),rm=false,esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const all=()=>{try{return JSON.parse(localStorage.getItem(LS))||{}}catch{return{}}},write=o=>{try{localStorage.setItem(LS,JSON.stringify({...all(),...o}));return true}catch{return false}};
 const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),noon=s=>new Date(s+'T12:00'),today=()=>iso(new Date()),key=n=>'d'+pad(n),mm=s=>Math.floor(s/60)+':'+pad(Math.floor(s%60)),DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],WK=[6,0,1,2,3,4,5];
 let S={v:1,p:null,s:{},n:0,rec:0,t:[],set:{w:0,r:0,snd:1,say:1,rec:1},...(all().tr||{})};S.set={w:0,r:0,snd:1,say:1,cnt:1,rec:1,...S.set};
