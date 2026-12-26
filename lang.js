@@ -2,7 +2,9 @@
 // The code of the pages goes on reading its own Arabic text (textContent), and speech, notices, dialogs, dates and drawn pictures go through the same door. Made by handoff/i18n/build.py.
 (()=>{
 const LS=['ar','en','fr','es'],AR=/[\u0600-\u06ff]/,me=document.currentScript?.src||'',q=me.includes('?')?me.slice(me.indexOf('?')):'';
-const get=()=>{try{const l=localStorage.getItem('p90-lang');return LS.includes(l)?l:'ar'}catch{return'ar'}},lg=get(),D=new Map,C=new Map,miss=new Set;
+const get=()=>{try{const l=localStorage.getItem('p90-lang');if(LS.includes(l))return l;
+ // the first time: the language of the phone. Who already uses the app stays with Arabic until they choose
+ if(!localStorage.getItem('p90-intro')&&!localStorage.getItem('p90-film')&&!localStorage.getItem('p90-data')){const w=(navigator.languages||[navigator.language]).map(x=>String(x).slice(0,2).toLowerCase()).find(x=>LS.includes(x));if(w){localStorage.setItem('p90-lang',w);return w}}return'ar'}catch{return'ar'}},lg=get(),D=new Map,C=new Map,miss=new Set;
 const PRE=[],W=[[/^نموذج ثلاثي الأبعاد يؤدي (.+)$/,{en:'3D model doing $1',fr:'Modèle 3D qui effectue $1',es:'Modelo 3D haciendo $1'}],[/^تذكير (.+)$/,{en:'Reminder: $1',fr:'Rappel : $1',es:'Recordatorio: $1'}],[/^كل تمارين واختبارات (.+)$/,{en:'All exercises and tests: $1',fr:'Tous les exercices et tests : $1',es:'Todos los ejercicios y pruebas: $1'}],[/^(.+)، لكل جهة$/,{en:'$1, each side',fr:'$1, de chaque côté',es:'$1, por lado'}]];
 const NUM=/\d+([.,:]\d+)*/g,pun=t=>t.replace(/؟/g,lg==='fr'?' ?':'?').replace(/،/g,',').replace(/؛/g,';').replace(/٪/g,'%').replace(/ +\?/g,lg==='fr'?' ?':'?');
 // texts with parts written by the code (§): the parts are exchanged by themselves
