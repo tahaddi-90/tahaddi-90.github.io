@@ -163,7 +163,7 @@ on('sf',d=>start(build(flexOf(d.f),S.sec),'f'));on('ss',d=>{S.sec=+d.s;save();ui
 on('p0',d=>{p0=+d.n;$('km2').textContent='';ui()});on('pz1',d=>{const n=+d.n;S.pain.at(-1)[1]=n;save();$('km2').textContent=n>p0+1?'زاد الألم. غداً ابقَ في التهدئة، وإذا تكرر توقف واسأل معالجك.':'حُفظ. راقب ظهرك حتى الغد.';p0=null;$('p1w').hidden=true;ui()});on('hr',d=>{S.her=!!+d.q;save();ui()});
 $('rb').onclick=()=>{const v=$('ri').value;if(v===''||!isFinite(v)){$('rt').textContent='اكتب رقماً أولاً.';return}S.reach[ago(0)]=+v;save();ui()};document.querySelectorAll('[data-one]').forEach(b=>b.onclick=()=>start(build([b.dataset.one],20),'try'));
 const H={vpl:'#plan',vmain:'#90',vkg:'#kegel',vhw:'#pelvis',vst:'#stretch',vbr:'#breath',vbk:'#back',vkn:'#knee'};
-window.P90F={X,S,save,mm,secs,card,stat,cal,cnt,row,nums,start,build,ago,on:{},h0:location.hash};
+window.P90F={now:()=>{const s=run&&!run.p&&run.a[run.i];return s&&s.p&&(s.free||demo(s)||s.t<=6)?s.p:0},X,S,save,mm,secs,card,stat,cal,cnt,row,nums,start,build,ago,on:{},h0:location.hash};
 function view(id){for(const k in H)$(k).hidden=k!==id;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===id));if(id==='vpl')quiz();else ui();scrollTo(0,0);try{history.replaceState(null,'',H[id])}catch{}}
 on('tabs',d=>view(d.v));
 $('brest').onclick=()=>{try{const o=JSON.parse($('btext').value);if(!o.kg&&!o.fx&&!o.plan?.main?.start)throw 0;localStorage.setItem(LS,JSON.stringify({...all(),...o}));location.reload()}catch{$('bmsg').textContent='النص غير صحيح. الصق النسخة كاملة.'}};
