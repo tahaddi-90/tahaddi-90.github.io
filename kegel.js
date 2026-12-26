@@ -35,8 +35,10 @@ const save=()=>{try{localStorage.setItem(LS,JSON.stringify({...all(),kg:S}));ret
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),ago=n=>{const d=new Date();d.setHours(12);d.setDate(d.getDate()-n);return iso(d)};
 const today=()=>S.log[ago(0)]||{k:0,h:0},week=()=>Math.min(12,Math.floor(S.tot/21)+1),hold=w=>Math.min(10,S.hold+Math.floor((w-1)/2)),mm=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 const row=k=>{let n=0,i=S.log[ago(0)]?.[k]?0:1;while(S.log[ago(i)]?.[k]){n++;i++}return n},sum=k=>Object.values(S.log).reduce((a,v)=>a+(v[k]||0),0),days=k=>Object.values(S.log).filter(v=>v[k]).length;
+const days21=()=>Math.min(21,Object.entries(S.log).filter(([d,v])=>v.c&&(!S.c0||d>=S.c0)).length),CD=()=>window.P90K21?P90K21.steps(P90K21.day()):CH;
+window.P90KG={get S(){return S},X,start:(a,k)=>start(a,k),build:a=>build(a),secs:a=>secs(a),today:()=>today(),days21,again(){S.c0=ago(-1);save();ui()}};
 const cyc=k=>X[k].c(hold(week())),reps=k=>X[k].r(week());
-const build=ks=>{const a=[];for(const k of ks){a.push({k,s:[6,X[k].d?'خذ الوضعية':'استعد',.3,0,0,'off'],r:0});for(let i=1;i<=reps(k);i++)for(const s of cyc(k))a.push({k,s,r:i})}return a},secs=a=>a.reduce((x,v)=>x+v.s[0],0);
+const build=ks=>{const a=[];for(const q of ks){const k=q.k||q,n=q.r||reps(k),C=q.h?X[k].c(q.h):cyc(k);a.push({k,n,s:[6,X[k].d?'خذ الوضعية':'استعد',.3,0,0,'off'],r:0});for(let i=1;i<=n;i++)for(const s of C)a.push({k,n,s,r:i})}return a},secs=a=>a.reduce((x,v)=>x+v.s[0],0);
 
 document.head.insertAdjacentHTML('beforeend',`<style>
 #tabs{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px max(5vw,10px);background:var(--bg);border-bottom:1px solid var(--line)}
@@ -63,7 +65,7 @@ const v=document.createElement('div');v.id='vmain';[...B.children].filter(e=>!/S
 const card=k=>{const e=X[k];return `<article><h3>${e.n}</h3><div class="${e.d?'duo':''}">${e.d?`<canvas data-pose="${k}" role="img" aria-label="نموذج متحرك: ${e.n}"></canvas>`:''}<canvas data-an="${k}" role="img" aria-label="رسم متحرك للحجاب الحاجز وقاع الحوض أثناء ${e.n}"></canvas></div><p class="cue" data-cue="${k}"></p><p><strong>يعمل على:</strong> ${e.f}.</p><p>${e.h}</p><p><strong>خطأ شائع:</strong> ${e.x}</p><p class="goal" data-goal="${k}"></p><button data-try="${k}">جرّبه وحده</button></article>`};
 v.insertAdjacentHTML('afterend',`<div id="vkg" class="kv" hidden>
 <header class="band hero"><div class="in"><div><h1 id="kt"></h1><p id="kp" style="font-size:19px;margin-top:8px"></p><div class="kwk" id="kwk" tabindex="0" role="group" aria-label="أسابيع الخطة"></div><div class="kday" id="kday"></div><h2 class="ksh">أو اختر حصة</h2><div class="sess" id="ks"></div><p id="km" role="status" style="margin-top:12px;min-height:26px"></p></div></div></header>
-<section class="band"><div class="in"><h2>تحدي الصباح: 21 يوماً</h2><p>حصة واحدة كل صباح: تنفس، حركات ورك جلوساً، جسر، ثم كيغل. اتبع المجسم والصوت خطوة بخطوة. تُحسب أيضاً حصة كيغل.</p><canvas id="chp" role="img" aria-label="مجسم شفاف يعمل حركات التحدي والحوض يضيء مع الشد"></canvas><p class="cue" id="chc"></p><div class="ch21" id="ch"></div><button id="cgo"></button><p id="cm" role="status" style="margin-top:12px;min-height:26px"></p><p class="mut">21 يوماً لبناء العادة. قوة العضلة تحتاج عادة من 3 إلى 6 أشهر. إذا فاتك يوم تكمل من مكانك.</p></div></section>
+<section class="band"><div class="in"><h2>تحدي الصباح: 21 يوماً</h2><p>خطة متدرجة، حصة واحدة كل صباح: تنفس، حركات ورك، ثم كيغل. يزيد الشد خطوة بخطوة. تُحسب أيضاً حصة كيغل.</p><canvas id="chp" role="img" aria-label="مجسم شفاف يعمل حركات التحدي والحوض يضيء مع الشد"></canvas><p class="cue" id="chc"></p><div class="ch21" id="ch"></div><button id="cgo"></button> <button id="cpl21">شاهد الخطة كاملة</button><p id="cm" role="status" style="margin-top:12px;min-height:26px"></p><p class="mut">21 يوماً لبناء العادة. قوة العضلة تحتاج عادة من 3 إلى 6 أشهر. إذا فاتك يوم تكمل من مكانك.</p></div></section>
 <section class="band soft"><div class="in"><h2>اضبط بدايتك</h2><p>شد مرة واحدة وعدّ وأنت تتنفس. اختر آخر ثانية بقي فيها الشد قوياً.</p><div class="pick" id="kh"></div>
 <h3>كيف تجد العضلة</h3><div class="pick" id="kx"><button data-x="m">رجل</button><button data-x="f">امرأة</button></div><ol id="kfind"></ol><p>لا تتمرّن أثناء التبول. التخيّل يكفي.</p></div></section>
 <section class="band"><div class="in"><h2>تمارين كيغل</h2><p>الحوض يضيء مع الشد ويهدأ مع الارتخاء. وفي الرسم تحته، الخط الأحمر هو قاع الحوض: يرتفع ثم ينزل.</p><div class="ex">${Object.keys(X).slice(0,4).map(card).join('')}</div></div></section>
@@ -94,7 +96,7 @@ function ui(){const w=week(),t=today(),h=hold(w);
  $('kw').innerHTML=Array.from({length:12},(_,i)=>`<div class="${i+1<w||S.tot>=252?'ok':i+1===w?'cur':''}">${i+1}<b>${hold(i+1)} ث</b></div>`).join('');
  $('hc').innerHTML=Array.from({length:28},(_,i)=>{const d=ago(27-i);return `<i class="${S.log[d]?.h?'ok':''}${i===27?' cur':''}">${+d.slice(8)}</i>`}).join('');
  $('hp').textContent='حصة واحدة في اليوم، '+Math.round(secs(build(HS))/60)+' دقائق، بالتنفس والسحب والإرخاء. بلا كاميرا.';$('hgo').textContent=t.h?'أعد الحصة':'ابدأ الحصة';if(t.h&&!$('hm').textContent)$('hm').textContent='حصة اليوم منجزة.';
- {const n=Math.min(21,days('c')),d=n>=21;$('ch').innerHTML=Array.from({length:21},(_,i)=>`<i class="${i<n?'ok':i===n?'cur':''}">${i+1}</i>`).join('');$('cgo').textContent=(t.c?'أعد حصة اليوم':d?'أكملت التحدي، كرّر الحصة':'ابدأ اليوم '+(n+1))+'، '+Math.round(secs(build(CH))/60)+' دقائق'}
+ {const n=days21(),d=n>=21;$('ch').innerHTML=Array.from({length:21},(_,i)=>`<i class="${i<n?'ok':i===n?'cur':''}">${i+1}</i>`).join('');$('cgo').textContent=(t.c?'أعد حصة اليوم':d?'أكملت التحدي، كرّر الحصة':'ابدأ اليوم '+(n+1))+'، '+Math.round(secs(build(CD()))/60)+' دقائق'}
  document.querySelectorAll('[data-goal]').forEach(e=>{const k=e.dataset.goal;e.innerHTML=`<b>${reps(k)}</b> مرات${k==='long'?' × '+h+' ثوانٍ':''}`});$('kvoice').textContent=S.voice?'الصوت: نعم':'الصوت: لا'}
 
 // cutaway of the trunk from the front: b breath in, f pelvic floor up or down
@@ -116,13 +118,13 @@ const N={},rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const go=(o,s,dt)=>{const z=ease(0,1,dt,s[0]);o.b+=(s[2]-o.b)*z;o.f+=(s[3]-o.f)*z;o.m+=(s[4]-o.m)*z};
 const WN=['الخطوات الأولى','تجد العضلة بسهولة','شد أطول','تحكم أفضل','الآن جالساً','ثبات أقوى','تنسيق مع النفس','تحمّل أطول','الآن واقفاً','سرعة وتحكم','أقوى شد','حافظ على قوتك'];let SHOW=null,run=null,ac,lock,last=0;
 const beep=(f,n=.18)=>{try{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.2,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+n);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+n)}catch{}};
-function cue(){const q=run.a[run.i],s=q.s;$('kname').textContent=X[q.k].n+(q.r?'، '+q.r+' من '+reps(q.k):'');$('kword').textContent=s[1];$('kl').classList.toggle('rest',s[5]!=='on');$('kpose').hidden=!X[q.k].d;
- navigator.vibrate?.(s[5]==='on'?160:50);if(S.voice){beep({on:620,off:380,in:470,out:420}[s[5]]);if(s[0]>1&&!(run.i&&run.a[run.i-1].s[0]===1))try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(q.r?s[1]:X[q.k].n+'. '+s[1]);u.lang='ar';speechSynthesis.speak(u)}catch{}}}
+function cue(){const q=run.a[run.i],s=q.s,Y=t=>run.kind==='c'&&window.P90K21?P90K21.tr(t):t,l=run.kind==='c'&&window.P90K21?.lg()||'ar';$('kname').textContent=Y(X[q.k].n)+(q.r?(l==='ar'?'، ':', ')+q.r+' '+Y('من')+' '+q.n:'');$('kword').textContent=Y(s[1]);$('kl').dir=l==='ar'?'rtl':'ltr';$('kpause').textContent=Y('إيقاف مؤقت');if(run.kind==='c')window.P90K21?.ui(true);$('kl').classList.toggle('rest',s[5]!=='on');$('kpose').hidden=!X[q.k].d;
+ navigator.vibrate?.(s[5]==='on'?160:50);if(S.voice){beep({on:620,off:380,in:470,out:420}[s[5]]);if(s[0]>1&&!(run.i&&run.a[run.i-1].s[0]===1)){const t=q.r?Y(s[1]):Y(X[q.k].n)+'. '+Y(s[1]);if(window.P90SAY)P90SAY.speak(t,{lang:l});else try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=l;speechSynthesis.speak(u)}catch{}}}}
 function start(ks,kind){try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume()}catch{}
  const a=build(ks);run={a,i:0,e:0,all:0,T:secs(a),kind,p:false,o:{b:.3,f:0,m:0},from:document.activeElement};$('kl').hidden=false;B.style.overflow='hidden';$('kpause').textContent='إيقاف مؤقت';$('kskip').hidden=ks.length<2;$('kpause').focus();navigator.wakeLock?.request('screen').then(l=>lock=l).catch(()=>{});cue()}
 function end(ok){const r=run;if(!r)return;run=null;$('kl').hidden=true;B.style.overflow='';lock?.release?.().catch(()=>{});try{speechSynthesis.cancel()}catch{}
  const m=$(r.kind==='h'?'hm':r.kind==='c'?'cm':'km');if(ok){beep(880,.6);if(r.kind!=='try'){if(r.skip)m.textContent='تخطيت جزءاً، فلم تُحسب الحصة.';else{const w=week(),t={...today()};if(r.kind==='k'&&t.k>=3)m.textContent='أكملت 3 حصص اليوم، فلم تُحسب هذه.';else{if(r.kind!=='k')t[r.kind]=1;if(r.kind!=='h'&&t.k<3){t.k++;S.tot++}S.log[ago(0)]=t;m.textContent=!save()?'لم يتم الحفظ. تأكد من وجود مساحة في الهاتف.':week()>w?'أسبوع جديد. الخطة ارتفعت قليلاً.':'حُفظت الحصة.'}}}}
- ui();r.from?.focus?.({preventScroll:true})}
+ ui();if(r.kind==='c'&&window.P90K21){P90K21.end(ok,r.skip);if(ok&&S.voice)P90SAY.speak(P90K21.bye(),{lang:P90K21.lg()})}r.from?.focus?.({preventScroll:true})}
 function frame(n){requestAnimationFrame(frame);const dt=Math.min(.25,(n-last)/1000);if(dt<.03)return;last=n;
  if(run){if(run.p)return;run.e+=dt;run.all+=dt;let q=run.a[run.i];if(run.e>=q.s[0]){run.e-=q.s[0];if(++run.i>=run.a.length)return end(true);q=run.a[run.i];cue()}
   go(run.o,q.s,dt);$('ksec').textContent=Math.max(1,Math.ceil(q.s[0]-run.e));$('krg').style.strokeDashoffset=100*Math.min(1,run.e/q.s[0]);$('krw').style.transform=`scale(${1-.1*Math.max(0,run.o.f)})`;$('kbar').firstChild.style.width=run.all/run.T*100+'%';anat($('kan'),run.o.b,run.o.f);if(X[q.k].d)poseAt($('kpose'),q.k,run.o.m,run.o.b,run.o.f);return}
@@ -132,12 +134,12 @@ function frame(n){requestAnimationFrame(frame);const dt=Math.min(.25,(n-last)/10
   if(rm){const s=a.find(x=>x[5]==='on')||a[0];[o.b,o.f,o.m]=[s[2],s[3],s[4]];o.i=a.indexOf(s)}else{o.e+=dt;if(o.e>=a[o.i][0]){o.e=0;o.i=(o.i+1)%a.length}go(o,a[o.i],dt)}
   anat(c,o.b,o.f);const q=document.querySelector(`[data-cue="${k}"]`);if(q.textContent!==a[o.i][1])q.textContent=a[o.i][1];const p=document.querySelector(`[data-pose="${k}"]`);if(p)poseAt(p,k,o.m,o.b,o.f)})}
 requestAnimationFrame(frame);
-const pause=p=>{if(run){run.p=p;$('kpause').textContent=p?'أكمل':'إيقاف مؤقت';if(p)try{speechSynthesis.cancel()}catch{}}};
+const pause=p=>{if(run){run.p=p;{const t=p?'أكمل':'إيقاف مؤقت';$('kpause').textContent=run.kind==='c'&&window.P90K21?P90K21.tr(t):t}if(p)try{speechSynthesis.cancel()}catch{}}};
 $('kpause').onclick=()=>pause(!run.p);$('kclose').onclick=()=>end(false);
 $('kskip').onclick=()=>{const k=run.a[run.i].k;let i=run.i;while(i<run.a.length&&run.a[i].k===k)i++;run.skip=true;if(i>=run.a.length)return end(true);run.i=i;run.e=0;run.all=secs(run.a.slice(0,i));pause(false);cue()};
-$('kvoice').onclick=()=>{S.voice=!S.voice;save();if(!S.voice)try{speechSynthesis.cancel()}catch{}ui()};
+$('kvoice').onclick=()=>{S.voice=!S.voice;save();if(!S.voice)try{speechSynthesis.cancel()}catch{}ui();if(run?.kind==='c')window.P90K21?.ui(true)};
 addEventListener('keydown',e=>{if(e.key==='Escape')end(false)});document.addEventListener('visibilitychange',()=>{if(document.hidden)pause(true);else{if(run)navigator.wakeLock?.request('screen').then(l=>lock=l).catch(()=>{});ui()}});
-$('ks').onclick=e=>{const b=e.target.closest('button');if(b)start(KS[+b.dataset.s],'k')};$('kday').onclick=e=>{const b=e.target.closest('button');if(b)start(KS[+b.dataset.s],'k')};$('hgo').onclick=()=>start(HS,'h');$('cgo').onclick=()=>start(CH,'c');
+$('ks').onclick=e=>{const b=e.target.closest('button');if(b)start(KS[+b.dataset.s],'k')};$('kday').onclick=e=>{const b=e.target.closest('button');if(b)start(KS[+b.dataset.s],'k')};$('hgo').onclick=()=>start(HS,'h');$('cgo').onclick=()=>start(CD(),'c');$('cpl21').onclick=()=>P90APP.page('k21');addEventListener('load',()=>ui());
 $('kh').onclick=e=>{const b=e.target.closest('button');if(b){S.hold=+b.dataset.h;save();ui()}};$('kx').onclick=e=>{const b=e.target.closest('button');if(b){S.sex=b.dataset.x;save();ui()}};
 document.querySelectorAll('[data-try]').forEach(b=>b.onclick=()=>start([b.dataset.try],'try'));
 const H={vkg:'#kegel',vhw:'#pelvis',vmain:''};

@@ -11,7 +11,7 @@ function acts(){const o=all(),A=[];for(const k in o.log||{}){const x=o.log[k];if
  for(const x of P90PL.S.L)A.push({d:x.d,k:x.k,n:P90PL.K[x.k].n,m:x.n,l:x.e?P90PL.load(x):x.n*6,g:!x.e,x});
  for(const x of window.P90C?.S.L||[])A.push({d:x.d,k:'care',n:'علاج وحركة',m:x.n||8,l:(x.n||8)*2,g:1,x});
  for(const x of window.P90FN?.S?.L||[])A.push({d:x.d,k:x.k,n:x.n,m:x.m,l:x.m*(x.e?RP[x.e-1]:6),g:!x.e,x});
- return A.filter(x=>x.d&&x.m>0).sort((a,b)=>a.d<b.d?-1:1)}
+ A.push(...(window.P90FT?.acts?.()||[]));return A.filter(x=>x.d&&x.m>0).sort((a,b)=>a.d<b.d?-1:1)}
 const wk=(A,i)=>A.filter(x=>x.d<=ago(i*7)&&x.d>=ago(i*7+6));
 // usual week: the average of the four weeks before, only with at least two weeks that have training
 function load(A=acts()){const w=[0,1,2,3,4].map(i=>Math.round(sum(wk(A,i),x=>x.l))),b=w.slice(1).filter(x=>x>0),u=b.length>1?mean(b):null;return{w,u,r:u?w[0]/u:null,A}}

@@ -29,6 +29,7 @@ function plan(){const r=ready(),L=[],t=T(),n=P90T.n(),o=all();let s=null;if(t.p&
  else if(!tr)L.push(['move','الحركة','مشي 20 إلى 30 دقيقة','اليوم راحة في خطتك، والعضلة تُبنى بين الحصص.','vrun']);
  else L.push(['train','التمرين',`${s?s.title+'، '+Math.max(1,Math.round(s.sec/60))+' دقيقة':'حصة اليوم'}`,r.st==='rec'?'ننصح بنسخة أخف، لأن أكثر من مؤشر يقول إنك متعب.':r.st==='mod'?'كما هي، مع تكرار احتياطي إضافي.':r.st==='good'?'مؤشراتك جيدة، فاتبع الخطة ولا تزد عليها.':'اتبع الخطة، وخفف إذا شعرت بتعب غير معتاد.','vmain',r.st==='rec']);
  {const a=window.P90PF?.add();if(a?.k)L.push(['calm','إضافة رياضية',a.t,a.w,a.k==='rx'?'p:perf':'p:prog:'+a.k])}
+ {const k=window.P90K21?.row();if(k)L.push(k)}
  L.push(['care','المرونة','6 دقائق',S.c[today()]?.s>=3?'عضلاتك مؤلمة: حركة هادئة أفضل من إطالة قوية.':'بعد التمرين والجسم دافئ.','vst']);
  const N=P90FOOD.need();if(!N.stop){const ate=(o.fd?.d?.[today()]||[]).reduce((a,x)=>({k:a.k+(x.k||0),p:a.p+(x.p||0)}),{k:0,p:0});L.push(['food','الأكل',ate.k?`بقي ${Math.max(0,N.K-Math.round(ate.k))} سعرة و${Math.max(0,Math.round(N.P-ate.p))} غ بروتين`:`${N.K} سعرة و${N.P} غ بروتين`,'محسوبة من وزنك وطولك وعمرك وحركتك وهدفك.','p:menu'])}else L.push(['food','الأكل','وجبات منتظمة فيها بروتين وخضار',N.go?'أدخل قياساتك لنحسب كميتك.':N.stop,N.go?'vbd':'vnu']);
  const w=wet();L.push(['move','الماء',w.no?'حسب طبيبك':`${liters(w.ml)}، شربت ${liters(S.w[today()]||0)}`,w.no||w.L.map(x=>x[1]).join('، ')+'.','p:water']);

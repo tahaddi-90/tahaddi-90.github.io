@@ -65,7 +65,7 @@ document.addEventListener('focusin',e=>{if(typ(e.target)){B.classList.add('kb');
 function back(){if(window.P90FILM?.shut())return 1;const vis=i=>$(i)&&!$(i).hidden,tour=$('tour');
  if(vis('fl')){$('fe').click();return 1}for(const[i,q]of[['cvw','#cvq'],['sks','[data-k=quit]'],['exv','[data-k=quit]']])if(vis(i)){($(i).querySelector(q)||$('exv')).click();return 1}
  if(tour?.open){localStorage.setItem('p90-intro','1');tour.close();return 1}if($('t9s').open)return 1;if(vis('gp_rdark'))return 1;
- if(vis('pg')){shut();return 1}if(vis('live')){history.back();toast('الحصة محفوظة. تكملها من «اليوم».');return 1}if(vis('fl')){$('fe').click();return 1}if(vis('kl')){$('kclose').click();return 1}
+ if(vis('kl')){$('kclose').click();return 1}if(vis('pg')){shut();return 1}if(vis('live')){history.back();toast('الحصة محفوظة. تكملها من «اليوم».');return 1}if(vis('fl')){$('fe').click();return 1}if(vis('kl')){$('kclose').click();return 1}
  if(B.classList.contains('mm')){P90.open('vpl');scrollTo(0,0);return 1}if(from==='x'){more();return 1}
  const v=document.querySelector('#tabs [aria-selected=true]')?.dataset.v;if(v==='vmain'&&P90T.S.p&&document.querySelector('#t9n [aria-current=true]')?.dataset.t!=='day'&&!$('t9n').hidden){P90T.goto('day');return 1}if(v!=='vpl'){P90.open('vpl');scrollTo(0,0);return 1}return 0}
 if(N.on){N.P.App?.addListener('backButton',()=>{if(!back())N.call('App','exitApp')});N.P.App?.addListener('appStateChange',s=>{if(s.isActive)plan()});N.P.LocalNotifications?.addListener('localNotificationActionPerformed',a=>{const v=a.notification?.extra?.v;if(v==='vmain')P90T.goto('day');else if(v?.startsWith('p:'))page(v.slice(2));else if(v)P90.open(v)});
