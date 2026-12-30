@@ -2,8 +2,8 @@
 {
 const $=i=>document.getElementById(i),R=document.documentElement,B=document.body,all=()=>{try{return JSON.parse(localStorage.getItem('p90-data'))||{}}catch{return{}}},mq=matchMedia('(prefers-color-scheme:light)');
 // ---------- colours ----------
-const get=()=>localStorage.getItem('p90-look')||'dark',set=()=>{const v=get(),l=v==='light'||v==='auto'&&mq.matches;R.dataset.th=l?'light':'dark';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=l?'#f4f6f8':'#0f1317';window.P90N?.call?.('StatusBar','setStyle',{style:l?'LIGHT':'DARK'}).catch(()=>{})};set();mq.addEventListener('change',set);
-const LK=[['dark','داكن','#0f1317','#181e24','#f3f6f8','#4fc3ad'],['light','فاتح','#f4f6f8','#fff','#131b22','#0b7061']];
+const get=()=>localStorage.getItem('p90-look')||'dark',set=()=>{const v=get(),l=v==='light'||v==='auto'&&mq.matches;R.dataset.th=l?'light':'dark';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=l?'#f3f3f5':'#090a0d';window.P90N?.call?.('StatusBar','setStyle',{style:l?'LIGHT':'DARK'}).catch(()=>{})};set();mq.addEventListener('change',set);
+const LK=[['dark','داكن','#090a0d','#21242b','#ffffff','#e01a2c'],['light','فاتح','#f3f3f5','#fff','#111317','#c8102e']];
 P90APP.PG.look={t:'الألوان',draw(el){const v=get();el.innerHTML=`<p>اختر ما يريح عينك. يتغير التطبيق كله فوراً.</p><div class="thp">${LK.map(([k,n,a,b,c,d])=>`<button data-lk="${k}" aria-pressed="${k===v}"><i style="background:${a}"><u style="background:${c};width:60%"></u><u style="background:${b}"></u><u style="background:${d}"></u></i>${n}</button>`).join('')}</div><button class="t9b t9o" data-lk="auto" aria-pressed="${v==='auto'}" style="margin-top:14px">${v==='auto'?'مثل إعداد الهاتف (الآن)':'مثل إعداد الهاتف'}</button>`;el.onclick=e=>{const k=e.target.closest('[data-lk]')?.dataset.lk;if(!k)return;localStorage.setItem('p90-look',k);set();P90APP.PG.look.draw(el)}}};
 // ---------- folded sections ----------
 const OPEN=/تحدي الصباح|توقف|للسلامة|سعراتك|آخر 7|اضبط حصتك|اضبط بدايتك|المطلوب|وجبات اليوم|بياناتك|أضف نتيجة|منحنى|حصة الظهر|ماذا عملت|ينقصك|خطتك اليوم|تقدمك|برنامج|مدة الثبات|علم التدريب/,st={};

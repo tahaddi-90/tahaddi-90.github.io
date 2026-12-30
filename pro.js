@@ -1,7 +1,7 @@
 // Look of the site, landing page, anatomy drawings, full exercise notes and the learning section.
 {
 const $=i=>document.getElementById(i),q=(s,e=document)=>[...e.querySelectorAll(s)],rm=false;
-document.head.insertAdjacentHTML('beforeend',`<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2a33'/%3E%3Cpath d='M14 34h9l5-14 8 26 5-12h9' fill='none' stroke='%23f05a40' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"><meta name="theme-color" content="#0f1317"><style>
+document.head.insertAdjacentHTML('beforeend',`<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0c0f'/%3E%3Ccircle cx='41' cy='17' r='4.4' fill='%23f0202f'/%3E%3Cpath d='M36 24L28 36l9 5-3 9M36 24l6 8 7-2M35 24l-10 1-5 7M28 36l-5 8h-8' fill='none' stroke='%23f0202f' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"><meta name="theme-color" content="#0f1317"><style>
 :root{--red:light-dark(#15332f,#177a8e);--ink:light-dark(#10222b,#e8f0f2);--bg:light-dark(#fff,#0d181d);--soft:light-dark(#eaf1f2,#15262d);--mut:light-dark(#4b626c,#a5bac2);--line:light-dark(#cfdcdf,#2c434c);--hot:#cf3a22;--night:#0f1317}
 body{font-size:17px}h1,h2,h3,.big{letter-spacing:0}h2{font-size:clamp(25px,4vw,38px)}:focus-visible{outline-color:#f0896f}
 header.hero{background:var(--night)}.hero button{color:var(--night)}.stat .big{color:light-dark(#0b7061,#4fc3ad)}
@@ -122,7 +122,7 @@ PG.slice(0,6).forEach((p,i)=>{const h=document.querySelector('#'+p[1]+' header.h
 document.querySelector('#vbk .alert').insertAdjacentHTML('beforebegin','<h2>ماذا يحدث في الانزلاق</h2><p>القرص وسادة بين فقرتين. عندما يضعف غلافه تخرج مادته للخلف وقد تهيّج العصب، فيصل الألم إلى الرجل.</p><canvas id="dsc" class="fig" role="img" aria-label="رسم جانبي للفقرتين القطنيتين الرابعة والخامسة مع انزلاق يضغط على العصب"></canvas><div style="height:26px"></div>');
 
 // ---------- navigation and landing ----------
-$('tabs').insertAdjacentHTML('beforebegin','<div id="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 34h12l6-18 10 34 7-16h17" fill="none" stroke="#f05a40" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>تحدي 90</div>');
+$('tabs').insertAdjacentHTML('beforebegin','<div id="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="44" cy="10" r="6.5" fill="currentColor"/><path d="M37 21L25 38l13 8-4 14M37 21l9 11 11-3M36 21l-15 1-7 10M25 39L18 50H5M3 24h9M1 36h9" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>تحدي 90</div>');
 const TB=[['vpl','الرئيسية'],['vmain','تحدي 90'],['vbd','قياساتي'],['vnu','التغذية'],['van','التحليل'],['vkg','كيغل'],['vhw','الحوض'],['vst','المرونة'],['vbr','التنفس'],['vbk','الظهر'],['vkn','الركبة'],['ved','تعلّم']],MINE=['vbd','vnu','van','ved'];
 const cur=q('#tabs button').find(b=>b.getAttribute('aria-selected')==='true')?.dataset.v||'vpl';$('tabs').innerHTML=TB.map(t=>`<button role="tab" data-v="${t[0]}" aria-selected="${t[0]===cur}">${t[1]}</button>`).join('');
 const sync=()=>{const b=document.querySelector('#tabs [aria-selected=true]');if(b){const t=$('tabs'),r=b.getBoundingClientRect(),z=t.getBoundingClientRect();t.scrollBy({left:r.left+r.width/2-z.left-z.width/2,behavior:rm?'auto':'smooth'});MINE.forEach(i=>$(i).hidden=i!==b.dataset.v);dispatchEvent(new CustomEvent('p90view',{detail:b.dataset.v}))}};
