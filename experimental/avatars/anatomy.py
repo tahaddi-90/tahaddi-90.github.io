@@ -1,6 +1,9 @@
 """Which muscle, its fibres and its borders for every point of the athlete's picture: anatomy.py <who> ../../www
 The skinless man of the app (anat.bin) is laid bone by bone on the athlete; each texel takes the muscle just below it.
 -> <who>-id.png (number of the muscle), <who>-an.webp (R fibres, G borders and hollows, B cloth), <who>-nr.webp (relief: muscles, skin and folds)"""
+import os
+if os.getenv('TAHADDI_LEGACY_I3')!='1':
+    raise SystemExit('Legacy iteration 3 only. For current assets run fit4/rebuild.py in a checkout with d5d1a25.')
 import sys, gzip, struct, json, numpy as np, cv2
 from scipy.spatial import cKDTree
 from scipy.ndimage import distance_transform_edt

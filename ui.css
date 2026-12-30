@@ -97,3 +97,5 @@ html .mrw>h1{display:grid;align-content:end;min-height:200px;margin:0 0 4px;padd
 html .dyr button:not(.t9o){background:color-mix(in srgb,var(--good) 20%,var(--bg));color:var(--good);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--good) 45%,var(--bg))}
 /* the realistic athlete in the guided count: the light ground of the exercise screen */
 html body #f1c.av{background:radial-gradient(ellipse 85% 62% at 50% 40%,#26303c 0%,#11161d 48%,#050709 100%)!important;border-radius:22px}
+.pg button{align-items:stretch}.pg button>span{align-self:center}.pg img.fig{width:100%;height:100%;min-height:140px;object-fit:cover;display:block;background:#08090c}
+#live.v2:not(.nc) #dcv{transform:translateX(-17%)}

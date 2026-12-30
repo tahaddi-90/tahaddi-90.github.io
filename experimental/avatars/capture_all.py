@@ -1,0 +1,11 @@
+# All moves of the running app, each different one once: capture_all.py moves_all.npz http://localhost:8130/ [part parts]
+import sys, json, base64, numpy as np
+from playwright.sync_api import sync_playwright
+out, url = sys.argv[1:3]; part, parts = (int(sys.argv[3]), int(sys.argv[4])) if len(sys.argv) > 4 else (0, 1)
+with sync_playwright() as p:
+    b = p.chromium.launch(args=['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader']); g = b.new_page(); g.add_init_script("for(const k of['p90-intro','p90-film','p90-hw'])localStorage.setItem(k,'1')"); g.goto(url); g.wait_for_function('window.ANA&&ANA.full&&window.P90AT&&window.P90ANA', timeout=90000); g.wait_for_timeout(1000)
+    r = g.evaluate("""([part,parts])=>{const D=Demo.D,sig=new Map(),same={};for(const k in D){const s=JSON.stringify(D[k],(a,v)=>typeof v==='function'?String(v):v);if(!sig.has(s))sig.set(s,k);same[k]=sig.get(s)}
+     const O={same,m:{},err:[]},c=document.createElement('canvas');c.style.cssText='width:120px;height:120px;position:fixed;left:0;top:0';document.body.append(c);const b0=ANA.body;let L=null,T=performance.now();performance.now=()=>T+=.01;for(const f of['drawElements','drawArrays','readPixels'])Demo.g[f]=()=>{};ANA.body=q=>{const r=b0(q);if(q.J&&!q.pick)L=q.J;return r};
+     [...sig.values()].forEach((k,i)=>{if(i%parts!==part)return;const d=D[k],N=Math.max(8,Math.min(48,Math.round(d.t*20))),F=[];try{for(let i=0;i<=N;i++){T+=9000;L=null;const no=Demo.draw(c,k,i===N?0:i/N*d.t,{still:true,yaw:0,pitch:.1,view:()=>{}});if(!L)throw Error('not drawn '+no);for(const j of L.slice(0,30))F.push(...j.o,...j.s,...j.u,...j.v)}const u=new Uint8Array(new Float32Array(F).buffer);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));O.m[k]={t:d.t,n:N+1,f:btoa(s),fy:d.fy||0,hop:d.hop||0}}catch(e){O.err.push(k+': '+e.message)}});ANA.body=b0;O.Q=ANA.H.Q;return O}""", [part, parts]); b.close()
+np.savez_compressed(out, same=json.dumps(r['same']), Q=json.dumps(r['Q']), meta=json.dumps({k: [v['t'], v['fy'], v['hop']] for k, v in r['m'].items()}), **{'F:'+k: np.frombuffer(base64.b64decode(v['f']), np.float32).reshape(v['n'], -1, 12) for k, v in r['m'].items()})
+print(len(r['m']), 'moves', 'errors', r['err'])

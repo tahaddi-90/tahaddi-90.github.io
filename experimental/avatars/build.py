@@ -1,4 +1,7 @@
 """Blender step 2 (bpy): mesh + Mixamo skeleton + actions -> .blend and compressed .glb.  blender -b -P build.py -- female"""
+import os
+if os.getenv('TAHADDI_LEGACY_I3')!='1':
+    raise SystemExit('Legacy iteration 3 only. For current assets run fit4/rebuild.py in a checkout with d5d1a25.')
 import bpy, sys, os, numpy as np
 from mathutils import Matrix, Vector
 who = sys.argv[-1]; z = np.load(f'mesh_{who}.npz'); mo = np.load(f'motion_{who}.npz'); names = [str(n) for n in z['names']]; bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; sc.render.fps = 20; C = sc.collection; os.makedirs('out', exist_ok=True)

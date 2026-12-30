@@ -1,8 +1,19 @@
+# Current review mesh
+
+Use a full checkout containing d5d1a257b111e25c58eb57707669a9e6f66b6ac9. From the site root:
+
+```sh
+npm install --prefix experimental/avatars/fit4 --no-save --no-package-lock @gltf-transform/core@4.5.1 @gltf-transform/extensions@4.5.1 draco3dgltf@1.5.9 gltf-validator@2.0.0-dev.3.10
+python experimental/avatars/fit4/rebuild.py ../new-fit
+```
+
+Tested with Python 3.12, NumPy 2.3.5, SciPy 1.17 and Pillow 13. The script reads pinned Stage 2 mesh data from Git, checks hashes and maps, rebuilds two GLBs and validates them in a temporary directory. It never installs them. Review any newer runtime changes before copying. This is a post-process on the integrated Stage 2 GLBs. Blender sources and the earlier scripts below predate this pass. The old pipeline is opt-in with TAHADDI_LEGACY_I3=1 in an isolated legacy checkout only. It can replace legacy www textures.
+
 # Athletes from the pictures (man, woman with hijab)
 
 `viewer/female.glb` and `viewer/male.glb` (1.8 MB each): one skinned mesh each, Mixamo bone names (`mixamorig:*`, 52 bones, plus 8 helper bones from rig.py), 17 clips, one 2048 px texture, Draco compression, WebP texture.
 
-## Build
+## Archive only • original iteration 3 build
 1. `capture.py moves.json http://localhost:8130/` reads the exercises out of the running app.
 2. `run.sh moves.json` makes both athletes, about one minute:
    - `parts.py` body and clothes fitted to the outline of the 4 views in `refs/`

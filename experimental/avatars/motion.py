@@ -12,7 +12,7 @@ wsel = np.random.default_rng(0).permutation(len(z['V']))[:5000]; pv, pw = z['V']
 def ik(a, t, l1, l2, pole):
     r = t-a; L = np.clip(np.linalg.norm(r), abs(l1-l2)+.02, (l1+l2)*.999); r = r/np.linalg.norm(r); p = pole-r*(pole@r); p /= np.linalg.norm(p)+1e-9; c = (l1*l1+L*L-l2*l2)/(2*l1*L); return a+l1*(r*c+p*np.sqrt(max(0, 1-c*c))), a+r*L
 SEEN = {}; SHIFT = dict(Left=np.zeros(3), Right=np.zeros(3))
-HANDS = dict(walking=1.7, running=1.7, lunge=.95, squat=.8, calf_raise=.6, jumping_jack=.55, side_stretch=.5, quad_stretch=.7, idle=.6); CURL = [.35]        # how far free hands close
+HANDS = dict(walking=1.7, running=1.7, lunge=.95, squat=.8, calf_raise=.6, jumping_jack=.55, side_stretch=.5, quad_stretch=.7, idle=.6); FIX = dict(Left=0., Right=0.); CURL = [.35]        # how far free hands close
 def solve(F, curl=None, dz={}):
     curl = CURL[0] if curl is None else curl
     f = [fr(q) for q in F]; R = [f[i][1]@Q[i][1].T for i in range(20)]; G = {}; O = {}
@@ -35,13 +35,14 @@ def solve(F, curl=None, dz={}):
         G[sho] = g_@G['Spine2']; a = O[sho]+G[sho]@d(sho, ar); O[ar] = a
         # the hand goes where the app puts it, measured from the shoulder for free arms, from the floor for planted ones
         l1, l2 = np.linalg.norm(d(ar, fo_)), np.linalg.norm(d(fo_, hn)); al = np.linalg.norm(Q[ua][0]-Q[fa][0])+np.linalg.norm(Q[fa][0]-Q[ha][0]); free = a+(f[ha][0]-f[ua][0])*(l1+l2)/al; plant = np.clip((.16-f[ha][0][2])/.06, 0, 1); el_pl = np.clip((.17-max(f[fa][0][2], f[ha][0][2]))/.05, 0, 1); SEEN[s] = a-f[ua][0]*S; t = free*(1-plant)+(f[ha][0]*S+SHIFT[s]+np.array([0, 0, dz.get(s, 0)]))*plant
+        t = t*(1-FIX[s])+f[ha][0]*S*FIX[s]      # a hand that rests on a chair, a wall or a bar
         pole = f[fa][0]-(f[ua][0]+f[ha][0])/2; pole = pole+.02*(-f[ua][1][:, 1]) if np.linalg.norm(pole) < .03 else pole; dn = -G['Spine2'][:, 2]; hang = np.clip(((t-a)@dn/(np.linalg.norm(t-a)+1e-6)-.55)/.3, 0, 1)*(1-plant); pole = pole/(np.linalg.norm(pole)+1e-6)*(1-.8*hang)+G['Spine2'][:, 1]*.8*hang      # a hanging arm bends backwards at the elbow, not to the side
         el, wr = ik(a, t, l1, l2, pole)
         if el_pl > 0:       # forearm on the floor: the elbow is under the shoulder where the app puts it, the hand in front of it
             fz = min(f[i][0][2] for i in (fa, ha))*0+.048+dz.get(s, 0); h_ = a[2]-fz; w_ = (f[fa][0]-f[ua][0])*[1, 1, 0]; w_ = w_/(np.linalg.norm(w_)+1e-6); e2 = a+np.array([0, 0, -min(h_, l1)])+w_*np.sqrt(max(0, l1*l1-min(h_, l1)**2)); v_ = (f[ha][0]-f[fa][0])*[1, 1, 0]; v_ /= np.linalg.norm(v_)+1e-6; w2 = e2+v_*l2; el = el*(1-el_pl)+e2*el_pl; el = a+(el-a)/np.linalg.norm(el-a)*l1; wr = wr*(1-el_pl)+w2*el_pl; wr = el+(wr-el)/np.linalg.norm(wr-el)*l2
         O[fo_], O[hn] = el, wr
         put(ar, ua, d(ar, fo_), el-a, Q[fa][0]-Q[ua][0]); put(fo_, fa, d(fo_, hn), wr-el, Q[ha][0]-Q[fa][0]); helpers(G, s); G[hn] = R[ha]@frame2(Q[fi][0]-Q[ha][0], PALM[s])@frame2(d(hn, s+'HandMiddle1'), MYPALM[s]).T
-        c = curl*(1-plant)
+        c = (curl[s] if isinstance(curl, dict) else curl)*(1-plant)
         for n in ('Thumb', 'Index', 'Middle', 'Ring', 'Pinky'):
             g = G[hn]; ax = np.cross(d(s+'HandIndex1', s+'HandPinky1'), d(hn, s+'HandMiddle1')); ax = d(s+'HandPinky1', s+'HandIndex1')*(1 if s == 'Left' else -1)
             if n == 'Thumb' and c > .4:      # the thumb lies over the bent fingers

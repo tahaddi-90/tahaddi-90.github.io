@@ -1,14 +1,35 @@
 # AI handoff: realistic 3D athletes (branch `experimental/3d-upgrade`)
 
-Iteration 4, 30 December 2026. `main` and the published site and app are unchanged.
+Iteration 5, 31 December 2026. `main` and the published site and app are unchanged.
 Base: site `main` 2b513b6 (app 3.24). The commit of this iteration is the newest one on the branch: `git log -1`.
 
 ## What works now
-Sixteen movements have a choice between the anatomical model (default, unchanged), a realistic man and a woman with hijab: goblet squat, push-up, walking, dead bug, bird dog, plank, side plank, lunge, glute bridge, mountain climber, calf raise, hamstring stretch, quad stretch, side stretch, jumping jack, running on the spot. All other exercises keep the anatomical model. The choice is remembered (`localStorage['p90-avatar']`; `p90-data` is not touched).
+252 different movements of the app can be shown by the realistic man and the woman with hijab, 17 of them from clips in the GLB and all the others from `athlete/<who>-mv.bin`. The anatomical model stays the default for everybody who has not chosen. Movements on cable machines and similar moving equipment are still shown by the anatomical man.
 - Rigged, animated, textured GLB files, played at the same clock as the anatomical man, so pause, slow, start and end work for both.
 - Turn with a finger; two fingers bring the athlete nearer; front, side, back, angled view; replay; muscle colours on and off. The camera fits the room of the whole movement, so hands and feet stay in the picture.
 - Red main, orange helping, yellow stabilising, painted on skin and on clothes. The screen says it is a teaching estimate and not a measurement.
 - The athlete is also shown in the guided count and beside the camera picture in «صحّح حركتي بالكاميرا». The judging itself is the old code, unchanged.
+
+## Changed in iteration 6: the food photo
+The owner: "the analysis of the plates makes many mistakes". Measured, the model itself was the weak part, and many Arab dishes were not in its list.
+- **New model**: SigLIP 2 B/16-224, picture half, 4-bit (Google, Apache 2.0, 63 MB like before) in place of CLIP B/32. `scripts/vendor.mjs` downloads one fixed version and checks its SHA-256. New file names (`food2.bin`, `labels2.*`), so an old cached half never meets a new one.
+- **52 more foods** (147 in all; none removed): koshari, mansaf, mujaddara, kibbeh, manakish, lahmacun, kafteji, fricasse, makroudh, tagine, pastilla, kunafa, creamy pasta ... Average values per 100 g, typed in by hand, in line with their protein, carbohydrate and fat; not laboratory values of one recipe. Four languages.
+- **Says when it is not sure**: under 60 % the app shows five dishes to choose from and counts nothing before the choice. When the first look is clear (80 %) the second is skipped.
+- **Several foods on one plate**: what is seen clearly in the corners is offered right under the first dish.
+- `food/labels.txt` + `food/build.py` make the label files.
+- **Measured** on 433 photos (324 of Food-101, 109 Arab dishes labelled by hand), first answer right / in the first five. Old: 58 / 73 and 34 / 42. New: 89 / 98 and 84 / 100. Part of the gain is the longer list. When the app is sure (79 % of the photos) it was right in 97 %. The descriptions and limits were set while looking at these same photos, so expect somewhat less on new ones. The photos are not in the repository.
+- Known: slower than before, because the model looks closer (about four times the work per look). The weight cannot be read from a photo; the person sets the amount. Lamb and chicken on rice, and stuffed vegetables and vine leaves, are still mixed up at times.
+- Test: `tests/plate.py [url] [ar|en|fr|es]`.
+
+## Changed in iteration 5
+Two reports of the owner: "I press the women's programme and it is always the man", and "the pictures of nutrition and measurements do not fit".
+- **Women's programme shows the woman** (`avatar.js` `follow()`): from the first press on the card, also after closing the app; home, day, plan list, exercise screen, workout screen and camera workout (`stage.js` `mate()`). Going back to the men's programme brings the man back. A choice made by hand in the exercise screen stays until the programme changes.
+- **Every movement on the athletes**: `capture_all.py` and `capture_defs.py` read the movements of the running app, `moves.py` puts them on the bones and writes the `.bin` files (2.23 MB each, loaded with the athlete, optional: without them the 17 clips still work). Dumbbells, bars, bands, benches, chairs, walls and boards are drawn with the app's own models. Contact sheets of all movements were looked at for the woman, about three quarters of them for the man.
+- **Codex studio clothing review taken**: both GLB files byte for byte, `fit4/`, the guards of the old build scripts and the softer colour borders. The light is still ours.
+- **Cards**: nutrition, measurements and analysis had an exercise as picture. Now they have pictures rendered in Blender (`tools3d/art/cards.py`): a plate of food, a measuring tape round the waist (man or woman, after the programme), a chart. The avocado is from Khronos glTF-Sample-Assets, CC0; the rest is modelled in the script. The chart is a decoration, not data of the user.
+- Test: `tests/women.py new|card|pages|hand|go|cam`.
+- Known: shorts of the man spread like a skirt when the legs are wide apart; the woman's tunic is wide; phones that are too slow, or use the ready-made pictures, still get the anatomical man.
+- Checked on desktop Chromium: validator 0 errors, partial load 6 of 6, `women.py` 6 parts, all 22 athlete parts and all older lanes 0 problems, `all_open` 0; `buttons` 0 and 4 keep their five known false alarms. Android emulators, API 34 and 36: 12 openings good on each, graphics memory given back, pictures looked at. Not tested on a real phone.
 
 ## Changed in iteration 4: Stage 2 of ChatGPT/Codex, with our light
 Compared side by side on 14 poses, both athletes, colours on and off, same light.
