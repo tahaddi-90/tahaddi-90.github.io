@@ -1,6 +1,6 @@
 # Athletes from the pictures (man, woman with hijab)
 
-`viewer/female.glb` and `viewer/male.glb` (1.4 MB each): one skinned mesh each, Mixamo bone names (`mixamorig:*`, 52 bones), 17 clips, one 2048 px texture, Draco compression, WebP texture.
+`viewer/female.glb` and `viewer/male.glb` (1.8 MB each): one skinned mesh each, Mixamo bone names (`mixamorig:*`, 52 bones, plus 8 helper bones from rig.py), 17 clips, one 2048 px texture, Draco compression, WebP texture.
 
 ## Build
 1. `capture.py moves.json http://localhost:8130/` reads the exercises out of the running app.
@@ -11,6 +11,7 @@
    - `motion.py` puts the app's exercises on the Mixamo skeleton (planted feet and hands by inverse kinematics)
    - `head.py` puts the close-up heads (`refs/heads-and-arms.jpg`) on the 4-view pictures
    - `muscles.py` gives every point the number of the muscle under it, from the app's own anatomical man; stored in the second texture coordinates
+   - `anatomy.py` lays the same man on the athlete slice by slice and writes the maps of muscles, fibres and relief to `www/athlete/`, and `skin2_*.png` with the shade of the muscles. `anatomy.py <who> ../../www -v` also writes a check picture to `out/`
    - `build.py` (Blender) armature, skin, actions, `out/*.blend` and `out/*.glb`
    - `compress.mjs` Draco compression (the `bpy` package from PyPI exports without it)
 

@@ -1,0 +1,4 @@
+// Draco compression of the mesh and lossless clean-up of the clips: node compress.mjs in.glb out.glb   (npm: @gltf-transform/core extensions functions, draco3dgltf)
+import { NodeIO } from '@gltf-transform/core'; import { ALL_EXTENSIONS } from '@gltf-transform/extensions'; import { draco, resample, prune, dedup } from '@gltf-transform/functions'; import draco3d from 'draco3dgltf';
+const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'draco3d.encoder': await draco3d.createEncoderModule(), 'draco3d.decoder': await draco3d.createDecoderModule() });
+const d = await io.read(process.argv[2]); await d.transform(dedup(), resample({ tolerance: 1e-4 }), prune({ keepAttributes: true, keepLeaves: true }), draco({ quantizePosition: 14, quantizeNormal: 10, quantizeTexcoord: 13, quantizeGeneric: 12, quantizeWeight: 10 })); await io.write(process.argv[3], d);

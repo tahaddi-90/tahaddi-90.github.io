@@ -114,8 +114,8 @@ def build(who, folder='refs'):
         tw = used*(1-SS(.2, .7, hw))*(1-SS(.3, .9, hand))*np.where(allarm > .8, .35, 1.); Y = M['V'] = lap(Y, F, 9, .5, w=tw)
         free = (hand > .3) | (foot > .5) | ((Y[:, 2] < V.z(312)) & (Y[:, 2] > V.z(484)) & (allarm < .5)) | ((hw > .5) & (Y[:, 1] < -.06) & (Y[:, 2] < V.z(62)))
         M['V'] = Y = outline(V, Y, F, free, ('front', 'back', 'right'))
-        o = solid(lower(322, 482, 434, 484, 2.5), G, 'shorts', lo, H_, [lambda v: V.z(323)-v[:, 2], lambda v: v[:, 2]-V.z(481)]); o['V'] += 0; k = used; o['W'] = near(Y[k], W[k], o['V']); smooth_w(o); outside(o, Y, F, .005); o['tris'] = 5000; O.append(o)
-        O.append(take(Y, F, W, used & ((foot < .5) | (Y[:, 2] > .075)) & ~((Y[:, 2] < V.z(340)) & (Y[:, 2] > V.z(460)) & (allarm < .3)), 'body', 0, 1.25))
+        o = solid(lower(322, 454, 434, 458, 2.5), G, 'shorts', lo, H_, [lambda v: V.z(323)-v[:, 2], lambda v: v[:, 2]-V.z(448)]); o['V'] += 0; k = used; o['W'] = near(Y[k], W[k], o['V']); smooth_w(o); outside(o, Y, F, .005); o['tris'] = 5000; O.append(o)
+        O.append(take(Y, F, W, used & ((foot < .5) | (Y[:, 2] > .075)) & ~((Y[:, 2] < V.z(340)) & (Y[:, 2] > V.z(433)) & (allarm < .3)), 'body', 0, 1.25))
     else:
         o = solid(lower(404, 676, 437, 690, 2.2), G, 'trousers', lo, H_, [lambda v: V.z(372)-v[:, 2], lambda v: v[:, 2]-V.z(684)]); k = used & (allarm < .3); o['W'] = near(Y[k], W[k], o['V']); smooth_w(o); q = 1-.14*SS(V.z(414), V.z(394), o['V'][:, 2]); o['V'][:, 0] *= q; o['V'][:, 1] = (o['V'][:, 1]-.01)*q+.01; o['tris'] = 9000; O.append(o)
         ys = np.r_[126, 132, 138, 144, 150, 158, 184, 204, 228, np.arange(252, 412, 8.)]; xw = np.array([30, 32, 37, 52, 67, 72, 71, 67, 62, *[(V.run(min(y, 396), cx)[1]-V.run(min(y, 396), cx)[0])/2 for y in ys[9:]]])*k_; sd = np.array([side(min(y, 396)) if y > 138 else (21, 36) for y in ys])*k_; f = stack(G, V.z(ys), -xw, xw, -sd[:, 0], sd[:, 1], 2.35, 2.)

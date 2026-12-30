@@ -1,14 +1,37 @@
 # AI handoff: realistic 3D athletes (branch `experimental/3d-upgrade`)
 
-Iteration 1, 30 December 2026. `main` and the published site and app are unchanged.
+Iteration 3, 30 December 2026. `main` and the published site and app are unchanged.
 Base: site `main` 2b513b6 (app 3.24). The commit of this iteration is the newest one on the branch: `git log -1`.
 
 ## What works now
-In the exercise screen («شاهد وصحّح حركتك») of squat, push-up and walking there is a choice: anatomical model (default, unchanged), realistic man, woman with hijab. The choice is remembered (`localStorage['p90-avatar']`; `p90-data` is not touched).
+Sixteen movements have a choice between the anatomical model (default, unchanged), a realistic man and a woman with hijab: goblet squat, push-up, walking, dead bug, bird dog, plank, side plank, lunge, glute bridge, mountain climber, calf raise, hamstring stretch, quad stretch, side stretch, jumping jack, running on the spot. All other exercises keep the anatomical model. The choice is remembered (`localStorage['p90-avatar']`; `p90-data` is not touched).
 - Rigged, animated, textured GLB files, played at the same clock as the anatomical man, so pause, slow, start and end work for both.
-- Turn with a finger; front, side, back, angled view; replay; muscle colours on and off. There is no pinch zoom yet.
+- Turn with a finger; two fingers bring the athlete nearer; front, side, back, angled view; replay; muscle colours on and off. The camera fits the room of the whole movement, so hands and feet stay in the picture.
 - Red main, orange helping, yellow stabilising, painted on skin and on clothes. The screen says it is a teaching estimate and not a measurement.
-- The athlete also stands beside the camera picture in «صحّح حركتي بالكاميرا». The judging itself is the old code, unchanged.
+- The athlete is also shown in the guided count and beside the camera picture in «صحّح حركتي بالكاميرا». The judging itself is the old code, unchanged.
+
+## Changed in iteration 3
+The owner did not like the look of iteration 2 (flat, blurred colours) and gave a reference picture.
+- **Texture layout** (`prep.py`): the body had been cut into thousands of scraps, the main cause of the blur. Now cut like clothes: front and back of trunk, arms, legs, hands, head.
+- **Muscles with fibres** (new `anatomy.py`): the muscle model of the app is laid on the athlete slice by slice. It writes `<who>-id.png` (muscle number), `<who>-an.webp` (R fibres, G borders, B cloth) and `<who>-nr.webp` (relief). On cloth (his shorts, all her clothes) there is only a soft glow; no muscle shape is drawn on her.
+- **Body of the man**: the swelling of chest, belly, back, arms and legs is taken from the same muscle model; fuller shoulders (`build.py`, `strong`). It is a stylised athletic body, not a scan.
+- **Look**: near-black studio, ring on the floor, side lights, even skin tone, shorts above mid-thigh so that the thigh muscles are seen. Fists in walking and running; hanging arms bend backwards at the elbow.
+- **Clothes of the woman**: looser tunic, no more tear at the hip.
+- **Exercise screen**: two small grey figures, front and back, with the working muscles in red (found by comparing the picture with and without colours). The button now says «امرأة» (owner's wish).
+
+### From the ChatGPT/Codex package
+Taken: load requests with identity and 30 s limit, stale loads ignored, errors in drawing caught, soft contact shadow, warm main and cool rim light, and the test for quick changes of athlete (`race`). Not taken: its GLB files and drape step, because they were made on the bones and texture layout of iteration 1 and would undo the repairs of iteration 2; the ideas (looser clothes, sharper colours) were built again on the new layout. Thank you.
+
+## Changed in iteration 2
+| Fault | Cause | Repair |
+|---|---|---|
+| Shoulders with hard edges, arms like a wrung cloth when raised | the whole turning of the arm (up to 118 degrees) sat in the shoulder joint | `rig.py`: eight helper bones (ShoulderMid, ArmRoll1, ArmRoll2, HipMid on each side), softer weights; collar bone follows the arm |
+| Patches at the armpit and flank | folded triangles lay on top of each other in the UV layout | `prep.py` finds them and lays them out again |
+| Forearms in the air in plank and side plank | elbow place was not used | `motion.py`: elbows on the floor under the shoulders |
+| Hands in front of the shoulders in push-up, bird dog, climber | back of the athlete is shorter or longer than the app's man | `motion.py`: hands move with the shoulders, one place for the whole clip |
+| Broken grey side panel, streaks inside the sleeves, plain inner arms, hands without nails | places hidden on the pictures | `bake.py`; the man's inner arms take light and shade from the picture with raised arms |
+| Hands or feet outside the picture | fixed camera distance | `avatar.js` `room()` |
+| No pinch zoom, no athlete in the guided count | not built | `exv.js`, `stage.js`, `ui.css` |
 
 ## Architecture as found
 - No framework, no server. Plain scripts, own WebGL1 renderer. `human.js` (`Demo.draw`: poses as joint positions, inverse kinematics, equipment) calls `anat.js` (`ANA.body`: muscles and skin). One hidden WebGL canvas is copied to about 98 visible 2D canvases.
@@ -26,10 +49,11 @@ Honest state: these were worked on in 3.21 to 3.23, before this branch. The reco
 | File | Why |
 |---|---|
 | `avatar.js` (new) | loads and draws an athlete on a hidden canvas, muscle colours, dumbbell, speed watch, fall back |
-| `exv.js` | choice of who, four more buttons, legend, one call before `Demo.draw` |
+| `exv.js` | choice of who, four more buttons, legend, two fingers, one call before `Demo.draw` |
+| `stage.js`, `ui.css` | the athlete in the guided count, on a light ground |
 | `index.html` | one script tag |
 | `lang/*.js` | the new words in English, French, Spanish |
-| `athlete/` (new) | `male.glb`, `female.glb` (1.4 MB each), `three.js` 0.188 (only the parts used), Draco decoder. Loaded only when an athlete is chosen |
+| `athlete/` (new) | `male.glb`, `female.glb` (1.5 MB each), three maps for each, `three.js` 0.188 (only the parts used), Draco decoder. Loaded only when an athlete is chosen |
 | `experimental/avatars/` (new) | everything that builds the GLB files |
 | `experimental/tests/athlete.py` (new) | the test |
 
@@ -39,12 +63,12 @@ Honest state: these were worked on in 3.21 to 3.23, before this branch. The reco
 Checked with the Khronos glTF validator: 0 errors.
 | | triangles | bones | clips | size |
 |---|---|---|---|---|
-| male | 38,696 | 52 | 17 | 1.4 MB |
-| female | 61,059 | 52 | 17 | 1.4 MB |
+| male | 38,868 | 60 | 17 | 1.5 MB |
+| female | 61,059 | 60 | 17 | 1.5 MB |
 
-Bones have Mixamo names (`mixamorig:*`), the rest pose is an A-pose. Colour texture 2048 px WebP. Roughness and metallic are single values: there are no normal or roughness maps yet. The second texture coordinate holds the muscle number under each point: `floor(u*128)`, in the order of `ANA.H.ids`, 127 = none.
+52 bones have Mixamo names (`mixamorig:*`), 8 are helper bones without children; the rest pose is an A-pose. Colour texture 2048 px WebP, roughness map, metallic 0. The normal map and the muscle maps are separate files beside the GLB (`avatar.js` `maps()`). The second texture coordinate holds the muscle number under each point: `floor(u*128)`, in the order of `ANA.H.ids`, 127 = none.
 
-`P90AV.MAP` lists the three exercises switched on. `P90AV.READY` lists 13 more that have a clip but wait for a check from all sides. All other exercises use the anatomical man.
+`P90AV.MAP` lists the poses that have a clip. The 17th clip, `idle`, is not used by the app.
 
 ## Fall back
 1. No file, no module, or graphics lost: message, and the anatomical man goes on.
@@ -53,29 +77,27 @@ Bones have Mixamo names (`mixamorig:*`), the rest pose is an A-pose. Colour text
 
 ## Tests
 Chromium with software graphics, 360x780:
-- `athlete.py`: `ui` (man and woman, three exercises: moves, pause, four views, colours, replay, finger), `lang` (three languages), `mem` (24 openings), `fall` (missing file, lost graphics, slow, very slow), `cam` (athlete beside the camera). All passed.
-- Memory, 24 openings with both athletes: 42 MB JavaScript, one extra WebGL context, no growth, given back after closing.
-- All older test lanes of the app ran on this branch: exercise screens, guided count, camera, programmes, food, Kegel, functional training, voice, four languages, all pages and buttons. They passed, with these notes: `clock alive`, `guard 2` and `buttons 10` failed once with four tests at the same time and passed when run again; `buttons` 0 and 4 report five known false alarms (the coach button «اسأل» with an empty question, and zoom and turn buttons that are already at that place).
-- Android WebView: running, see the next commit.
-
+- `athlete.py`: `ui` (man and woman, all 16 movements: moves, pause, four views, colours, replay, finger, two fingers, nothing cut off at the edge), `lang` (three languages), `mem` (24 openings), `fall` (missing file, lost graphics, slow, very slow), `cam` (athlete beside the camera), `guided` (guided count with all three). `race` (quick change of athlete). All passed in iteration 3.
+- Pictures of all 16 movements were looked at from the side or the front at three moments, not from every angle.
+- Memory, 24 openings with both athletes: one extra WebGL context, no growth, given back after closing.
+- All older test lanes of the app ran again on the final files of iteration 3: exercise screens (616 of 616 open), guided count, camera, programmes, food, Kegel, functional training, voice, four languages, all pages and buttons. Notes: `guided` (one jump exercise stood still in the test) and `buttons 10` failed once with four tests at the same time and passed when run again (`guided` twice, `buttons 10` once); `buttons` 0 and 4 report five known false alarms (the coach button «اسأل» with an empty question, and zoom and turn buttons that are already at that place).
+- Android emulators, API 34 and API 36, with the app built from this branch: 12 openings (squat, push-up, walking, man and woman) all drew and moved, graphics memory was given back, the anatomical man goes on afterwards, no crash of the app. The emulator has no graphics card, so the athletes were forced there; without force the app rightly keeps the anatomical man. This says nothing about speed on a real phone.
 
 Not tested: a real phone. The owner has a Samsung S26 Ultra. Speed there is not known.
 
 ## Known problems and next steps
 1. Not checked on a physical Android phone. First thing to do.
-2. Inside of the upper arms and flanks: tone only, no detail, because the pictures do not show them.
-3. Hands: one tone, no nails. Clothes follow the bones, no cloth simulation.
-4. The hem of the tunic and the grey side panel look stretched in the push-up.
-5. Edges of muscle colours are as fine as the mesh (about 1 cm).
-6. The guided count («ابدأ مع العدّ الموجّه») still shows the anatomical man.
-7. Pinch zoom, step-by-step view, normal maps, the 13 waiting clips, then the rest of the library. Equipment beyond one dumbbell.
-8. Movement technique should be reviewed by a trainer or physiotherapist, rehabilitation exercises before all others.
+2. Clothes follow the bones, there is no cloth simulation. The tunic stretches between arm and flank when the arm is raised high.
+3. Muscle borders were carried over by computer from the BodyParts3D model, not drawn by an anatomist. Small faults can be seen near the armpit.
+4. The skin under the longer shorts of the pictures is not on any picture: its colour is filled in from the skin around it. The look is still below the owner's reference, which is a still picture made by an AI, not a 3D model.
+5. The rest of the library: more clips with `capture.py`, and equipment beyond one dumbbell.
+6. Movement technique should be reviewed by a trainer or physiotherapist, rehabilitation exercises before all others.
 
 ## Run
     git clone -b experimental/3d-upgrade https://github.com/tahaddi-90/tahaddi-90.github.io && cd tahaddi-90.github.io
     python3 -m http.server 8130
-    # open http://localhost:8130/ , open squat, choose «امرأة بالحجاب»
-    python3 experimental/tests/athlete.py ui http://localhost:8130/ female     # also: ui male, lang, mem, fall, cam
+    # open http://localhost:8130/ , open a goblet squat, choose «امرأة»
+    python3 experimental/tests/athlete.py ui http://localhost:8130/ female 0     # parts 0 to 7; also: ui male 0, lang, mem, fall, cam, guided
 
 Build the GLB files: `experimental/avatars/README.md`. Needs the MakeHuman base mesh and MPFB data (free downloads, not in this branch) and `man.bin`.
 

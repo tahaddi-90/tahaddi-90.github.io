@@ -5,3 +5,6 @@ out/
 __pycache__/
 mus_*.npz
 head_*.npz
+texel_*.npz
+skin2_*.png
+rough_*.png
