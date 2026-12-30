@@ -27,6 +27,7 @@ When one of the four files of an athlete failed, or the user switched while load
 - `experimental/tests/partial-load.cjs`: 6 of 6 fail on the old file, 6 of 6 pass on the new one (run again here).
 - `experimental/tests/partial_browser.py` (Chromium, each of the four files blocked in turn): the anatomical man goes on moving, no athlete context stays, the next try loads, no page errors.
 - Run again after the patch: `race`, `fall`, `mem`, `cam`, `lang`, `guided`, `ui female 0` and `4`, `ui male 3`, `exv_ui`, `guard 0`: 0 problems. The other lanes were not repeated, because only the loader changed.
+- Android emulators, API 34 and API 36, on this commit: 12 openings good on each, graphics memory given back, no crash of the app.
 - Still open, as the patch says: requests under way are not aborted, and a GLB that never answers keeps its decoder.
 
 ## Changed in iteration 2
