@@ -1,0 +1,7 @@
+shapes_*.npz
+mesh_*.npz
+motion_*.npz
+out/
+__pycache__/
+mus_*.npz
+head_*.npz
