@@ -20,6 +20,7 @@ The owner: "the analysis of the plates makes many mistakes". Measured, the model
 - **Measured** on 433 photos (324 of Food-101, 109 Arab dishes labelled by hand), first answer right / in the first five. Old: 58 / 73 and 34 / 42. New: 89 / 98 and 84 / 100. Part of the gain is the longer list. When the app is sure (79 % of the photos) it was right in 97 %. The descriptions and limits were set while looking at these same photos, so expect somewhat less on new ones. The photos are not in the repository.
 - Known: slower than before, because the model looks closer (about four times the work per look). The weight cannot be read from a photo; the person sets the amount. Lamb and chicken on rice, and stuffed vegetables and vine leaves, are still mixed up at times.
 - Test: `tests/plate.py [url] [ar|en|fr|es]`.
+- Checked: `plate.py` in four languages, pages, meals_labs, lang en/fr/es, first_lang 0 problems; `buttons` only the five known false alarms. Android emulators, API 34 and 36: a rendered plate is recognised inside the app (3.5 to 9 s on the emulator), 12 athlete openings good on each. Not timed or tested on a real phone.
 
 ## Changed in iteration 5
 Two reports of the owner: "I press the women's programme and it is always the man", and "the pictures of nutrition and measurements do not fit".
