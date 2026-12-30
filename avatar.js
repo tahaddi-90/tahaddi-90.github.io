@@ -15,11 +15,39 @@ let last=0;setInterval(()=>{if(R&&performance.now()-last>15e3)free()},5e3);
 // a small soft shadow where feet and hands meet the floor (idea and lights: review by Codex)
 function touch(m){if(!m.touch){m.touch=['LeftFoot','RightFoot','LeftHandMiddle1','RightHandMiddle1'].map((k,i)=>{const mt=new T.ShadowMaterial({transparent:true,depthWrite:false});mt.onBeforeCompile=s=>{s.vertexShader='varying vec2 vQ;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvQ=position.xy*2.;');s.fragmentShader='varying vec2 vQ;uniform float opacity;void main(){gl_FragColor=vec4(.055,.045,.06,opacity*max(0.,exp(-4.*dot(vQ,vQ))-.019));}'};const q=new T.Mesh(new T.PlaneGeometry(1,1),mt);q.rotation.x=-Math.PI/2;R.s.add(q);return{q,hand:i>1,b:m.mesh.skeleton.bones.find(b=>b.name.endsWith(k))}})}
  for(const{q,b,hand}of m.touch){q.visible=!!b&&!lv;if(!q.visible)continue;b.getWorldPosition(q.position);const up=Math.max(0,q.position.y-(hand?.035:.1));q.position.y=.002;q.scale.set(hand?.31:.4,hand?.32:.52,1);q.material.opacity=.8*Math.max(0,1-up/.18)}}
-async function load(w,me){T??=await import('./athlete/three.js');if(job!==me||who!==w)return;R??=stage();const dr=new T.DRACOLoader().setDecoderPath('athlete/draco/').setWorkerLimit(1);let g,x;try{[g,x]=await Promise.all([new T.GLTFLoader().setDRACOLoader(dr).loadAsync('athlete/'+w+'.glb'),maps(w)])}finally{dr.dispose()}
- if(job!==me||who!==w||!R){kill(g.scene);x.forEach(t=>t.dispose());return}drop();const m=M={w,root:g.scene,mix:new T.AnimationMixer(g.scene),clips:new Map(g.animations.map(a=>[a.name,a])),cur:null,p:'',mesh:null};g.scene.traverse(o=>{if(!o.isSkinnedMesh)return;m.mesh=o;o.castShadow=o.receiveShadow=true;o.frustumCulled=false;if(o.material.map)o.material.map.anisotropy=Math.min(4,R.r.capabilities.getMaxAnisotropy())});paint(m,x);R.s.add(g.scene);log('ATHLETE_READY',w,m.clips.size+' clips');cost=n=late=0;say()}
+async function load(w,me){T??=await import('./athlete/three.js');if(job!==me||who!==w)return;R??=stage();
+ // Keep ownership with this request until all four resources are ready.
+ const pending=new Set();
+ me.release=()=>{for(const dispose of pending)dispose();pending.clear()};
+ function own(value,dispose){
+  if(job!==me)dispose();else pending.add(dispose);
+  return value;
+ }
+ async function model(){
+  const dr=new T.DRACOLoader().setDecoderPath('athlete/draco/').setWorkerLimit(1);
+  try{
+   const g=await new T.GLTFLoader().setDRACOLoader(dr).loadAsync('athlete/'+w+'.glb');
+   return own(g,()=>kill(g.scene));
+  }finally{dr.dispose()} // Never terminate a decode because a parallel map failed.
+ }
+ const [g,x]=await Promise.all([model(),maps(w,own)]);
+ if(job!==me||who!==w||!R){me.release();return}
+ pending.clear();
+ drop();const m=M={w,root:g.scene,mix:new T.AnimationMixer(g.scene),clips:new Map(g.animations.map(a=>[a.name,a])),cur:null,p:'',mesh:null};g.scene.traverse(o=>{if(!o.isSkinnedMesh)return;m.mesh=o;o.castShadow=o.receiveShadow=true;o.frustumCulled=false;if(o.material.map)o.material.map.anisotropy=Math.min(4,R.r.capabilities.getMaxAnisotropy())});paint(m,x);R.s.add(g.scene);log('ATHLETE_READY',w,m.clips.size+' clips');cost=n=late=0;say()}
 // muscles: <who>-id.png holds the number of the muscle under each point of the picture, <who>-an.webp its fibres (r), borders (g) and where cloth is (b).
 // The exercise gives each muscle a colour in a small table; the numbers are mixed after the table, so the borders stay clean.
-async function maps(w){const L=new T.TextureLoader(),q=async(f,near)=>{const t=await L.loadAsync('athlete/'+w+f);t.flipY=false;if(near){t.minFilter=t.magFilter=T.NearestFilter;t.generateMipmaps=false}else t.anisotropy=Math.min(4,R?.r.capabilities.getMaxAnisotropy()||1);return t},x=await Promise.allSettled([q('-id.png',1),q('-an.webp'),q('-nr.webp')]);if(x.some(e=>e.reason)){x.forEach(e=>e.value?.dispose());throw x.find(e=>e.reason).reason}return x.map(e=>e.value)}
+async function maps(w,own){
+ const L=new T.TextureLoader();
+ async function q(f,near){
+  const t=await L.loadAsync('athlete/'+w+f);
+  own(t,()=>t.dispose());
+  t.flipY=false;
+  if(near){t.minFilter=t.magFilter=T.NearestFilter;t.generateMipmaps=false}
+  else t.anisotropy=Math.min(4,R?.r.capabilities.getMaxAnisotropy()||1);
+  return t;
+ }
+ return Promise.all([q('-id.png',1),q('-an.webp'),q('-nr.webp')]);
+}
 function paint(m,[id,an,nr]){const tb=new T.DataTexture(new Uint8Array(256*4),256,1);tb.magFilter=tb.minFilter=T.NearestFilter;const C=document.createElement('canvas');C.width=C.height=512;const c2=C.getContext('2d',{willReadFrequently:true});c2.imageSmoothingEnabled=false;c2.drawImage(id.image,0,0,512,512);const px=c2.getImageData(0,0,512,512).data;m.num=new Uint8Array(512*512).map((_,i)=>px[i*4]);C.width=C.height=1;
  const sf=new T.DataTexture(new Uint8Array(512*512*4),512,512);sf.magFilter=sf.minFilter=T.LinearFilter;m.tb=tb;m.sf=sf;m.tx=[id,an,tb,sf];m.on={value:1};m.sd={value:new T.Vector2(1,1)};const M_=m.mesh.material;M_.normalMap=nr;M_.normalScale.set(1.7,-1.7);M_.onBeforeCompile=s=>{Object.assign(s.uniforms,{musOn:m.on,soft:{value:m.w==='male'?0:1},sdOn:m.sd,tId:{value:id},tAn:{value:an},tTb:{value:tb},tSf:{value:sf}});s.vertexShader='varying float vSd;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvSd=position.x;');
  s.fragmentShader='varying float vSd;uniform float musOn,soft;uniform vec2 sdOn;uniform sampler2D tId,tAn,tTb,tSf;vec3 mG=vec3(0.);float inS=1.;\nvec4 mT(vec2 p){return texture2D(tTb,vec2((texture2D(tId,(p+.5)/1024.).r*255.+.5)/256.,.5));}\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
@@ -41,7 +69,7 @@ function room(m){const v=new T.Vector3(),B=m.bones??=(()=>{const L=[];m.root.tra
  a[1]=Math.min(0,Math.max(a[1],-.02));const x=(a[0]+b[0])/2,z=(a[2]+b[2])/2;return{x,z,y:(a[1]+b[1])/2,h:(b[1]-a[1])/2+.03,r:Math.max(...P.map(q=>Math.hypot(q[0]-x,q[1]-z)+q[2]))}}
 function kill(o){o?.traverse(q=>{if(!q.isMesh)return;q.geometry.dispose();for(const t of Object.values(q.material))t?.isTexture&&(t.dispose(),t.source?.data?.close?.());q.material.dispose();q.skeleton?.dispose()})}
 function drop(){if(!M)return;for(const{q}of M.touch||[]){R?.s.remove(q);kill(q)}for(const t of M.tx||[])t.dispose();M.mix.stopAllAction();M.mix.uncacheRoot(M.root);R?.s.remove(M.root);kill(M.root);M=null}
-const cancel=()=>{clearTimeout(job?.tm);job=null};
+const cancel=()=>{clearTimeout(job?.tm);job?.release?.();job=null};
 function free(){cancel();clearTimeout(tm);tm=0;drop();if(R){const q=R;R=null;for(const o of[q.f,q.pool]){o.geometry.dispose();o.material.map?.dispose();o.material.dispose()}q.d.dispose();q.s.clear();q.r.dispose();q.r.forceContextLoss();q.cv.width=q.cv.height=1;freed++}job=null}
 // returns true when the athlete was drawn; otherwise the caller draws the anatomical man
 function draw(...a){try{return paintOne(...a)}catch(e){fail(e);return false}}

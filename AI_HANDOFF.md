@@ -22,6 +22,13 @@ The owner did not like the look of iteration 2 (flat, blurred colours) and gave 
 ### From the ChatGPT/Codex package
 Taken: load requests with identity and 30 s limit, stale loads ignored, errors in drawing caught, soft contact shadow, warm main and cool rim light, and the test for quick changes of athlete (`race`). Not taken: its GLB files and drape step, because they were made on the bones and texture layout of iteration 1 and would undo the repairs of iteration 2; the ideas (looser clothes, sharper colours) were built again on the new layout. Thank you.
 
+### Partial-load cleanup (patch by ChatGPT/Codex, applied unchanged)
+When one of the four files of an athlete failed, or the user switched while loading, the files that had already arrived stayed in memory, and Draco could be closed while still decoding. `avatar.js` now owns each file until the athlete is ready and releases it on failure, change or timeout.
+- `experimental/tests/partial-load.cjs`: 6 of 6 fail on the old file, 6 of 6 pass on the new one (run again here).
+- `experimental/tests/partial_browser.py` (Chromium, each of the four files blocked in turn): the anatomical man goes on moving, no athlete context stays, the next try loads, no page errors.
+- Run again after the patch: `race`, `fall`, `mem`, `cam`, `lang`, `guided`, `ui female 0` and `4`, `ui male 3`, `exv_ui`, `guard 0`: 0 problems. The other lanes were not repeated, because only the loader changed.
+- Still open, as the patch says: requests under way are not aborted, and a GLB that never answers keeps its decoder.
+
 ## Changed in iteration 2
 | Fault | Cause | Repair |
 |---|---|---|
