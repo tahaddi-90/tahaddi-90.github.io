@@ -1,6 +1,6 @@
 # AI handoff: realistic 3D athletes (branch `experimental/3d-upgrade`)
 
-Iteration 3, 30 December 2026. `main` and the published site and app are unchanged.
+Iteration 4, 30 December 2026. `main` and the published site and app are unchanged.
 Base: site `main` 2b513b6 (app 3.24). The commit of this iteration is the newest one on the branch: `git log -1`.
 
 ## What works now
@@ -9,6 +9,16 @@ Sixteen movements have a choice between the anatomical model (default, unchanged
 - Turn with a finger; two fingers bring the athlete nearer; front, side, back, angled view; replay; muscle colours on and off. The camera fits the room of the whole movement, so hands and feet stay in the picture.
 - Red main, orange helping, yellow stabilising, painted on skin and on clothes. The screen says it is a teaching estimate and not a measurement.
 - The athlete is also shown in the guided count and beside the camera picture in «صحّح حركتي بالكاميرا». The judging itself is the old code, unchanged.
+
+## Changed in iteration 4: Stage 2 of ChatGPT/Codex, with our light
+Compared side by side on 14 poses, both athletes, colours on and off, same light.
+- **Taken**: both GLB files and both `-nr.webp` of Stage 2, byte for byte. The back and shoulders of the man are smoother. The tunic of the woman is longer and straight, covers the hip and has no light side panels.
+- **Not taken**: the Stage 2 light (strong fill, weak rim, faint shadow). It made the picture flat and the clothes grey, and the owner's reference is a dark studio with clear muscles. Now: hemisphere 1.0, main 2.75, rim 4.2, floor shadow .45, relief 1.55 for the man and 1.2 for the woman. The smaller shadow map (1024, radius 7) stays.
+- **Added in the shader for the woman's clothes**: a light patch under the arm is held down, the black slit between tunic and trousers has the tone of the cloth, and yellow is weaker on cloth because the tunic looked brown.
+- Sources in `tools3d/avatars/stage2/` (app repository). `build.py` still makes the iteration 3 mesh: running it again overwrites Stage 2.
+- Still visible: a small pale edge under the arm, the tunic opening in the bridge and from the front in the squat, hard edges of some muscle colours, a zigzag seam on the forearm of the man, low knee in running.
+- Tests on these files, desktop Chromium: validator 0 errors, all 22 athlete parts 0 problems, older lanes 0 problems. Two things to know: `all_open` showed 71 still pictures while six lanes ran together and 616 of 616 when run again with two; `viewer_matrix b` and `live_voice` failed only because the local copy lacked `vendor/pose` (not in git), on the old code too, and pass with it. `buttons` 0 and 4 keep their five known false alarms.
+- Android emulators, API 34 and 36: 12 openings good on each, graphics memory given back, pictures looked at. Not tested on a real phone; the models have 11 to 22 % more triangles.
 
 ## Changed in iteration 3
 The owner did not like the look of iteration 2 (flat, blurred colours) and gave a reference picture.
@@ -71,8 +81,8 @@ Honest state: these were worked on in 3.21 to 3.23, before this branch. The reco
 Checked with the Khronos glTF validator: 0 errors.
 | | triangles | bones | clips | size |
 |---|---|---|---|---|
-| male | 38,868 | 60 | 17 | 1.5 MB |
-| female | 61,059 | 60 | 17 | 1.5 MB |
+| male | 47,582 | 60 | 17 | 1.7 MB |
+| female | 68,050 | 60 | 17 | 1.7 MB |
 
 52 bones have Mixamo names (`mixamorig:*`), 8 are helper bones without children; the rest pose is an A-pose. Colour texture 2048 px WebP, roughness map, metallic 0. The normal map and the muscle maps are separate files beside the GLB (`avatar.js` `maps()`). The second texture coordinate holds the muscle number under each point: `floor(u*128)`, in the order of `ANA.H.ids`, 127 = none.
 

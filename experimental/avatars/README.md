@@ -26,6 +26,9 @@ The bones have Mixamo names, but the rest pose is the A-pose of the pictures. Up
     const v = new AthleteViewer(element, { base: './', who: 'female', exercise: 'squat', view: 'side' });
     v.play('lunge'); v.setWho('male'); v.view('back'); v.speed = .5; v.toggle(); v.replay(); v.dispose();
 
+## Stage 2 (ChatGPT/Codex)
+The GLB files in `www/athlete` are the output of `stage2/` on top of this build. Running `run.sh` again gives the mesh before Stage 2, so run `stage2/` after it (steps in the header of the Codex handoff, copied in `stage2/HANDOFF.md`).
+
 ## Known limits
 - Face and fabric come from small pictures (a face is about 130 px wide), so a very near view is soft.
 - The inner side of the upper arms and the flanks are hidden on the pictures: they have the tone of the skin or cloth beside them, without detail.
