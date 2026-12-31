@@ -10,10 +10,11 @@ if(window.SCI)Object.assign(SCI.X,{curlleg:['kf','CE','ham','bfs gasM gasL','cor
 if(Demo.A)Object.assign(Demo.A,{curlleg:'ham|calf',extend:'glu|ham ere',fallout:'gmed|abs',kclam:'gmed|glu'});
 
 // ---------- the athlete beside the skeleton. The figure chosen elsewhere in the app comes back when this is closed ----------
-const A=()=>window.P90AV;let prev=null,last=0,dead=0,n=0;
-setInterval(()=>{if(prev!==null&&performance.now()-last>3e3){const p=prev;prev=null;dead=0;A().show(p)}},1e3);
+const A=()=>window.P90AV;let prev=null,quiet=0,dead=0,n=0;
+// counted in quiet seconds, not by the clock: a slow phone can stand still for longer than that while the athlete loads
+setInterval(()=>{if(prev!==null&&++quiet>3){const p=prev;prev=null;dead=0;A().show(p)}},1e3);
 // true when the athlete is in the picture c; false: the skeleton stays alone and takes the whole place
-const ath=(c,key,t,sex,o={})=>{const a=A(),w=sex==='f'?'female':'male';if(!a?.show||dead||Demo.pic||Demo.heavy||!a.ok(key))return false;last=performance.now();
+const ath=(c,key,t,sex,o={})=>{const a=A(),w=sex==='f'?'female':'male';if(!a?.show||dead||Demo.pic||Demo.heavy||!a.ok(key))return false;quiet=0;
  if(a.who!==w){if(prev!==null&&!a.who&&a.why){dead=1;return false}if(prev===null)prev=a.who;a.show(w)}
  if(!c.clientWidth)return!!c.dataset.on;n++;if(c.dataset.on&&a.info.ms>14&&n%2)return true;const ok=a.draw(c,key,t,{plain:true,...o});if(ok)c.dataset.on=1;return ok||!!c.dataset.on&&!a.why};
 // box: the frame of both pictures, c: the athlete's canvas
@@ -39,7 +40,7 @@ const card=c=>{const i=iso(c),cyc=['slow','quick','knack'].includes(c.id),op=a=>
  <p class="mut">${x9(u('sources'))}: ${c.refs.map(r=>`<a href="${V.refs[r]}" target="_blank" rel="noopener">${r+1}</a>`).join(' · ')}</p><p class="mut">${x9(u('warning'))}</p>`};
 const marks=()=>{for(const b of el.querySelectorAll('[data-v]')){const v=b.dataset.v;if(v[1]===':'&&'sp'.includes(v[0]))b.setAttribute('aria-pressed',String(v==='s:'+sex()||v==='p:'+ps))}};
 // without 3D the ready pictures of the pack move instead; the skeleton picture stays beside them
-const frame=()=>{raf=0;if(!el?.isConnected||!cur||document.getElementById('pg').hidden)return stop();raf=requestAnimationFrame(frame);const now=performance.now(),dt=Math.min(.1,(now-t0)/1000);if(dt<.03)return;t0=now;const c=cur,k=pose(c,ps),q=s=>el.querySelector(s),box=q('#pvd');if(!box)return;const live=c.loop&&on;if(live)T+=dt;else if(!c.loop&&on)T+=dt*.5;
+const frame=()=>{raf=0;if(!el?.isConnected||!cur||document.getElementById('pg').hidden)return stop();raf=requestAnimationFrame(frame);const now=performance.now(),dt=Math.min(.1,(now-t0)/1000);if(dt<.03)return;t0=now;if(document.getElementById('kpic')?.getClientRects().length)return;const c=cur,k=pose(c,ps),q=s=>el.querySelector(s),box=q('#pvd');if(!box)return;const live=c.loop&&on;if(live)T+=dt;else if(!c.loop&&on)T+=dt*.5;
  let b,f=0,t=c.loop?T:STILL[k]?0:Demo.at?Demo.at(k,.5-.5*Math.cos(T*1.57)):0;if(c.loop){const w=Demo.clock?.(k,T),m=w?w.i%2?1-w.e:w.e:.5-.5*Math.cos(T/2*6.283);b=1-m;f=c.group===2?.5*m:-.35*b}else{b=.5-.5*Math.cos(T*1.57);f=c.group?-.35*b:0}
  if(cy){const s=(now-cy.t)/1000;if(s>=cy.w+cy.r||document.hidden)stop();else{const up=s<cy.w;f=up?1:0;b=up?.25:b;const m=u(up?'lift':'soft')+' · '+Math.ceil((up?cy.w:cy.w+cy.r)-s),e=q('#pvph');if(e.textContent!==m)e.textContent=m}}
  const z=Math.min(1,dt*5);o.b+=(b-o.b)*z;o.f+=(f-o.f)*z;P90KG.anat(q('#pvn'),o.b,o.f);const y=Demo.D[k].yaw+yaw,pt=PIT[k]??.2;Demo.draw(q('#pvk'),k,t,{still:true,xr:.12+.88*Math.max(0,o.f),floor:[.05,.13,.17],yaw:y,pitch:pt});side(box,q('#pva'),k,t,sex(),false,{yaw:y,pitch:pt});

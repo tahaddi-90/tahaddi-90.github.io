@@ -24,6 +24,8 @@ The owner: a table for every day, with what stays (Kegel 21 days, Challenge 90) 
 
 - Fixed before release: the week card used the names `data-wm` and `data-wd`, which belong to the man/woman cards and to the start of a class, and stole their taps. `tests/names.py` now watches such shared names.
 
+- Fixed: «أدخل بياناتي» in the 90-day meal plan did nothing for a person without measurements (also in 3.27).
+
 ## Changed in iteration 7
 - **ChatGPT/Codex APK audit taken**, with thanks: `P90AV.missing()` in `avatar.js` and `exv.js`. When only the movement file is blocked, the text no longer stays on "loading". Its test `movement.py` and `partial-load.cjs` pass here too.
 - About "252 movements": the audit counts 253 distinct canonical definitions, 243 of them in the exercise player. The rule: one count for each different movement definition, names that point to the same movement count once. The two new Kegel poses below (`ksit`, `kstand`) are shown only by the anatomical man.
