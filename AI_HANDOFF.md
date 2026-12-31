@@ -1,6 +1,6 @@
 # AI handoff: realistic 3D athletes (branch `experimental/3d-upgrade`)
 
-Iteration 8, 31 December 2026. `main` and the published site and app are unchanged.
+Iteration 9, 31 December 2026. A trial of the new look, not published. Published now: app 3.28 (code 49), site 65.
 Base: site `main` 2b513b6 (app 3.24). The commit of this iteration is the newest one on the branch: `git log -1`.
 
 ## What works now
@@ -10,7 +10,24 @@ Base: site `main` 2b513b6 (app 3.24). The commit of this iteration is the newest
 - Red main, orange helping, yellow stabilising, painted on skin and on clothes. The screen says it is a teaching estimate and not a measurement.
 - The athlete is also shown in the guided count and beside the camera picture in «صحّح حركتي بالكاميرا». The judging itself is the old code, unchanged.
 
-## Changed in iteration 8: the weekly timetable (on the branch, not published)
+## Changed in iteration 9: one look for the whole app (trial, NOT published)
+The owner asked for a new look and easier navigation on every page, with nothing removed: same content, exercises, models, programmes, calculations, storage and camera. It stays on this branch until he agrees.
+- `www/design.css`, loaded last: the design system (text 14/16/18/21/27, corners 20/14/pill, spacing 4-24, one red for the main action and the chosen item, touch size, both themes, right-to-left and left-to-right).
+- `www/find.js` (`P90FD`): search over all sections, programmes, settings and exercises, four languages, small typing mistakes, filters for goal, level, muscle, equipment and physical quality.
+- `www/agenda.js` (page `agenda`): day, week (microcycle), month and phases. It reads `P90T`, `P90E`, `P90WP` and writes nothing.
+- `www/app.js`: every page remembers the page before it and the reading place (`BK`, `keep`), a visible back button on sections, sticky group chips in «المزيد». New storage key `p90-ux` holds only the last opened places.
+- Exercise screen: the same buttons (`data-k` unchanged) in three groups with icons; «back» and «angled» now also for the anatomical model. Training screen: large number, colour for work, rest, warm-up.
+- Long exercise lists: short cards, `.cxt` opens the explanation and the options.
+- Found on the way and fixed: in three languages the arrow of folded cards lay on the text, and the mineral iron was translated as "Weights".
+- Tests: `tests/agenda.py`, `tests/ux.py` (measures and photographs every page).
+- `tests/same.py part OLD_URL NEW_URL` compares every page with the old version: nothing visible before is missing. What moved: «أضف إلى برنامجي اليومي» is now «إلى يومي» beside the title; «جرّبه وحده» and «قيّمه بالكاميرا» of long lists are under «الشرح والخيارات».
+- Also fixed: the pause button of the sport timer (`play.js`) threw an error, also in 3.28.
+- Measured on 111 pages (384 px): touch targets that are too small 12 -> 0, challenge library 19.6 -> 8.8 screens, plank 18.7 -> 8.3, balance 9.1 -> 4.2; no overflow, no cut button, no error.
+- Checked: all 616 exercises open and move, camera, guided count, both athletes (16 parts), weekly timetable, pelvis, review cases, four languages. `guard 2` and one check of `more 1` fail on this slow test computer today, and fail the same way with 3.28.
+- Trial APK: repacked from the Gradle build of 3.27 (GitHub Actions still refuse to start), version left at 3.28 (49). Not started on any phone or emulator.
+- Open: a few older texts still have sizes outside the scale; the challenge plan tab and the new schedule show the same phases twice, on purpose, until the owner decides.
+
+## Changed in iteration 8: the weekly timetable (published in 3.28, site 65)
 The owner: a table for every day, with what stays (Kegel 21 days, Challenge 90) and what changes by a weekly programme, proposed by the app or made by hand from every programme, in doses of 10 to 20 minutes, with rest, flexibility, walking, slow increase, and advice when the week is badly made.
 - New `www/week.js`, shown on the home page and in the challenge. How it works: "Weekly timetable" in `docs/ARCHITECTURE.md`. Test: `tests/week.py`.
 - Review wanted: are the rules in `check()` sensible? Rest of 48 hours is given as advice, not as proof (Yang 2018 found the same progress on consecutive days).
@@ -25,6 +42,15 @@ The owner: a table for every day, with what stays (Kegel 21 days, Challenge 90) 
 - Fixed before release: the week card used the names `data-wm` and `data-wd`, which belong to the man/woman cards and to the start of a class, and stole their taps. `tests/names.py` now watches such shared names.
 
 - Fixed: «أدخل بياناتي» in the 90-day meal plan did nothing for a person without measurements (also in 3.27).
+
+## ChatGPT/Codex review of `63b7914`: taken, with thanks
+- All 14 errors were reproduced here first and all 14 fixes are in: 01 copy without a clipboard, 02 morning preview behind another page, 03 the woman lost after the pelvis page, 04 praise after a skipped session, 05 damaged timetable in a backup, 06 two walks shared one tick, 07 undo, 08 sessions that meet over midnight, 09 seventh session by moving, 10 count of studies, 11 session under 5 minutes, 12 clock change, 13 "saved" when it was not, 18 squeezing stays closed when the person says pelvic pain.
+- One change to a patch: 10 had taken out the cue "push the floor away". It is back, beside the corrected numbers.
+- Added after it: the copy buttons of coach, challenge and shopping list had the same fault as 01 (`nutri.js`, and `patch.py` for coach and train); the meal plan no longer says "added" when the phone could not save.
+- The cases are now `tests/review.py` (1-23).
+- Open: the Android 14 emulator itself (not the app: no ANR, no crash entry, the whole device goes away) died in 2 of 3 runs while athlete and skeleton were drawn together, the same with `63b7914` and with this version. The third run of each passed completely, and Android 16 passed every time. Software graphics there; to be watched on real phones.
+- APK 3.28: GitHub Actions refused to start (billing or spending limit of the account), so it was not built by Gradle. It is the Gradle build of 3.27 with the web files of 3.28 and the version in the manifest, signed with the same test key (`handoff/tools/repack.py`, checked file by file with `repack_check.py`). Possible only because `android/` had not changed. Build it normally again once Actions runs; the emulator tests need it too, sparingly.
+- Still open, from reading only: WebGL context lost while the app is hidden (`human.js`), to be tried on a real phone.
 
 ## Changed in iteration 7
 - **ChatGPT/Codex APK audit taken**, with thanks: `P90AV.missing()` in `avatar.js` and `exv.js`. When only the movement file is blocked, the text no longer stays on "loading". Its test `movement.py` and `partial-load.cjs` pass here too.

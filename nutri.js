@@ -60,15 +60,15 @@ PG.menu={t:'خطة أكل 90 يوماً',draw(el){const N=P90FOOD.need();if(!n)n
   if(d.tab)tab=d.tab;else if(d.go){n=Math.max(1,Math.min(len(),n+ +d.go));op=-1}else if(d.no){M.no=M.no.includes(d.no)?M.no.filter(x=>x!==d.no):[...M.no,d.no];save()}else if(d.op)op=op===+d.op?-1:+d.op;
   else if(d.fr){const k='f'+n+'.'+d.fr;M.sw[k]=(M.sw[k]||0)+1;save()}else if(d.nf){M.nf=(M.nf||[]).includes(d.nf)?M.nf.filter(x=>x!==d.nf):[...(M.nf||[]),d.nf];save()}
   else if(d.sw){const k=n+'.'+d.sw;if(e[d.sw]){toast('سجّلت هذه الوجبة. ألغِ التسجيل أولاً لتبديلها.');return}M.sw[k]=(M.sw[k]||0)+1;save()}
-  else if(d.e){const m=D.m[d.e],o={d:{},...(all().fd||{})},t=ago(0),id='m'+n+'.'+d.e;o.d[t]=(o.d[t]||[]).filter(x=>x.id!==id);if(e[d.e])delete e[d.e];else{e[d.e]=1;o.d[t].push({id,n:m.t+': '+[m.n,...fru(n,m).map(x=>x[1].n)].join('، '),g:R(m.l.reduce((a,x)=>a+x[1],0)+(m.veg?m.vg:0)+m.fr),k:R(m.k),p:R(m.q[1]),c:R(m.q[3]),f:R(m.q[2])})}M.e[n]=e;save();put('fd',o);P90FD?.draw?.();toast(e[d.e]?'أُضيفت إلى سعرات اليوم.':'أُلغي التسجيل.')}
-  else if(b.id==='mcp'){const q=shop(N,w),t='مشتريات الأسبوع '+(w+1)+'\n'+SEC.map((s,i)=>q[i]?'\n'+s+'\n'+Object.entries(q[i]).map(([k,g])=>'- '+k+': '+big(k,g)).join('\n'):'').join('\n');(navigator.share?navigator.share({text:t}):navigator.clipboard.writeText(t).then(()=>toast('نُسخت القائمة.'))).catch(()=>{});return}else return;
+  else if(d.e){const m=D.m[d.e],o={d:{},...(all().fd||{})},t=ago(0),id='m'+n+'.'+d.e;o.d[t]=(o.d[t]||[]).filter(x=>x.id!==id);if(e[d.e])delete e[d.e];else{e[d.e]=1;o.d[t].push({id,n:m.t+': '+[m.n,...fru(n,m).map(x=>x[1].n)].join('، '),g:R(m.l.reduce((a,x)=>a+x[1],0)+(m.veg?m.vg:0)+m.fr),k:R(m.k),p:R(m.q[1]),c:R(m.q[3]),f:R(m.q[2])})}M.e[n]=e;save();const ok9=put('fd',o);P90FD?.draw?.();if(ok9)toast(e[d.e]?'أُضيفت إلى سعرات اليوم.':'أُلغي التسجيل.')}
+  else if(b.id==='mcp'){const q=shop(N,w),t='مشتريات الأسبوع '+(w+1)+'\n'+SEC.map((s,i)=>q[i]?'\n'+s+'\n'+Object.entries(q[i]).map(([k,g])=>'- '+k+': '+big(k,g)).join('\n'):'').join('\n');(navigator.share?navigator.share({text:t}):(async()=>navigator.clipboard.writeText(t))().then(()=>toast('نُسخت القائمة.'))).catch(x=>{if(x?.name!=='AbortError')toast('لم يتم النسخ.')});return}else return;
   PG.menu.draw(el);$('pg').scrollTop=d.tab||d.go?0:y};
  el.onchange=ev=>{const k=ev.target.dataset.sh;if(k){(M.sh[w]??={})[k]=ev.target.checked?1:0;save()}}}};
 // ---------- lab results. Judged only against the range printed on the person's own sheet ----------
 // key: [Arabic, English as printed, pattern, what it is, if low, if high, urgent test on [value, unit]]
 const LAB={hb:['الهيموغلوبين','Hemoglobin',/\b(ha?emoglobin|hgb|hb)\b(?!\s*a1c)/i,'ناقل الأكسجين في الدم.','يظهر مع فقر الدم. اسأل طبيبك عن فحص مخزون الحديد وB12 والفولات.','قد يظهر مع الجفاف أو التدخين أو الأماكن العالية.',(v,u)=>/g\/?l/i.test(u)&&!/dl/i.test(u)?v<=80:v<=8],
 fer:['مخزون الحديد','Ferritin',/ferritin/i,'مخزون الحديد في الجسم.','مخزون منخفض. قد يسبب تعباً أثناء التمرين. الجرعة والسبب عند الطبيب.','يرتفع مع الالتهاب والكبد وبعد التمرين الشديد. لا تأخذ حديداً قبل سؤال الطبيب.'],
-fe:['الحديد','Iron',/\b(serum\s+)?iron\b(?!\s*bind)/i,'الحديد الموجود في الدم وقت السحب.','يتغير خلال اليوم. المخزون (Ferritin) أوضح منه.','لا تأخذ مكمل حديد قبل سؤال الطبيب.'],
+fe:['معدن الحديد','Iron',/\b(serum\s+)?iron\b(?!\s*bind)/i,'الحديد الموجود في الدم وقت السحب.','يتغير خلال اليوم. المخزون (Ferritin) أوضح منه.','لا تأخذ مكمل حديد قبل سؤال الطبيب.'],
 d:['فيتامين د','Vitamin D (25-OH)',/vit(amin|\.)?\s*d|25.{0,4}oh|calcidiol/i,'مهم للعظم والعضل.','شائع مع قلة الشمس. الجرعة يحددها الطبيب حسب الرقم.','الزيادة تأتي غالباً من جرعات مكملات عالية. أوقفها واسأل طبيبك.'],
 b12:['فيتامين B12','Vitamin B12',/b\s*-?12|cobalamin/i,'للأعصاب والدم.','أكثر مع الأكل النباتي ومع الميتفورمين وأدوية الحموضة. راجع الطبيب.','غالباً من المكملات. اذكرها للطبيب.'],
 fol:['الفولات','Folate',/fol(ate|ic)/i,'لتكوين الدم.','يوجد في الورقيات والبقول. يُفحص مع B12 دائماً.','غالباً من المكملات.'],
@@ -118,7 +118,7 @@ PG.labed={t:'راجع النتائج',draw(el,arg){ED??=[];const row=(x,i)=>`<di
 // [name, unit, men, women, upper limit, what for, food, who may lack it, test, caution]
 const V=[['فيتامين د','ميكروغرام',(a)=>a>70?20:15,(a)=>a>70?20:15,'100','عظم وعضل.','شمس قصيرة، سلمون، سردين، حليب مدعم، بيض.','من لا يتعرض للشمس.','25-OH Vitamin D','1 ميكروغرام = 40 وحدة. الجرعات العالية قد ترفع الكالسيوم.'],
 ['فيتامين B12','ميكروغرام',2.4,2.4,'','أعصاب ودم.','لحم، سمك، بيض، ألبان.','النباتيون، كبار السن، ومن يأخذ ميتفورمين أو أدوية الحموضة.','Vitamin B12',''],
-['الحديد','ملغ',8,(a)=>a<51?18:8,'45','نقل الأكسجين.','لحم أحمر، كبدة، عدس، سبانخ. فيتامين C يزيد امتصاصه والشاي يقلله.','النساء مع الدورة، والنباتيون، ورياضيو التحمل.','Ferritin','لا تأخذه بلا تحليل.'],
+['معدن الحديد','ملغ',8,(a)=>a<51?18:8,'45','نقل الأكسجين.','لحم أحمر، كبدة، عدس، سبانخ. فيتامين C يزيد امتصاصه والشاي يقلله.','النساء مع الدورة، والنباتيون، ورياضيو التحمل.','Ferritin','لا تأخذه بلا تحليل.'],
 ['الكالسيوم','ملغ',(a)=>a>70?1200:1000,(a)=>a>50?1200:1000,'2500، وبعد الخمسين 2000','عظم وعضل.','ألبان، سردين بعظمه، تمر، ورقيات.','من لا يأكل الألبان.','Calcium',''],
 ['المغنيسيوم','ملغ',(a)=>a>30?420:400,(a)=>a>30?320:310,'350 من المكملات فقط','عضل وأعصاب.','مكسرات، بقول، حبوب كاملة، ورقيات.','من يأكل حبوباً بيضاء كثيراً.','Magnesium','حذر مع مرض الكلى.'],
 ['الزنك','ملغ',11,8,'40','مناعة والتئام.','لحم، روبيان، بقول، بذور.','النباتيون.','Zinc','الزيادة الطويلة تقلل النحاس.'],

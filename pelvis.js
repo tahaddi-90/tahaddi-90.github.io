@@ -10,12 +10,12 @@ if(window.SCI)Object.assign(SCI.X,{curlleg:['kf','CE','ham','bfs gasM gasL','cor
 if(Demo.A)Object.assign(Demo.A,{curlleg:'ham|calf',extend:'glu|ham ere',fallout:'gmed|abs',kclam:'gmed|glu'});
 
 // ---------- the athlete beside the skeleton. The figure chosen elsewhere in the app comes back when this is closed ----------
-const A=()=>window.P90AV;let prev=null,quiet=0,dead=0,n=0;
+const A=()=>window.P90AV;let prev=null,version=0,quiet=0,dead=0,n=0;
 // counted in quiet seconds, not by the clock: a slow phone can stand still for longer than that while the athlete loads
-setInterval(()=>{if(prev!==null&&++quiet>3){const p=prev;prev=null;dead=0;A().show(p)}},1e3);
+setInterval(()=>{if(prev!==null&&++quiet>3){const p=prev;prev=null;dead=0;if(A().choiceVersion===version)A().show(p)}},1e3);
 // true when the athlete is in the picture c; false: the skeleton stays alone and takes the whole place
 const ath=(c,key,t,sex,o={})=>{const a=A(),w=sex==='f'?'female':'male';if(!a?.show||dead||Demo.pic||Demo.heavy||!a.ok(key))return false;quiet=0;
- if(a.who!==w){if(prev!==null&&!a.who&&a.why){dead=1;return false}if(prev===null)prev=a.who;a.show(w)}
+ if(a.who!==w){if(prev!==null&&!a.who&&a.why){dead=1;return false}if(prev===null){prev=a.who;version=a.choiceVersion}a.show(w)}
  if(!c.clientWidth)return!!c.dataset.on;n++;if(c.dataset.on&&a.info.ms>14&&n%2)return true;const ok=a.draw(c,key,t,{plain:true,...o});if(ok)c.dataset.on=1;return ok||!!c.dataset.on&&!a.why};
 // box: the frame of both pictures, c: the athlete's canvas
 const side=(box,c,key,t,sex,flip,o)=>{if(!c)return;const on=ath(c,key,t,sex,o);if(!on)delete c.dataset.on;if(box.classList.contains('d2')!==on)box.classList.toggle('d2',on);const f=flip?'scaleX(-1)':'';if(c.style.transform!==f)c.style.transform=f};

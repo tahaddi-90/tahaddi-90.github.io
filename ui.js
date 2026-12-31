@@ -22,5 +22,11 @@ $('bnav').addEventListener('click',()=>B.classList.remove('shq'),true);
 // before a program exists the home still shows every tool, right under the program choice
 const disc=()=>{const w=$('wm');if(!w)return;let d=$('disc');if(P90T.S.p){d?.remove();return}if(!d){d=document.createElement('section');d.className='band soft';d.id='disc';d.innerHTML='<div class="in"></div>';w.after(d)}d.firstChild.innerHTML=(window.P90DY?P90DY.card():'')+'<h2>أدواتك</h2>'+tiles()};
 addEventListener('p90view',e=>{if(e.detail==='vpl')disc()});document.addEventListener('click',e=>{if(e.target.closest('#disc [data-hw]'))setTimeout(disc)});
-window.P90UI={tiles,plan,fold,set,disc};P90T.render();disc();
+// the most used places, right under today's session
+const quick=()=>`<nav class="qk9" aria-label="وصول سريع">${[['p:agenda','train','M5 5h14v15H5zM5 9h14M9 3v4M15 3v4M8 13h2M13 13h3M8 16.5h2','الجدول'],['p:lib','train','M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12','التمارين'],['v:vbd','body','M4 20h16M6 16V9M10 16V5M14 16v-5M18 16V8','القياس'],['p:vid','move','M4 6h11v12H4zM15 10l5-3v10l-5-3M8 10l3 2-3 2z','تحليل فيديو'],['p:me','care','M6 3h9l4 4v14H6zM9 11h6M9 15h6','تقاريري']].map(([k,c,d,n])=>`<button data-q9="${k}">${ic(c,d)}<span>${n}</span></button>`).join('')}</nav>`;
+document.addEventListener('click',e=>{const k=e.target.closest('[data-q9]')?.dataset.q9;if(!k)return;const[t,v]=k.split(':');if(t==='p')P90APP.page(v);else P90APP.view(v,'','h')});
+// long lists of exercises: picture, name and the main button first; the rest opens with one touch
+const short=()=>document.querySelectorAll('.crx').forEach(r=>{const A=r.querySelectorAll(':scope>article:not(.cx9)');if(!A.length||r.children.length<4)return;for(const a of A){a.classList.add('cx9');a.querySelector('h3').insertAdjacentHTML('afterend','<button class="cxt" aria-expanded="false">الشرح والخيارات</button>')}});
+document.addEventListener('click',e=>{const b=e.target.closest('.cxt');if(!b)return;e.stopPropagation();b.setAttribute('aria-expanded',b.parentElement.classList.toggle('cxo'))},true);new MutationObserver(short).observe($('pg'),{childList:true,subtree:true});
+window.P90UI={quick,tiles,plan,fold,set,disc};P90T.render();disc();
 }

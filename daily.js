@@ -59,10 +59,10 @@ P90APP.PG.mine={t:'برنامجي اليومي',draw(el){if(calm()){el.innerHTML
   else if(d.st){const[id,f,v]=d.st.split('|'),q=S.x.find(x=>x.id===id),k=ex(id);if(q){const u=f==='s'?1:kind(k)==='r'?1:5;q[f]=f==='s'?Math.max(1,Math.min(6,q.s+ +v)):Math.max(kind(k)==='r'?1:5,Math.min(kind(k)==='r'?100:300,q.n+u*v));if(save())draw();re()}}}}};
 const $9=i=>document.getElementById(i);
 // every section that can join the programme says so at its top
-const lab=id=>has(id)?'في برنامجك اليومي ✓':'أضف إلى برنامجي اليومي';
-const pin=(pg,id)=>{pg.querySelector('.pin9')?.remove();if(!CAT[id]||calm())return;pg.lastElementChild.insertAdjacentHTML('beforebegin',`<button class="t9o pin9" data-dyp="${id}" aria-pressed="${has(id)}">${lab(id)}</button>`)};
-for(const v of['vbk','vkn'])$9(v)?.insertAdjacentHTML('afterbegin',`<div style="padding:14px 16px 0"><button class="t9b t9o" data-dyp="v:${v}"></button></div>`);
-const pins=()=>document.querySelectorAll('[data-dyp]').forEach(b=>{b.textContent=lab(b.dataset.dyp);b.setAttribute('aria-pressed',has(b.dataset.dyp));if(!b.classList.contains('pin9'))b.parentElement.hidden=calm()});pins();
+const lab=(id,s)=>s?has(id)?'في يومي':'إلى يومي':has(id)?'في برنامجك اليومي ✓':'أضف إلى برنامجي اليومي',say9=id=>has(id)?'في برنامجك اليومي. المس لإخراجه':'أضف إلى برنامجي اليومي';
+const pin=(pg,id)=>{pg.querySelector('.pin9')?.remove();if(!CAT[id]||calm())return;pg.firstElementChild.insertAdjacentHTML('beforeend',`<button class="t9o pin9" data-dyp="${id}" aria-pressed="${has(id)}" aria-label="${say9(id)}">${lab(id,1)}</button>`)};
+for(const v of['vbk','vkn'])$9(v)?.querySelector('.hero')?.insertAdjacentHTML('afterend',`<div class="pinv"><button class="t9b t9o" data-dyp="v:${v}"></button></div>`);
+const pins=()=>document.querySelectorAll('[data-dyp]').forEach(b=>{const sh=b.classList.contains('pin9');b.textContent=lab(b.dataset.dyp,sh);if(sh)b.setAttribute('aria-label',say9(b.dataset.dyp));b.setAttribute('aria-pressed',has(b.dataset.dyp));if(!b.classList.contains('pin9'))b.parentElement.hidden=calm()});pins();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-dyp]');if(b){toggle(b.dataset.dyp);pins()}});addEventListener('p90view',pins);
 document.addEventListener('click',e=>{const w=e.target.closest('[data-dw]')?.dataset.dw,k=e.target.closest('[data-dy]')?.dataset.dy;
  if(w){const t=day(),v=Math.max(0,Math.min(600,(S.w[t]||0)+ +w));if(v)S.w[t]=v;else delete S.w[t];if(save())draw()}
