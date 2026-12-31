@@ -95,3 +95,7 @@ html :is(.hq button,.grp button){background:linear-gradient(160deg,color-mix(in 
 :is(.hq,.grp) button:has(.c-food),.grp.c-food button{--tcc:var(--c-food)}:is(.hq,.grp) button:has(.c-move),.grp.c-move button{--tcc:var(--c-move)}:is(.hq,.grp) button:has(.c-care),.grp.c-care button{--tcc:var(--c-care)}:is(.hq,.grp) button:has(.c-calm),.grp.c-calm button{--tcc:var(--c-calm)}:is(.hq,.grp) button:has(.c-body),.grp.c-body button{--tcc:var(--c-body)}
 html .mrw>h1{display:grid;align-content:end;min-height:200px;margin:0 0 4px;padding:14px 18px;border-radius:24px;box-sizing:border-box;color:#fff;text-shadow:0 2px 14px #000;background:linear-gradient(180deg,#0000 45%,#08090ce0),center 0/cover no-repeat url(hero.webp) #101116;box-shadow:0 0 0 1px #ff4d5540,0 14px 40px #d9162a30}
 html .dyr button:not(.t9o){background:color-mix(in srgb,var(--good) 20%,var(--bg));color:var(--good);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--good) 45%,var(--bg))}
+/* the realistic athlete in the guided count: the light ground of the exercise screen */
+html body #f1c.av{background:radial-gradient(ellipse 85% 62% at 50% 40%,#26303c 0%,#11161d 48%,#050709 100%)!important;border-radius:22px}
+.pg button{align-items:stretch}.pg button>span{align-self:center}.pg img.fig{width:100%;height:100%;min-height:140px;object-fit:cover;display:block;background:#08090c}
+#live.v2:not(.nc) #dcv{transform:translateX(-17%)}
