@@ -713,3 +713,684 @@ let qk='str';PG.qual={t:'القدرات والاختبارات',draw(el,a){if(QL
 document.head.insertAdjacentHTML('beforeend',`<style>@media(min-width:700px){#lbl{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}#lbl>p,#lbl>.t9b{grid-column:1/-1}}#pg .lbs{display:grid!important;grid-template-columns:1fr!important}.res.d2{grid-template-columns:1fr 1fr!important}.lbg{justify-content:flex-start!important;gap:14px!important;padding:8px!important}.lbg canvas{width:84px;height:88px;flex:none;border-radius:14px;background:var(--s2)}.lbg i{display:block}.lbg span{min-width:0}.lbf{margin:10px 0;align-items:end}.lb2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.lb2 button{padding:0 8px;font-size:16px}.stp{margin:0 0 12px;padding-inline-start:26px}.stp li{padding:4px 0}.dose b{font-size:19px!important;line-height:1.35!important}</style>`);
 window.P90AT={dose,more,pin,key,TL,hits,facts,JO,show,regs,main,text,nrm,forM,real,DU,EZ,HD,SP,EN};
 }
+
+// Independent, read-only teaching projection. The original plans own dose.
+;(()=>{
+const T={
+ "head": [
+  "مختبر الحركة: صحّح حركتك وافهمها",
+  "Movement lab: correct and understand your movement",
+  "Laboratoire du mouvement : corriger et comprendre",
+  "Laboratorio del movimiento: corrige y entiende"
+ ],
+ "goal": [
+  "الهدف",
+  "Goal",
+  "Objectif",
+  "Objetivo"
+ ],
+ "main": [
+  "المحركات الرئيسية",
+  "Primary movers",
+  "Moteurs principaux",
+  "Motores principales"
+ ],
+ "help": [
+  "مساعدة",
+  "Assistants",
+  "Synergistes",
+  "Sinergistas"
+ ],
+ "fix": [
+  "ملاحظة وتصحيح",
+  "Observe and correct",
+  "Observer et corriger",
+  "Observa y corrige"
+ ],
+ "stable": [
+  "تثبيت",
+  "Stabilizers",
+  "Stabilisateurs",
+  "Estabilizadores"
+ ],
+ "stretch": [
+  "أنسجة مستهدفة بالإطالة",
+  "Stretch targets",
+  "Cibles de l’étirement",
+  "Objetivos del estiramiento"
+ ],
+ "pattern": [
+  "نمط الحركة",
+  "Movement family",
+  "Famille de mouvement",
+  "Familia de movimiento"
+ ],
+ "load": [
+  "تعديل الحمل",
+  "Load decisions",
+  "Adapter la charge",
+  "Ajustar la carga"
+ ],
+ "error": [
+  "خطأ شائع",
+  "Common error",
+  "Erreur fréquente",
+  "Error frecuente"
+ ],
+ "action": [
+  "إشارة الأداء",
+  "Technique cue",
+  "Consigne",
+  "Indicación técnica"
+ ],
+ "j": [
+  "المفاصل",
+  "Joints",
+  "Articulations",
+  "Articulaciones"
+ ],
+ "phase": [
+  "المراحل",
+  "Phases",
+  "Phases",
+  "Fases"
+ ],
+ "br": [
+  "التنفس",
+  "Breathing",
+  "Respiration",
+  "Respiración"
+ ],
+ "stop": [
+  "تنبيه",
+  "Caution",
+  "Prudence",
+  "Precaución"
+ ],
+ "easy": [
+  "خيار أسهل للمقارنة",
+  "Easier comparison",
+  "Option plus facile",
+  "Variante más fácil"
+ ],
+ "hard": [
+  "خيار أصعب للمقارنة",
+  "Harder comparison",
+  "Option plus difficile",
+  "Variante más difícil"
+ ],
+ "review": [
+  "بيانات تحتاج مراجعة",
+  "Review needed",
+  "À vérifier",
+  "Pendiente de revisión"
+ ],
+ "dose": [
+  "الجرعة الفردية",
+  "Individual dose",
+  "Dose individuelle",
+  "Dosis individual"
+ ],
+ "note": [
+  "أدوار تقديرية من دليل التطبيق. ليست قياسا لنشاط العضلات.",
+  "Qualitative roles from the app’s atlas. No muscle activity was measured.",
+  "Rôles qualitatifs de l’atlas. Aucune activité musculaire mesurée.",
+  "Funciones cualitativas del atlas. No se midió actividad muscular."
+ ],
+ "str": [
+  "قوة • قلل المقاومة إذا قصر المدى. زدها تدريجيا بعد ثبات التقنية.",
+  "Strength • Reduce resistance if range shrinks. Increase gradually once technique is consistent.",
+  "Force • Réduisez la résistance si l’amplitude diminue. Augmentez progressivement une fois la technique stable.",
+  "Fuerza • Reduce resistencia si pierdes recorrido. Aumenta gradualmente al dominar la técnica."
+ ],
+ "bal": [
+  "تحكم بالتوازن",
+  "Balance control",
+  "Contrôle de l’équilibre",
+  "Control de equilibrio"
+ ],
+ "core": [
+  "ثبات الجذع • قلل طول الرافعة أو الوقت إذا فقدت التحكم. غيّر عاملا واحدا.",
+  "Trunk control • Shorten the lever or duration if control slips. Change one factor at a time.",
+  "Contrôle du tronc • Raccourcissez le levier ou la durée si le contrôle diminue. Un seul changement à la fois.",
+  "Control del tronco • Acorta la palanca o la duración si pierdes control. Cambia una variable cada vez."
+ ],
+ "mob": [
+  "حركة مفصلية",
+  "Joint mobility",
+  "Mobilité articulaire",
+  "Movilidad articular"
+ ],
+ "pow": [
+  "قدرة انفجارية • تدرب أولا بتحكم. استعد سرعتك ودقتك قبل المحاولة التالية.",
+  "Power • Rehearse under control. Recover speed and accuracy before another attempt.",
+  "Puissance • Répétez sous contrôle. Retrouvez vitesse et précision avant un nouvel essai.",
+  "Potencia • Ensaya con control. Recupera velocidad y precisión antes del siguiente intento."
+ ],
+ "cond": [
+  "تحمل • في الجهد الهوائي المتوسط يمكنك الكلام دون الغناء. خفف السرعة إذا صار الكلام صعبا.",
+  "Conditioning • At moderate aerobic effort you can talk but not sing. Slow down if speaking becomes hard.",
+  "Endurance • À intensité aérobie modérée on peut parler sans pouvoir chanter. Ralentissez si parler devient difficile.",
+  "Resistencia • A intensidad aeróbica moderada puedes hablar pero no cantar. Baja el ritmo si cuesta hablar."
+ ],
+ "agi": [
+  "رشاقة وتنسيق • تعلم التسلسل ببطء. زد السرعة عندما تثبت مواضع القدمين.",
+  "Agility and coordination • Learn the sequence slowly. Add speed once foot placement is consistent.",
+  "Agilité et coordination • Apprenez lentement puis accélérez une fois les appuis précis.",
+  "Agilidad y coordinación • Aprende despacio. Acelera al colocar bien los pies."
+ ],
+ "rea": [
+  "استجابة • افصل قرار الاتجاه عن سرعة التنفيذ. بسّط الإشارة إذا تكررت أخطاء الاختيار.",
+  "Reaction • Separate choice from execution speed. Simplify the cue if selection errors recur.",
+  "Réaction • Distinguez choix et vitesse. Simplifiez le signal si les erreurs de choix persistent.",
+  "Reacción • Separa decisión y velocidad. Simplifica la señal si se repiten errores de elección."
+ ],
+ "reh": [
+  "تأهيل • اتبع المدى والحمل المحددين مع المختص. لا تتدرج تلقائيا.",
+  "Rehabilitation • Follow clinician-set range and load. No automatic progression.",
+  "Rééducation • Respectez amplitude et charge convenues avec le soignant. Pas de progression automatique.",
+  "Rehabilitación • Sigue el recorrido y la carga indicados por el profesional. Sin progresión automática."
+ ],
+ "bone": [
+  "تحميل العظام • راجع ملاءمة الصدمات مع مختص قبل زيادتها.",
+  "Bone loading • Check impact suitability with a clinician before increasing it.",
+  "Charge osseuse • Vérifiez avec un professionnel avant d’augmenter les impacts.",
+  "Carga ósea • Consulta con un profesional antes de aumentar el impacto."
+ ],
+ "sprint": [
+  "سرعة الخطوات في المكان لا تقيس التسارع للأمام. يتطلب التسارع انتقالا ودفعا أفقيا ومسارا آمنا للتباطؤ.",
+  "Fast steps in place do not measure forward acceleration. Acceleration needs displacement, horizontal propulsion and a safe run-out.",
+  "Les pas rapides sur place ne mesurent pas l’accélération vers l’avant. Elle exige déplacement, propulsion horizontale et espace pour freiner.",
+  "Los pasos rápidos en el sitio no miden aceleración hacia delante. Se necesitan desplazamiento, impulso horizontal y espacio para frenar."
+ ],
+ "cut": [
+  "اخفض السرعة قبل تغيير الاتجاه ثم ادفع للأرض. إذا تجاوزت الهدف ابدأ الكبح أبكر وقلل سرعة الاقتراب.",
+  "Brake before redirecting, then push off. If you overshoot, start braking earlier and reduce entry speed.",
+  "Freinez avant de changer de direction puis poussez. Si vous dépassez la cible, freinez plus tôt et ralentissez l’approche.",
+  "Frena antes del cambio de dirección y luego impulsa. Si te pasas, frena antes y reduce la velocidad de entrada."
+ ],
+ "lunge": [
+  "أثناء النزول تحكم بثني الورك والركبة وحافظ على الحوض مستويا. إذا تمايل الجذع وسّع المسافة الجانبية بين القدمين واستعن بدعامة.",
+  "Control hip and knee flexion on descent and keep the pelvis level. If the trunk wobbles, widen your tracks and use support.",
+  "Contrôlez la flexion de hanche et de genou en descendant, bassin horizontal. Si le tronc oscille, écartez les appuis et prenez un support.",
+  "Controla flexión de cadera y rodilla al bajar, pelvis nivelada. Si oscila el tronco, separa lateralmente los pies y usa apoyo."
+ ],
+ "squatting": [
+  "انزل مع ثبات كامل القدم. إذا ارتفع الكعب قلل العمق قبل زيادة الحمل. موضع الحمل يغير متطلبات توازن الجذع.",
+  "Descend with the whole foot planted. If heels rise, reduce depth before adding load. Load placement changes trunk balance demands.",
+  "Descendez pied entier au sol. Si les talons se lèvent, limitez la profondeur avant de charger. La position de la charge modifie l’équilibre du tronc.",
+  "Baja con todo el pie apoyado. Si se levantan los talones reduce profundidad antes de añadir carga. La posición de la carga cambia el equilibrio del tronco."
+ ],
+ "landing": [
+  "اهبط بثني الوركين والركبتين وثبت قبل التكرار. عند فقد التوازن اخفض ارتفاع القفزة.",
+  "Land with hip and knee flexion. Stabilize before repeating. Lower jump height if balance is lost.",
+  "Fléchissez hanches et genoux à la réception. Stabilisez puis répétez. Sautez moins haut en cas de déséquilibre.",
+  "Aterriza flexionando caderas y rodillas. Estabiliza antes de repetir. Reduce la altura si pierdes equilibrio."
+ ],
+ "hinging": [
+  "أرسل الوركين للخلف مع ثني بسيط للركبتين. إذا تحول الانحناء إلى تقوس ظهري قصّر المدى.",
+  "Move hips back with soft knees. If the motion shifts into spinal rounding, shorten the range.",
+  "Reculez les hanches, genoux souples. Si le dos s’arrondit à la place, réduisez l’amplitude.",
+  "Lleva caderas atrás con rodillas suaves. Si empieza a redondearse la espalda, acorta el recorrido."
+ ],
+ "support": [
+  "ادفع الأرض وحافظ على استقامة الجذع. إذا هبط الحوض ارفع مستوى اليدين على سطح ثابت.",
+  "Push the surface away and keep the trunk aligned. If hips sag, elevate hands on a stable surface.",
+  "Repoussez le support, tronc aligné. Si le bassin descend, surélevez les mains sur un plan stable.",
+  "Empuja la superficie y alinea el tronco. Si cae la cadera eleva las manos en una superficie estable."
+ ],
+ "cross": [
+  "مد الطرفين المتعاكسين دون لف الحوض. عند الدوران حرك طرفا واحدا أولا.",
+  "Reach with opposite limbs without twisting the pelvis. If it rotates, move one limb first.",
+  "Allongez les membres opposés sans tourner le bassin. En cas de rotation commencez par un seul membre.",
+  "Extiende extremidades opuestas sin girar la pelvis. Si gira empieza con una sola."
+ ],
+ "bridge": [
+  "ارفع بالوركين ثم انزل بتحكم. إذا تقوس أسفل الظهر اخفض نهاية الرفع.",
+  "Lift through the hips and lower under control. Reduce lift height if the low back arches.",
+  "Levez le bassin et redescendez sous contrôle. Montez moins haut si le dos se creuse.",
+  "Eleva las caderas y baja con control. Reduce la altura si se arquea la zona lumbar."
+ ],
+ "sq": [
+  "ثني الورك والركبة",
+  "Hip and knee bend",
+  "Flexion de hanche et genou",
+  "Flexión de cadera y rodilla"
+ ],
+ "squat": [
+  "ثني الورك والركبة",
+  "Hip and knee bend",
+  "Flexion de hanche et genou",
+  "Flexión de cadera y rodilla"
+ ],
+ "hg": [
+  "مد الورك",
+  "Hip extension",
+  "Extension de hanche",
+  "Extensión de cadera"
+ ],
+ "iso": [
+  "تحكم وضعي",
+  "Postural control",
+  "Contrôle postural",
+  "Control postural"
+ ],
+ "hpush": [
+  "دفع بالذراعين",
+  "Arm push",
+  "Poussée des bras",
+  "Empuje de brazos"
+ ],
+ "hpull": [
+  "سحب بالذراعين",
+  "Arm pull",
+  "Tirage des bras",
+  "Tracción de brazos"
+ ],
+ "vpush": [
+  "دفع رأسي",
+  "Vertical push",
+  "Poussée verticale",
+  "Empuje vertical"
+ ],
+ "vpull": [
+  "سحب رأسي",
+  "Vertical pull",
+  "Tirage vertical",
+  "Tracción vertical"
+ ],
+ "gait": [
+  "خطوات متكررة",
+  "Cyclic footwork",
+  "Appuis cycliques",
+  "Pasos cíclicos"
+ ],
+ "jump": [
+  "وثب وهبوط",
+  "Jump and landing",
+  "Saut et réception",
+  "Salto y aterrizaje"
+ ],
+ "st": [
+  "إطالة",
+  "Stretch",
+  "Étirement",
+  "Estiramiento"
+ ],
+ "cf": [
+  "دفع بالقدم",
+  "Ankle plantar flexion",
+  "Flexion plantaire",
+  "Flexión plantar"
+ ],
+ "dfl": [
+  "رفع مقدمة القدم",
+  "Ankle dorsiflexion",
+  "Flexion dorsale",
+  "Dorsiflexión"
+ ],
+ "elf": [
+  "ثني المرفق",
+  "Elbow flexion",
+  "Flexion du coude",
+  "Flexión del codo"
+ ],
+ "elx": [
+  "مد المرفق",
+  "Elbow extension",
+  "Extension du coude",
+  "Extensión del codo"
+ ],
+ "abd": [
+  "إبعاد الورك",
+  "Hip abduction",
+  "Abduction de hanche",
+  "Abducción de cadera"
+ ],
+ "rear": [
+  "عودة الذراع للخلف",
+  "Posterior shoulder work",
+  "Travail postérieur de l’épaule",
+  "Trabajo posterior del hombro"
+ ],
+ "full": [
+  "حركة متعددة المفاصل",
+  "Multi-joint action",
+  "Action polyarticulaire",
+  "Acción multiarticular"
+ ],
+ "ankle": [
+  "حركة مفصلية",
+  "Joint mobility",
+  "Mobilité articulaire",
+  "Movilidad articular"
+ ],
+ "nerve": [
+  "تحريك عصبي",
+  "Neural mobilization",
+  "Mobilisation neurale",
+  "Movilización neural"
+ ],
+ "kick": [
+  "ركلة",
+  "Kick",
+  "Coup de pied",
+  "Patada"
+ ],
+ "evade": [
+  "تفادي",
+  "Evasion",
+  "Esquive",
+  "Esquiva"
+ ],
+ "nk": [
+  "تحكم بالرقبة",
+  "Neck control",
+  "Contrôle cervical",
+  "Control cervical"
+ ],
+ "limb": [
+  "تنسيق الأطراف",
+  "Limb coordination",
+  "Coordination des membres",
+  "Coordinación de extremidades"
+ ],
+ "kf": [
+  "ثني الركبة",
+  "Knee flexion",
+  "Flexion du genou",
+  "Flexión de rodilla"
+ ],
+ "kx": [
+  "مد الركبة أو تثبيتها",
+  "Knee extension or hold",
+  "Extension ou maintien du genou",
+  "Extensión o fijación de rodilla"
+ ],
+ "fly": [
+  "تقريب الذراعين",
+  "Arm fly",
+  "Rapprochement des bras",
+  "Aperturas"
+ ],
+ "raise": [
+  "رفع الذراع",
+  "Arm elevation",
+  "Élévation du bras",
+  "Elevación del brazo"
+ ],
+ "wrf": [
+  "ثني الرسغ",
+  "Wrist flexion",
+  "Flexion du poignet",
+  "Flexión de muñeca"
+ ],
+ "wre": [
+  "مد الرسغ",
+  "Wrist extension",
+  "Extension du poignet",
+  "Extensión de muñeca"
+ ],
+ "wrt": [
+  "دوران الساعد",
+  "Forearm rotation",
+  "Rotation de l’avant-bras",
+  "Rotación del antebrazo"
+ ],
+ "twist": [
+  "دوران الجذع",
+  "Trunk rotation",
+  "Rotation du tronc",
+  "Rotación del tronco"
+ ],
+ "scap": [
+  "تحكم بلوح الكتف",
+  "Scapular control",
+  "Contrôle scapulaire",
+  "Control escapular"
+ ],
+ "flex": [
+  "ثني الجذع أو الورك",
+  "Trunk or hip flexion",
+  "Flexion du tronc ou de hanche",
+  "Flexión de tronco o cadera"
+ ],
+ "hang": [
+  "تعلق",
+  "Hang",
+  "Suspension",
+  "Suspensión"
+ ],
+ "punch": [
+  "لكمة",
+  "Punch",
+  "Coup de poing",
+  "Puñetazo"
+ ],
+ "roll": [
+  "تغيير وضع أرضي",
+  "Ground transition",
+  "Transition au sol",
+  "Transición en suelo"
+ ],
+ "swing": [
+  "مرجحة الساق",
+  "Leg swing",
+  "Balancement de jambe",
+  "Balanceo de pierna"
+ ],
+ "er": [
+  "دوران خارجي",
+  "External rotation",
+  "Rotation externe",
+  "Rotación externa"
+ ],
+ "adh": [
+  "عمل المقربات",
+  "Adductor work",
+  "Travail des adducteurs",
+  "Trabajo de aductores"
+ ],
+ "arch": [
+  "قوس القدم",
+  "Foot arch",
+  "Voûte plantaire",
+  "Arco plantar"
+ ],
+ "gaze": [
+  "تثبيت النظر",
+  "Gaze stability",
+  "Stabilité du regard",
+  "Estabilidad de mirada"
+ ],
+ "shrug": [
+  "رفع الكتف",
+  "Shoulder elevation",
+  "Élévation de l’épaule",
+  "Elevación de hombro"
+ ],
+ "anti": [
+  "مقاومة الدوران",
+  "Anti-rotation",
+  "Anti-rotation",
+  "Antirrotación"
+ ],
+ "joint": [
+  "إعادة زاوية المفصل",
+  "Joint repositioning",
+  "Repositionnement articulaire",
+  "Reposición articular"
+ ],
+ "goal_bal": [
+  "توازن وإحساس بالمفصل • قرّب دعامة ثابتة وخفف الاعتماد عليها تدريجيا عند الثبات.",
+  "Balance and position sense • Keep stable support near you. Reduce reliance only as control improves.",
+  "Équilibre et proprioception • Gardez un appui stable à proximité. Réduisez l’aide selon le contrôle.",
+  "Equilibrio y propiocepción • Mantén un apoyo firme cerca. Reduce la ayuda al mejorar el control."
+ ],
+ "goal_mob": [
+  "حركة ومرونة • زد المدى المريح تدريجيا دون ارتداد أو ألم.",
+  "Mobility and flexibility • Gradually explore comfortable range without bouncing or pain.",
+  "Mobilité et souplesse • Progressez dans une amplitude confortable sans rebond ni douleur.",
+  "Movilidad y flexibilidad • Amplía gradualmente el recorrido cómodo sin rebotes ni dolor."
+ ],
+ "balanceFix": [
+  "إذا اعتمدت على التأرجح لاستعادة توازنك، ارجع إلى سطح ثابت مع سند وتدرّب قبل إضافة حركة ثانية.",
+  "If you need momentum to recover balance, restart on firm ground with support before adding a second task.",
+  "Si vous prenez de l’élan pour vous équilibrer, revenez au sol stable avec appui avant une double tâche.",
+  "Si necesitas impulso para recuperar el equilibrio, vuelve al suelo firme con apoyo antes de añadir otra tarea."
+ ],
+ "stretchFix": [
+  "إذا احتجت للارتداد لزيادة المدى فتراجع حتى تشعر بشد مريح واثبت دون ألم.",
+  "If you bounce to gain range, back off to a comfortable pull and hold without pain.",
+  "Si vous rebondissez pour aller plus loin, réduisez l’amplitude et maintenez une tension confortable sans douleur.",
+  "Si rebotas para llegar más lejos, reduce el recorrido y mantén una tensión cómoda sin dolor."
+ ],
+ "curlFix": [
+  "إذا تأرجح الجذع لرفع المقاومة خففها وأبق العضد مستقرا أثناء ثني المرفق ثم افرده بتحكم.",
+  "If the torso swings to lift the weight, reduce resistance. Steady the upper arm while bending the elbow, then extend under control.",
+  "Si le buste se balance, allégez. Stabilisez le bras pendant la flexion du coude puis dépliez avec contrôle.",
+  "Si balanceas el tronco, baja la resistencia. Fija el brazo mientras flexionas el codo y luego extiende con control."
+ ],
+ "calfFix": [
+  "إذا تدحرج الكاحل للخارج خفف ارتفاع الكعب واستند. انزل تدريجيا دون سقوط مفاجئ.",
+  "If the ankle rolls outward, limit heel height and take support. Lower gradually instead of dropping.",
+  "Si la cheville roule vers l’extérieur, montez moins haut avec appui. Redescendez progressivement.",
+  "Si el tobillo se va hacia fuera, eleva menos el talón y busca apoyo. Baja gradualmente."
+ ],
+ "plankFix": [
+  "عندما يهبط الحوض أوقف الثبات. قارن محاولة أقصر تستطيع فيها التنفس مع الحفاظ على الخط المطلوب.",
+  "If the pelvis sags, end the hold. Compare a shorter attempt where you can breathe while maintaining alignment.",
+  "Si le bassin s’affaisse, arrêtez le maintien. Essayez moins longtemps en respirant et en gardant l’alignement.",
+  "Si cae la pelvis, termina la posición. Prueba menos tiempo respirando sin perder la alineación."
+ ],
+ "pressFix": [
+  "إذا زاد تقوس الظهر أثناء الدفع فخفف المقاومة. أعد ترتيب الأضلاع فوق الحوض ثم ادفع ضمن مدى مريح.",
+  "If your back arches more as you press, reduce resistance. Stack ribs over pelvis and press through comfortable range.",
+  "Si la cambrure augmente en poussant, allégez. Replacez les côtes au-dessus du bassin et poussez sans gêne.",
+  "Si aumenta el arco lumbar al empujar, reduce la carga. Alinea las costillas sobre la pelvis y empuja en un recorrido cómodo."
+ ],
+ "rowFix": [
+  "إذا اندفع الصدر للخلف لإكمال السحب، خفف المقاومة وثبت الجذع أثناء عودة الذراعين.",
+  "If you rock back to finish the pull, reduce resistance and steady the trunk as the arms return.",
+  "Si vous basculez en arrière pour finir le tirage, allégez et stabilisez le tronc au retour des bras.",
+  "Si te inclinas atrás al terminar el tirón, reduce resistencia y estabiliza el tronco al regresar los brazos."
+ ],
+ "sitFix": [
+  "إذا سقطت على المقعد فارفع سطح الجلوس واستخدم دعامة. تحكم في الجزء الأخير من النزول.",
+  "If you drop onto the chair, use a higher seat and support. Control the final part of the descent.",
+  "Si vous retombez sur le siège, choisissez une assise plus haute et un appui. Contrôlez la fin de la descente.",
+  "Si caes sobre la silla, usa un asiento más alto y apoyo. Controla el final de la bajada."
+ ],
+ "paceFix": [
+  "إذا فقدت إيقاع الذراع المقابلة للساق، أبطئ الخطوات وقلل ارتفاع الركبة قبل زيادة السرعة.",
+  "If opposite arm and leg timing breaks down, slow the steps and lower the knee lift before adding speed.",
+  "Si bras et jambe opposés se désynchronisent, ralentissez et levez moins les genoux avant d’accélérer.",
+  "Si pierdes el ritmo entre brazo y pierna contrarios, ralentiza el paso y eleva menos la rodilla antes de acelerar."
+ ],
+ "hipFix": [
+  "إذا مال الجذع لتعويض حركة الساق للخارج قلل المدى وثبت الحوض قبل العودة.",
+  "If the trunk leans to help the leg move out, shorten the range and steady the pelvis before returning.",
+  "Si le tronc s’incline pour aider la jambe à s’écarter, réduisez l’amplitude et stabilisez le bassin avant le retour.",
+  "Si inclinas el tronco al separar la pierna reduce el recorrido y estabiliza la pelvis antes de volver."
+ ],
+ "frontload": [
+  "تقريب الحمل الأمامي من الجذع يقلل ذراع العزم الخارجي حول الورك عند ثبات الوضع. قارن مكان الحمل دون زيادة الوزن.",
+  "At the same posture, bringing a front load closer reduces its horizontal lever about the hip. Compare placement without adding weight.",
+  "À posture égale, rapprocher la charge avant réduit son bras de levier horizontal à la hanche. Comparez sans alourdir.",
+  "Con la misma postura acercar la carga frontal reduce su brazo horizontal respecto a la cadera. Compara sin añadir peso."
+ ],
+ "moving": [
+  "الحركة والثبات • أين تحدث الحركة وأي جزء تحاول إبقاءه مستقرا؟",
+  "Motion and stability • Which region moves and which are you trying to keep steady?",
+  "Mouvement et stabilité • Quelle région bouge et laquelle cherchez-vous à stabiliser ?",
+  "Movimiento y estabilidad • ¿Qué zona se mueve y cuál intentas mantener estable?"
+ ]
+}
+T.compare=['موضع الحمل • في زيرشر يستند البار إلى ثنيتي المرفقين أمام الجذع وفي القرفصاء الخلفية على أعلى الظهر. قارن المسافة الأفقية بين الورك وخط الجاذبية عند ثبات القوة. الرسم فكرة ميكانيكية فقط.','Load position • A Zercher squat carries the bar in the elbow creases in front of the torso. A back squat supports it across the upper back. Compare horizontal hip-to-load distance at equal force. Concept diagram only.','Position de charge • En Zercher la barre repose dans le pli des coudes devant le buste, en squat arrière sur le haut du dos. Comparez la distance horizontale hanche-charge à force égale. Schéma de principe.','Posición de carga • En Zercher la barra descansa en los pliegues de los codos delante del tronco y en sentadilla trasera sobre la espalda alta. Compara la distancia horizontal cadera-carga a igual fuerza. Solo esquema.']
+T.place=['موضع الحمل','Load position','Position de la charge','Posición de la carga']
+// corrections: where the pack has none of its own, the app's own common mistake and its own cue stand together. Nothing new is claimed
+// a mistake that is about pain, dizziness or a fall is a reason to stop, so it never gets a cue as its answer
+const PAIN=/ألم|الألم|تؤذي|تنميل|تورم|دوخة|ضغط مرتفع|مدرب|زلق|عارضة|مثبتة|الاستمرار|شخص|المسموح/;
+T.see=['إذا لاحظت','If you notice','Si vous remarquez','Si notas'];T.do=['صحّح هكذا','Correct it like this','Corrigez ainsi','Corrige así'];T.sci=['ماذا يقول العلم؟','What does research say?','Que dit la recherche ?','¿Qué dice la ciencia?']
+// read in PubMed (abstracts) on 31 December 2026. [text in ar en fr es, name, PMID]
+const SCN={
+ run:[['في 45 عدّاءً سليماً، زيادة عدد الخطوات في الدقيقة 5 إلى 10% بنفس السرعة قللت الحمل على الركبة. جرّب خطوات أقصر وأسرع قليلاً، بالتدريج.','In 45 healthy runners, 5 to 10% more steps per minute at the same speed lowered the load on the knee. Try slightly shorter, quicker steps, little by little.','Chez 45 coureurs en bonne santé, 5 à 10 % de pas en plus par minute à la même vitesse ont réduit la charge sur le genou. Essayez des pas un peu plus courts et rapides, progressivement.','En 45 corredores sanos, un 5 a 10 % más de pasos por minuto a la misma velocidad redujo la carga en la rodilla. Prueba pasos algo más cortos y rápidos, poco a poco.'],'Heiderscheit 2011',20581720],
+ land:[['برامج الوقاية التي تدرّب الحركة خفّضت خطر إصابة الرباط الصليبي إلى النصف تقريباً. أغلب البيانات عن النساء، وهي غير كافية عن الرجال. هذا عن البرامج كاملة، لا عن تمرين واحد.','Injury prevention programmes cut the risk of cruciate ligament (ACL) injury by about half. Most data are from women and there are too few on men. This is about whole programmes, not one exercise.','Les programmes de prévention ont réduit d’environ moitié le risque de lésion du ligament croisé. La plupart des données concernent des femmes, trop peu les hommes. Il s’agit de programmes entiers, pas d’un seul exercice.','Los programas de prevención redujeron a cerca de la mitad el riesgo de lesión del ligamento cruzado. La mayoría de los datos son de mujeres y faltan datos en hombres. Se trata de programas completos, no de un solo ejercicio.'],'Webster 2018',29737024],
+ bal:[['في 7 تجارب على 3726 شخصاً نشيطاً، تدريب التوازن قلّل التواء الكاحل.','In 7 trials with 3,726 active people, balance training reduced ankle sprains.','Dans 7 essais sur 3 726 personnes actives, l’entraînement de l’équilibre a réduit les entorses de la cheville.','En 7 ensayos con 3.726 personas activas, el entrenamiento del equilibrio redujo los esguinces de tobillo.'],'Rivera 2017',29140127],
+ sq:[['في دراسة صغيرة على 7 رجال بالبار، منع الركبة تماماً من تجاوز أصابع القدم خفّف العزم على الركبة، لكنه زاد العزم على الورك كثيراً ومال الجذع أكثر. فلا تجبرها: المهم كعب ثابت وركبة باتجاه الأصابع.','In a small study of 7 men with a barbell, fully stopping the knees from passing the toes lowered torque at the knee but raised it a lot at the hip, with more forward lean. Do not force it: keep the heel down and the knee in line with the toes.','Dans une petite étude sur 7 hommes avec barre, empêcher totalement les genoux de dépasser les orteils a réduit le couple au genou mais l’a beaucoup augmenté à la hanche, avec un buste plus penché. Ne forcez pas : talon au sol, genou dans l’axe des orteils.','En un estudio pequeño con 7 hombres y barra, impedir por completo que las rodillas pasen los dedos redujo el torque en la rodilla, pero lo aumentó mucho en la cadera, con el tronco más inclinado. No lo fuerces: talón apoyado y rodilla en línea con los dedos.'],'Fry 2003',14636100],
+ rom:[['في 16 دراسة، المدى الكامل زاد القوة أكثر من المدى الناقص. استعمل أكبر مدى تتحكم فيه بلا ألم قبل أن تزيد الوزن.','In 16 studies, full range of motion built more strength than partial range. Use the largest range you control without pain before adding weight.','Dans 16 études, l’amplitude complète a développé plus de force que l’amplitude partielle. Utilisez la plus grande amplitude maîtrisée sans douleur avant d’ajouter du poids.','En 16 estudios, el recorrido completo dio más fuerza que el parcial. Usa el mayor recorrido que controles sin dolor antes de añadir peso.'],'Pallarés 2021',34170576],
+ ext:[['التركيز على أثر الحركة أفضل للتعلم من التركيز على العضلة، في 73 دراسة. قل لنفسك «أدفع الأرض بعيداً» بدل «أشد فخذي».','Focusing on the effect of the movement beats focusing on the muscle, in 73 studies. Tell yourself “push the floor away” instead of “tighten my thigh”.','Se concentrer sur l’effet du mouvement est plus efficace que de penser au muscle, dans 73 études. Dites-vous « je repousse le sol » plutôt que « je serre la cuisse ».','Centrarse en el efecto del movimiento funciona mejor que pensar en el músculo, en 73 estudios. Piensa «empujo el suelo» en lugar de «aprieto el muslo».'],'Chua 2021',34843301]},
+SCF={jump:'land',bal:'bal',sq:'sq',squat:'sq',hg:'rom',hpush:'rom',vpush:'rom',hpull:'rom',vpull:'rom',elf:'rom',elx:'rom',kx:'rom',kf:'rom',fly:'rom',raise:'rom',rear:'rom',cf:'rom'},SCP={r_run:'run',r_a:'run',onel:'bal',tandem:'bal',c_star:'bal',c_turn:'bal',x_pad:'bal',x_wob:'bal',x_bo1:'bal',x_bo2:'bal',h_land:'land',x_lh:'land',x_fh:'land',x_qt:'land'};
+T.arm=['المسافة الأفقية','Horizontal distance','Distance horizontale','Distancia horizontal']
+const coach={r_run:'sprint',a_shuf:'cut',lunge:'lunge',i_bsq:'squatting',i_fsq:'squatting',i_gob:'squatting',squat:'squatting',reach:'squatting',h_land:'landing',hinge:'hinging',rdl:'hinging',brdl:'hinging',i_rdl:'hinging',push:'support',close:'support',g_sup:'support',bird:'cross',bug:'cross',bdog:'cross',bridge:'bridge'}
+const drill={
+ balanceFix:'onel tandem c_star c_turn x_air x_pad x_wob x_bo1 x_bo2 x_clk x_tap x_hk h_cat',
+ curlFix:'curl bcurl i_bbc i_dbc i_icc i_pre i_cabc f_ham',
+ calfFix:'calf heel c_h1 f_str f_sol i_calf i_scf',
+ plankFix:'plank side pk_kn pk_hi pk_ll pk_sk pk_br',
+ pressFix:'press bohp i_ohp i_sdp',
+ rowFix:'row brow i_row i_srow i_lpd i_clpd',
+ sitFix:'sitst',paceFix:'march r_a walk',hipFix:'abd i_hab',
+ squatting:'bsquat sq2',lunge:'i_wlu split',hinging:'x_rdl1'
+}
+for(const [name,poses] of Object.entries(drill))for(const p of poses.split(' '))coach[p]=name
+function resolve(key){
+ const e=P90F.X[key]||P90E.E[key]
+ if(!e)return null
+ const list=P90LI.L
+ const direct=list.find(o=>P90AT.key(o)===key)||P90LI.by(key.replace(/^x\./,''))
+ const p=P90F.X[key]?.p||direct?.p||key.replace(/^\w+\./,'')
+ const candidates=list.filter(o=>o.p===p&&o.n===e.n)
+ const o=direct?.p===p?direct:candidates.length===1?candidates[0]:null
+ const f=P90AT.facts(o||{id:'~'+key,p,h:e.h,q:''})
+ const family=SCI.X[p]?.[0],quality=o?.q||null
+ const fields={main:f.st?[...f.p,...f.s]:f.p,help:f.st?[]:f.s,stable:f.st?[]:f.b,j:f.j,phase:f.steps,br:f.br,stop:f.wr,error:e.x||o?.x,action:e.h||o?.h,easy:o&&f.ez?.n,hard:o&&f.hd?.n}
+ const missing=['dose']
+ if(!quality||!T['goal_'+quality]&&!T[quality])missing.push('goal')
+ if(!T[family])missing.push('pattern')
+ for(const [k,v] of Object.entries(fields))if(!v?.length&&!(f.st&&['help','stable'].includes(k)))missing.push(k)
+ const fix=coach[p]||(family==='st'?'stretchFix':null)
+ if(!fix)missing.push('fix')
+ if(!P90AT.SP[p]&&!missing.includes('phase'))missing.push('phase')
+ return {key,p,library:o?.id||null,canonical:o?P90AT.real(o.id):null,match:o?(o===direct?'key':'name+pose'):'pose-only',family,quality,correction:fix,stretch:f.st,fields,missing}
+}
+function panel(key){
+ try{
+ const a=resolve(key)
+ if(!a)return ''
+ const ix=Math.max(0,['ar','en','fr','es'].indexOf(window.P90L?.lg)),t=k=>T[k]?.[ix]||'',esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+ const row=(k,v)=>v?'<div style="margin:10px 0"><strong>'+esc(t(k))+'</strong><div>'+esc(v)+'</div></div>':''
+ const q=a.quality,F=a.fields
+ let own=!a.correction&&F.error&&F.action&&!PAIN.test(F.error),html=row('pattern',t(a.family))+row('load',t('goal_'+q)||t(q))+(own?'<div class="labFix" style="margin:10px 0"><strong>'+esc(t('fix'))+'</strong><div><small>'+esc(t('see'))+'</small><p>'+esc(F.error)+'</p><small>'+esc(t('do'))+'</small><p>'+esc(F.action)+'</p></div></div>':row('fix',t(a.correction)))
+ if(['squat','i_gob','i_fsq'].includes(a.p))html+=row('place',t('frontload'))
+ if(['squat','i_gob','i_bsq','i_fsq'].includes(a.p))html+=row('place',t('compare').replace(/^[^•]*• /,''))+`
+ <div dir="ltr"><svg viewBox="0 0 290 120" width="100%" aria-hidden="true" style="max-height:136px;background:#101d30;border-radius:12px">
+ <path d="M45 105 L90 65 L35 65 L68 12" fill="none" stroke="#a8b8d1" stroke-width="9" stroke-linejoin="round"/>
+ <circle cx="35" cy="65" r="7" fill="#72f2c3"/>
+ <line x1="35" y1="65" x2="145" y2="65" stroke="#72f2c3" stroke-width="3" stroke-dasharray="4 2"/>
+ <g transform="translate(145 0)" fill="#ffc26e"><circle cy="16" r="10"/><path d="M-2 25 H2 V88 H9 L0 104 L-9 88 H-2Z"/></g></svg>
+ <label>${esc(t('arm'))}<input class="labDistance" type="range" min="45" max="245" value="145" style="display:block;width:100%"></label></div>`
+ if(['core','bal'].includes(q))html+='<p>'+esc(t('moving'))+'</p>'
+ for(const k of ['main','help','stable'])html+=row(k==='main'&&a.stretch?'stretch':k,F[k].map(id=>SCI.M[id]?.[0]).filter(Boolean).join(' · '))
+ html+='<small>'+esc(t('note'))+'</small>'
+ for(const k of ['j','phase','error','action','br','stop','easy','hard']){
+ const v=F[k]
+ if(own&&(k==='error'||k==='action'))continue
+ if(k==='phase'&&a.missing.includes(k))continue
+ if(Array.isArray(v))html+=v.length?'<div><strong>'+esc(t(k))+'</strong><ol>'+v.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol></div>':''
+ else if(typeof v==='string')html+=row(k,v)
+ }
+ {const n=a.stretch||q==='reh'||q==='mob'?null:SCN[SCP[a.p]||SCF[a.family]||'ext'];if(n)html+='<div style="margin:10px 0"><strong>'+esc(t('sci'))+'</strong><p>'+esc(n[0][ix])+' <a href="https://pubmed.ncbi.nlm.nih.gov/'+n[2]+'/" target="_blank" rel="noopener" dir="ltr">'+n[1]+'</a></p></div>'}
+ // what is still missing is in resolve(key).missing for the editors; the trainee sees only what is there
+ return '<details class="movementLab t9c" style="padding:14px;margin:12px 0;line-height:1.6"><summary style="cursor:pointer;font-weight:bold">'+esc(t('head'))+'</summary>'+html+'</details>'
+ }catch(err){console.warn('Movement lab',key,err);return ''}
+}
+document.addEventListener('input',event=>{
+ const input=event.target
+ if(!input.matches?.('.movementLab .labDistance'))return
+ const svg=input.closest('label').previousElementSibling
+ svg.querySelector('line').setAttribute('x2',input.value)
+ svg.querySelector('g').setAttribute('transform','translate('+input.value+' 0)')
+})
+window.MovementLab={resolve,panel}
+})()

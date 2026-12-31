@@ -1,6 +1,6 @@
 # AI handoff: realistic 3D athletes (branch `experimental/3d-upgrade`)
 
-Iteration 7, 31 December 2026. `main` and the published site and app are unchanged.
+Iteration 8, 31 December 2026. `main` and the published site and app are unchanged.
 Base: site `main` 2b513b6 (app 3.24). The commit of this iteration is the newest one on the branch: `git log -1`.
 
 ## What works now
@@ -9,6 +9,20 @@ Base: site `main` 2b513b6 (app 3.24). The commit of this iteration is the newest
 - Turn with a finger; two fingers bring the athlete nearer; front, side, back, angled view; replay; muscle colours on and off. The camera fits the room of the whole movement, so hands and feet stay in the picture.
 - Red main, orange helping, yellow stabilising, painted on skin and on clothes. The screen says it is a teaching estimate and not a measurement.
 - The athlete is also shown in the guided count and beside the camera picture in «صحّح حركتي بالكاميرا». The judging itself is the old code, unchanged.
+
+## Changed in iteration 8: the weekly timetable (on the branch, not published)
+The owner: a table for every day, with what stays (Kegel 21 days, Challenge 90) and what changes by a weekly programme, proposed by the app or made by hand from every programme, in doses of 10 to 20 minutes, with rest, flexibility, walking, slow increase, and advice when the week is badly made.
+- New `www/week.js`, shown on the home page and in the challenge. How it works: "Weekly timetable" in `docs/ARCHITECTURE.md`. Test: `tests/week.py`.
+- Review wanted: are the rules in `check()` sensible? Rest of 48 hours is given as advice, not as proof (Yang 2018 found the same progress on consecutive days).
+
+- Kegel: hip, buttock and deep belly exercises in the 21 days and the 12 weeks, on the owner's wish ("not only squeeze and release"). See `docs/ARCHITECTURE.md`.
+
+- Both packs from ChatGPT/Codex are in: Tahaddi-Pelvic as a page of the app (not as a separate HTML page, so back button, theme, language and offline work like everywhere else; all 30 cards, the safety questions, texts and links are unchanged) and Tahaddi-Movement (`movement.patch` as sent; the panel stands below the buttons; the row "review needed" is not shown to the trainee, the lists stay in `resolve(key).missing`).
+- Coverage report checked against this branch: the same numbers (691 keys; correction missing for 400, easier 280, harder 219, goal 61, technique and error 36, main muscles 4, caution 2). Nothing was invented to fill them. All programming of the pelvis cards still needs a pelvic physiotherapist.
+
+- Movement lab: 340 exercises more have a correction, made from the app's own mistake and cue (about 60 still have none), and six research notes with their limits. No post or video of the two Instagram accounts was watched, so nothing is attributed to them.
+
+- Fixed before release: the week card used the names `data-wm` and `data-wd`, which belong to the man/woman cards and to the start of a class, and stole their taps. `tests/names.py` now watches such shared names.
 
 ## Changed in iteration 7
 - **ChatGPT/Codex APK audit taken**, with thanks: `P90AV.missing()` in `avatar.js` and `exv.js`. When only the movement file is blocked, the text no longer stays on "loading". Its test `movement.py` and `partial-load.cjs` pass here too.
