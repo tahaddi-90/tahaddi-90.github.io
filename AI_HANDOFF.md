@@ -22,6 +22,7 @@ The owner asked for a new look and easier navigation on every page, with nothing
 - Tests: `tests/agenda.py`, `tests/ux.py` (measures and photographs every page).
 - `tests/same.py part OLD_URL NEW_URL` compares every page with the old version: nothing visible before is missing. What moved: «أضف إلى برنامجي اليومي» is now «إلى يومي» beside the title; «جرّبه وحده» and «قيّمه بالكاميرا» of long lists are under «الشرح والخيارات».
 - Also fixed: the pause button of the sport timer (`play.js`) threw an error, also in 3.28.
+- Fixed, also wrong in 3.28 (owner's phone): setting a reminder opened Android's «Alarms and reminders» with a grey switch, because the plugin asks for exact alarms by default and the manifest removes that permission. Reminders are now sent with `isExactNotification:false`; Android may ring some minutes late. Test: `tests/remind.py`. For exact times the manifest line must come back (needs a Gradle build).
 - Measured on 111 pages (384 px): touch targets that are too small 12 -> 0, challenge library 19.6 -> 8.8 screens, plank 18.7 -> 8.3, balance 9.1 -> 4.2; no overflow, no cut button, no error.
 - Checked: all 616 exercises open and move, camera, guided count, both athletes (16 parts), weekly timetable, pelvis, review cases, four languages. `guard 2` and one check of `more 1` fail on this slow test computer today, and fail the same way with 3.28.
 - Trial APK: repacked from the Gradle build of 3.27 (GitHub Actions still refuse to start), version left at 3.28 (49). Not started on any phone or emulator.
