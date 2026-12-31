@@ -73,7 +73,7 @@ function back(){if(window.P90FILM?.shut())return 1;const vis=i=>$(i)&&!$(i).hidd
  if(vis('kl')){$('kclose').click();return 1}if(vis('pg')){shut();return 1}if(vis('live')){history.back();toast('الحصة محفوظة. تكملها من «اليوم».');return 1}if(vis('fl')){$('fe').click();return 1}if(vis('kl')){$('kclose').click();return 1}
  if(B.classList.contains('mm')){P90.open('vpl');scrollTo(0,0);return 1}if(from==='x'){more();return 1}
  const v=document.querySelector('#tabs [aria-selected=true]')?.dataset.v;if(v==='vmain'&&P90T.S.p&&document.querySelector('#t9n [aria-current=true]')?.dataset.t!=='day'&&!$('t9n').hidden){P90T.goto('day');return 1}if(v!=='vpl'){P90.open('vpl');scrollTo(0,0);return 1}return 0}
-if(N.on){N.P.App?.addListener('backButton',()=>{if(!back())N.call('App','exitApp')});N.P.App?.addListener('appStateChange',s=>{if(s.isActive)plan()});N.P.LocalNotifications?.addListener('localNotificationActionPerformed',a=>{const v=a.notification?.extra?.v;if(v==='vmain')P90T.goto('day');else if(v?.startsWith('p:'))page(v.slice(2));else if(v)P90.open(v)});
+if(N.on){N.P.App?.addListener('backButton',()=>{if(!back())N.call('App','exitApp')});N.P.App?.addListener('appStateChange',s=>{if(s.isActive)plan()});N.P.LocalNotifications?.addListener('localNotificationActionPerformed',a=>{const v=a.notification?.extra?.v;if(v==='vmain')P90T.goto('day');else if(v?.startsWith('p:'))page(...v.slice(2).split(':'));else if(v)P90.open(v.replace(/^v:/,''))});
  N.ready.then(()=>{plan();setTimeout(()=>N.call('SplashScreen','hide').catch(()=>{}),250)})}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pg').hidden)shut()});
 // replan when a session is saved or the programme changes
