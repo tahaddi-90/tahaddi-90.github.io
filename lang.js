@@ -26,25 +26,30 @@ const one=(s,d=0)=>{if(!AR.test(s))return pun(s);let v=find(s);if(v!=null)return
   const n=s.match(/^(.*\S)\s+([\d.,:%×+-]+)$/)||null;if(n){const a=one(n[1],6);if(a!=null)return a+' '+n[2]}const f=s.match(/^([\d.,:%×+-]+)\s+(.*)$/);if(f){const a=one(f[2],6);if(a!=null)return f[1]+' '+low(a)}}
  if(best&&!d)return best;return null};
 const tr1=(t,d)=>{const m=String(t).match(/^(\s*)([\s\S]*?)(\s*)$/),v=one(m[2].replace(/\s+/g,' '),d);return v==null?null:m[1]+v+m[3]};
-const tr=t=>{if(lg==='ar'||t==null||!AR.test(t)||String(t).trim()==='العربية')return t;let v=C.get(t);if(v===undefined){v=tr1(t,0);if(v==null||AR.test(v)){miss.add(String(t).trim().replace(/\s+/g,' '));v??=t}if(C.size>9000)C.clear();C.set(t,v)}return v};
-window.P90L={lg,LS,miss,tr:(t,l)=>!l||l===lg?tr(t):t,set(l){if(!LS.includes(l))return;try{localStorage.setItem('p90-lang',l);const o=JSON.parse(localStorage.getItem('p90-ft')||'null');if(window.P90FT)P90FT.lang(l);else if(o){o.lg=l;localStorage.setItem('p90-ft',JSON.stringify(o))}}catch{}if(l!==lg){const g=()=>location.reload();window.P90N?.flush?.();setTimeout(g,window.P90N?.on?500:30)}}};
+const tr=t=>{if(lg==='ar')return t==null?t:ara(t);if(t==null||!AR.test(t)||String(t).trim()==='العربية')return t;let v=C.get(t);if(v===undefined){v=tr1(t,0);if(v==null||AR.test(v)){miss.add(String(t).trim().replace(/\s+/g,' '));v??=t}if(C.size>9000)C.clear();C.set(t,v)}return v};
+// ---------- Arabic: the counted word agrees with its number (3 دقائق, 11 دقيقة, 21 يوماً, مرتين), whatever part of the app wrote the text
+const NW=[['دقيقة','دقائق'],['ثانية','ثوانٍ','ثواني','ثوان'],['ساعة','ساعات'],['مرة','مرات'],['حصة','حصص'],['مجموعة','مجموعات'],['جولة','جولات'],['سعرة','سعرات'],['خطوة','خطوات'],['وجبة','وجبات'],['نقطة','نقاط'],['يوم','أيام'],['أسبوع','أسابيع'],['شهر','أشهر'],['تكرار','تكرارات'],['تمرين','تمارين']],NF=new Map;
+for(const[o,p,...x]of NW){const f=o.endsWith('ة'),w={o,p,a:f?o:o+'اً',one:o+(f?' واحدة':' واحد'),n2:f?o.slice(0,-1)+'تان':o+'ان',a2:f?o.slice(0,-1)+'تين':o+'ين'};for(const y of[o,p,w.a,...x])NF.set(y,w)}
+const NR=new RegExp('(^|[^\\d.,:/×–-])(\\d{1,6}) ('+[...NF.keys()].sort((a,b)=>b.length-a.length).join('|')+')(?![\u0621-\u0652])','g'),GEN=/(^|[\s(،])(و?(من|إلى|في|بعد|قبل|نحو|آخر|أول|كل|كرر|كررها|زد|أنقص|على|عن|حتى|خلال|مدة|كرّر|أكملت|أنجزت|مشيت|بقيت))\s$/,ORD=/(اليوم|الأسبوع|الجولة|المجموعة|الحصة|المرحلة|الشهر|التمرين|الدرجة|المستوى|رقم)\s$/;
+const ara=t=>{if(!/\d [\u0621-\u064a]/.test(t))return t;return String(t).replace(NR,(m,b,n,x,i,s)=>{const q=s.slice(0,i)+b;if(ORD.test(q))return m;const w=NF.get(x),v=+n,r=v%100;if(!v)return m;if(v===1)return b+w.one;if(v===2)return b+(GEN.test(q)?w.a2:w.n2);return b+n+' '+(r>2&&r<11?w.p:r>10?w.a:r?x:w.o)})};
+window.P90L={ara,lg,LS,miss,tr:(t,l)=>!l||l===lg?tr(t):t,set(l){if(!LS.includes(l))return;try{localStorage.setItem('p90-lang',l);const o=JSON.parse(localStorage.getItem('p90-ft')||'null');if(window.P90FT)P90FT.lang(l);else if(o){o.lg=l;localStorage.setItem('p90-ft',JSON.stringify(o))}}catch{}if(l!==lg){const g=()=>location.reload();window.P90N?.flush?.();setTimeout(g,window.P90N?.on?500:30)}}};
 // the welcome tour keeps its own choice of language: the app follows when it closes
 document.addEventListener('close',e=>{if(e.target.id==='tour'&&get()!==lg)P90L.set(get())},true);
-if(lg==='ar')return;
-window.P90LD=(k,v)=>{k.forEach((x,i)=>v[i]&&D.set(x,v[i]));PT=null};
+const ar=lg==='ar',R=document.documentElement;
+if(!ar){window.P90LD=(k,v)=>{k.forEach((x,i)=>v[i]&&D.set(x,v[i]));PT=null};
 document.write(`<script src="lang/keys.js${q}"><\/script><script src="lang/${lg}.js${q}"><\/script>`);
-const R=document.documentElement;R.lang=lg;R.dir='ltr';
+R.lang=lg;R.dir='ltr'}
 // ---------- the screen
 const O=new WeakMap,AT=['aria-label','placeholder','title','alt','label'],own=n=>n.closest?.('[data-raw],textarea,script,style,[lang]:not(html)');
 const text=n=>{const s=n.data,o=O.get(n);if(o&&o.o===s||!AR.test(s))return;const p=n.parentNode;if(p&&own(p))return;const v=tr(s);if(v!==s){O.set(n,{a:s,o:v});n.data=v}};
 const attr=(e,k)=>{const s=e.getAttribute(k);if(s&&AR.test(s)&&!own(e)){const v=tr(s);if(v!==s)e.setAttribute(k,v)}};
-const scan=n=>{if(n.nodeType===3)return text(n);if(n.nodeType!==1)return;for(const k of AT)if(n.hasAttribute(k))attr(n,k);if(n.getAttribute('dir')==='rtl')n.setAttribute('dir','ltr');for(let c=n.firstChild;c;c=c.nextSibling)scan(c)};
+const scan=n=>{if(n.nodeType===3)return text(n);if(n.nodeType!==1)return;for(const k of AT)if(n.hasAttribute(k))attr(n,k);if(!ar&&n.getAttribute('dir')==='rtl')n.setAttribute('dir','ltr');for(let c=n.firstChild;c;c=c.nextSibling)scan(c)};
 new MutationObserver(L=>{for(const m of L)if(m.type==='childList')m.addedNodes.forEach(scan);else if(m.type==='characterData')text(m.target);else m.attributeName==='dir'?m.target!==R&&scan(m.target):attr(m.target,m.attributeName)}).observe(document,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:[...AT,'dir']});
 // the pages read back what they wrote
 const G=Object.getOwnPropertyDescriptor(Node.prototype,'textContent'),src=n=>{if(n.nodeType===3){const o=O.get(n);return o&&o.o===n.data?o.a:n.data}let s='';for(let c=n.firstChild;c;c=c.nextSibling)if(c.nodeType===1||c.nodeType===3)s+=src(c);return s};
 Object.defineProperty(Node.prototype,'textContent',{...G,get(){return this.nodeType===1||this.nodeType===3||this.nodeType===11?src(this):G.get.call(this)}});
-// ---------- dates, dialogs, drawn text, notices, shared texts
-const LOC={en:'en-GB',fr:'fr-FR',es:'es-ES'}[lg],loc=l=>/^ar/.test(String(l||'ar'))?LOC:l;for(const k of['toLocaleDateString','toLocaleTimeString','toLocaleString']){const f=Date.prototype[k];Date.prototype[k]=function(l,o){return f.call(this,loc(l),o)}}
+// ---------- dates (the Arabic ones stay as they are), dialogs, drawn text, notices, shared texts
+const LOC={en:'en-GB',fr:'fr-FR',es:'es-ES'}[lg],loc=l=>/^ar/.test(String(l||'ar'))?LOC:l;if(!ar)for(const k of['toLocaleDateString','toLocaleTimeString','toLocaleString']){const f=Date.prototype[k];Date.prototype[k]=function(l,o){return f.call(this,loc(l),o)}}
 for(const k of['confirm','alert','prompt']){const f=window[k].bind(window);window[k]=(t,...a)=>f(tr(t),...a)}
 const X=CanvasRenderingContext2D.prototype;for(const k of['fillText','strokeText','measureText']){const f=X[k];X[k]=function(t,...a){return f.call(this,tr(t),...a)}}
 const N=window.P90N;if(N){const f=N.call,deep=o=>typeof o==='string'?tr(o):Array.isArray(o)?o.map(deep):o&&typeof o==='object'&&o.constructor===Object?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,/^(title|body|text|largeBody|summaryText|name|description|dialogTitle|notifications|inboxList)$/.test(k)?deep(v):v])):o;N.call=(p,m,o)=>f(p,m,/^(LocalNotifications|Share)$/.test(p)?deep(o):o)}

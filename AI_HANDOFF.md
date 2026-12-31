@@ -1,6 +1,6 @@
 # AI handoff: realistic 3D athletes (branch `experimental/3d-upgrade`)
 
-Iteration 9, 31 December 2026. A trial of the new look, not published. Published now: app 3.28 (code 49), site 65.
+Iteration 10, 31 December 2026. A trial of the new look, not published. Published now: app 3.28 (code 49), site 65.
 Base: site `main` 2b513b6 (app 3.24). The commit of this iteration is the newest one on the branch: `git log -1`.
 
 ## What works now
@@ -10,11 +10,24 @@ Base: site `main` 2b513b6 (app 3.24). The commit of this iteration is the newest
 - Red main, orange helping, yellow stabilising, painted on skin and on clothes. The screen says it is a teaching estimate and not a measurement.
 - The athlete is also shown in the guided count and beside the camera picture in «صحّح حركتي بالكاميرا». The judging itself is the old code, unchanged.
 
+## Changed in iteration 10: a simple schedule and the Arabic text (trial, NOT published)
+The owner asked for: morning exercises always in the schedule, adding by hand as the base, the proposal as one small easy thing, an app that is not crowded, and better Arabic.
+- One schedule. Home, challenge and the page `agenda` draw the same list (`P90WP.rows`, `li`, `inner`): basics of every day (morning exercises, breathing, Kegel, flexibility, walking), the challenge, own weekly sessions, in order of time. Two buttons: «+ أضف» and «كل الجدول».
+- Page `addto`: this weekday or every day, then what; one touch adds, one touch takes out. «تعديل» in the day changes hour and minutes.
+- «اقترح لي جدولاً»: one touch on one of four goals fills only empty days (`P90WP.propose`), keeps what the person added, drops what would make a bad week, can be undone.
+- Home is lighter: programme cards open with «غيّر البرنامج»; countdown and less used tiles are folded (`P90UI.oth`, state is remembered while the app is open). Nothing removed.
+- One word for it everywhere: «جدولي» (before: daily programme, my day, weekly timetable).
+- Arabic: 4515 sentences and the short labels read one by one; corrections are pairs in `handoff/i18n/ar-fix.txt`, applied by `handoff/i18n/arfix.py` to hand-written files and by `build.sh` to generated ones. Also run with LanguageTool. Not checked by a human editor.
+- A recording belongs to the exact sentence: `www/voice/alias.js` keeps 19 recordings whose sentence was corrected (`arfix.py --voice`).
+- `www/lang.js` (`P90L.ara`) makes the counted word agree with its number in Arabic on every screen («21 حصة», «مرتين»). Test: `tests/count_words.py`.
+- Fixed (iteration 9 only, never published): the search had taken the global name `P90FD` of the food table, so the food page lost it. The search is now `P90SR`.
+- No storage key changed. `tests/week.py`, `tests/routine.py` follow the new screens.
+
 ## Changed in iteration 9: one look for the whole app (trial, NOT published)
 The owner asked for a new look and easier navigation on every page, with nothing removed: same content, exercises, models, programmes, calculations, storage and camera. It stays on this branch until he agrees.
 - `www/design.css`, loaded last: the design system (text 14/16/18/21/27, corners 20/14/pill, spacing 4-24, one red for the main action and the chosen item, touch size, both themes, right-to-left and left-to-right).
-- `www/find.js` (`P90FD`): search over all sections, programmes, settings and exercises, four languages, small typing mistakes, filters for goal, level, muscle, equipment and physical quality.
-- `www/agenda.js` (page `agenda`): day, week (microcycle), month and phases. It reads `P90T`, `P90E`, `P90WP` and writes nothing.
+- `www/find.js` (`P90SR`): search over all sections, programmes, settings and exercises, four languages, small typing mistakes, filters for goal, level, muscle, equipment and physical quality.
+- `www/agenda.js` (page `agenda`): day, week (microcycle), month and phases (since iteration 10 the day can also be changed here).
 - `www/app.js`: every page remembers the page before it and the reading place (`BK`, `keep`), a visible back button on sections, sticky group chips in «المزيد». New storage key `p90-ux` holds only the last opened places.
 - Exercise screen: the same buttons (`data-k` unchanged) in three groups with icons; «back» and «angled» now also for the anatomical model. Training screen: large number, colour for work, rest, warm-up.
 - Long exercise lists: short cards, `.cxt` opens the explanation and the options.
