@@ -1,0 +1,36 @@
+// A time for every part of the day, and the phone's own calendar. In the Android app the programme has its own calendar called "Tahaddi 90" on the phone (CalendarPlugin.kt):
+// a change here changes it there, and nothing else in the person's calendars is read or touched. The website gives a calendar file instead.
+(()=>{
+const LS='p90-data',N=window.P90N||{},pad=n=>String(n).padStart(2,'0'),all=()=>{try{return JSON.parse(localStorage.getItem(LS))||{}}catch{return{}}},put=(k,v)=>{try{localStorage.setItem(LS,JSON.stringify({...all(),[k]:v}));return true}catch{return false}};
+const app=()=>!!(N.on&&N.os==='android'&&N.P?.P90Calendar),T=()=>P90S.T.t,rm=()=>all().rm||{},link=()=>all().cl||{};
+const time=k=>rm().t?.[k]||(k==='main'?'17:30':T()[k]||'18:30');
+// the parts of the day in order of time: [key, name, minutes]
+const rows=()=>{const a=P90DY.keys().map(k=>({k,n:P90S.N[k][0],m:P90S.N[k][2]}));if(P90T.S.p&&P90T.n()<=P90T.N()&&!P90E.gate(P90T.S.p).stop)a.push({k:'main',n:'تحدي 90',m:P90T.S.p.time||20});return a.map(x=>({...x,t:time(x.k)})).sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:0)};
+const DAY=['SU','MO','TU','WE','TH','FR','SA'],at=(d,t)=>{const x=new Date(d),[h,m]=t.split(':');x.setHours(+h,+m,0,0);return x};
+// the next time of each part, and how it repeats. The challenge comes only on its training days, as many times as are left
+const events=(now=new Date())=>rows().map(x=>{if(x.k!=='main'){const d=at(now,x.t);if(d<=now)d.setDate(d.getDate()+1);return{...x,d,r:'FREQ=DAILY'}}
+ const P=P90T,L=[];for(let i=Math.max(1,P.n());i<=P.N();i++)if(P.isTr(i)&&!P.done(i)){const d=at(P.dateOf(i),x.t);if(d>now)L.push(d)}return L.length?{...x,d:L[0],r:`FREQ=WEEKLY;COUNT=${L.length};BYDAY=${[...new Set(P.days())].map(d=>DAY[d]).join(',')}`}:null}).filter(Boolean);
+const tr=t=>window.P90L?.tr?.(t,P90SAY.lang())||t,title=x=>x.k==='main'?tr(x.n):tr('تحدي 90')+': '+tr(x.n),rings=x=>!(app()&&rm().on?.[x.k]);
+const print=()=>JSON.stringify(rows().map(x=>[x.k,x.t,x.m,rings(x)]))+P90SAY.lang()+(P90T.S.p?P90T.days().join():'');
+let busy=null,tm;
+// writes the whole programme again into our own calendar
+const sync=()=>busy??=(async()=>{try{const f=print();await N.call('P90Calendar','sync',{name:'Tahaddi 90',events:events().map(x=>({title:title(x),start:x.d.getTime(),minutes:x.m,rule:x.r,note:tr('افتح تطبيق تحدي 90 وابدأ.'),ring:rings(x)}))});put('cl',{on:1,f});return true}finally{busy=null}})();
+const touch=()=>{clearTimeout(tm);if(!app()||!link().on)return;tm=setTimeout(()=>{if(print()!==link().f)sync().catch(e=>{if(/permission/i.test(e?.message||'')){put('cl',{});say('توقف الربط لأن إذن التقويم أُلغي. اربطه من جديد.');draw()}})},900)};
+const stamp=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00',esc=s=>s.replace(/[\\;,]/g,'\\$&'),url='https://tahaddi-90.github.io/';
+const ics=()=>{const now=new Date().toISOString().replace(/[-:]|\.\d+/g,''),a=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//tahaddi-90//day//AR','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+ for(const x of events())a.push('BEGIN:VEVENT','UID:day-'+x.k.replace(/[^\w.-]/g,'-')+'@tahaddi-90.github.io','DTSTAMP:'+now,'DTSTART:'+stamp(x.d),'DTEND:'+stamp(new Date(x.d.getTime()+x.m*6e4)),'RRULE:'+x.r,'SUMMARY:'+esc(title(x)),'DESCRIPTION:'+url,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+esc(title(x)),'TRIGGER:PT0M','END:VALARM','END:VEVENT');return[...a,'END:VCALENDAR',''].join('\r\n')};
+const goog=x=>'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title(x))+'&dates='+stamp(x.d)+'/'+stamp(new Date(x.d.getTime()+x.m*6e4))+'&recur='+encodeURIComponent('RRULE:'+x.r)+'&ctz='+encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone)+'&details='+encodeURIComponent(url);
+const set=(k,v)=>{if(!/^\d\d:\d\d$/.test(v))return false;const r=rm();put('rm',{on:{},...r,t:{...(r.t||{}),[k]:v}});if(k!=='main')T()[k]=v;P90S.save();P90S.draw();P90APP.plan?.();P90DY.draw();touch();return true};
+let el=null,ms='';const say=t=>{ms=t;const p=document.getElementById('clm');if(p)p.textContent=t};
+const html=()=>{const L=rows(),on=app()&&link().on,E=app()?[]:events();return`<h2>توقيت يومك</h2><p>حدد ساعة كل جزء. القائمة ترتّب نفسها.</p>${L.map(x=>`<div class="clr"><label for="cl-${x.k}"><b>${x.n}</b><small>${x.k==='main'?'في أيام تمرينك فقط':'كل يوم'}</small>${E.length?`</label><a href="${goog(E.find(e=>e.k===x.k)||{...x,d:new Date,r:''})}" target="_blank" rel="noopener">تقويم Google</a>`:'</label>'}<input type="time" id="cl-${x.k}" data-cl="${x.k}" value="${x.t}"></div>`).join('')}
+ ${on?'<p class="clo">✓ مربوط بتقويم هاتفك</p><p class="mut">غيّر أي ساعة هنا فيتغير التقويم وحده. إذا كان تذكير التطبيق يعمل لنفس الجزء، لا يرن التقويم معه.</p><button class="t9b t9o" data-clx="off">فك الربط</button>':`<button class="cta t9b" data-clx="on">${app()?'اربطه بتقويم الهاتف':'أضفه إلى تقويم الهاتف'}</button><p class="mut" style="margin-top:12px">${app()?'نضيف تقويماً اسمه «Tahaddi 90» على هاتفك فقط. لا نقرأ مواعيدك الأخرى ولا نغيّرها.':'ينزل ملف. افتحه واختر التقويم، ثم احفظ المواعيد. إذا لم يفتح، اضغط «تقويم Google» تحت كل جزء. وفي تطبيق أندرويد يتجدد التقويم وحده.'}</p>`}<p id="clm" role="status" style="font-weight:600">${ms}</p>`};
+const draw=()=>{if(el?.isConnected&&!el.contains(document.activeElement?.closest?.('input[type=time]')))el.innerHTML=html()};
+const mount=e=>{el=e;ms='';e.innerHTML=html();e.onchange=x=>{const k=x.target.dataset.cl;if(k&&set(k,x.target.value)){x.target.blur();draw();say('حُفظ الوقت.')}};
+ e.onclick=async x=>{const c=x.target.closest('[data-clx]');if(!c)return;if(!app()){if(!rows().length)return;const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([ics()],{type:'text/calendar'}));l.download='tahaddi-90.ics';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),6e4);say('نزل الملف. افتحه واختر التقويم.');return}
+  c.disabled=true;try{if(c.dataset.clx==='on'){const p=await N.call('P90Calendar','allow');if(!p.ok){say('إذن التقويم غير مسموح. فعّله من إعدادات الهاتف، ثم جرّب مرة ثانية.');return}await sync();ms='تم الربط. افتح تقويم هاتفك لترى يومك.'}else{await N.call('P90Calendar','remove');put('cl',{});ms='فُكّ الربط، وحُذفت مواعيد البرنامج من التقويم.'}draw()}catch(err){say('تعذر الوصول إلى تقويم الهاتف. جرّب مرة ثانية.');console.warn('calendar',err)}finally{c.disabled=false}}};
+document.head.insertAdjacentHTML('beforeend','<style>.clr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.clr b{display:block;color:var(--ttl)}.clr small{display:block;color:var(--mut)}.clr input{grid-column:2;grid-row:1/span 2;width:auto;min-width:118px;direction:ltr;font-weight:700}.clr a{color:inherit;font-size:14px;padding:4px 0;justify-self:start}.clo{font-weight:700;color:var(--good);margin:14px 0 4px}.dyc li small.dym{color:var(--ttl);font-weight:600}</style>');
+// a time or a reminder changed anywhere else, a new part, another day: the calendar follows
+document.addEventListener('change',e=>{const d=e.target.dataset||{};if(d.rt||d.ro||d.k)setTimeout(()=>{touch();window.P90DY?.draw()},50)});
+document.addEventListener('visibilitychange',()=>document.hidden||touch());setTimeout(touch,6000);
+window.P90CAL={rows,events,ics,time,set,sync,touch,mount,draw,link};
+})();

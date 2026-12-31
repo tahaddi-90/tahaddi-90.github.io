@@ -1,6 +1,6 @@
 # AI handoff: realistic 3D athletes (branch `experimental/3d-upgrade`)
 
-Iteration 5, 31 December 2026. `main` and the published site and app are unchanged.
+Iteration 7, 31 December 2026. `main` and the published site and app are unchanged.
 Base: site `main` 2b513b6 (app 3.24). The commit of this iteration is the newest one on the branch: `git log -1`.
 
 ## What works now
@@ -9,6 +9,15 @@ Base: site `main` 2b513b6 (app 3.24). The commit of this iteration is the newest
 - Turn with a finger; two fingers bring the athlete nearer; front, side, back, angled view; replay; muscle colours on and off. The camera fits the room of the whole movement, so hands and feet stay in the picture.
 - Red main, orange helping, yellow stabilising, painted on skin and on clothes. The screen says it is a teaching estimate and not a measurement.
 - The athlete is also shown in the guided count and beside the camera picture in «صحّح حركتي بالكاميرا». The judging itself is the old code, unchanged.
+
+## Changed in iteration 7
+- **ChatGPT/Codex APK audit taken**, with thanks: `P90AV.missing()` in `avatar.js` and `exv.js`. When only the movement file is blocked, the text no longer stays on "loading". Its test `movement.py` and `partial-load.cjs` pass here too.
+- About "252 movements": the audit counts 253 distinct canonical definitions, 243 of them in the exercise player. The rule: one count for each different movement definition, names that point to the same movement count once. The two new Kegel poses below (`ksit`, `kstand`) are shown only by the anatomical man.
+- Open point from the audit, accepted: the food score needs a separate set of photos that was not used for tuning. Not done yet.
+- **A time for every part of the daily programme, and the phone's calendar** (`cal.js`, `CalendarPlugin.kt`). The app keeps its own local calendar "Tahaddi 90": a changed time changes it there. The website gives an `.ics` file and Google Calendar links. Test: `tests/cal.py`, and `phone/calendar.mjs` on the emulator.
+- **Kegel after the guidelines** (NICE NG123, NIDDK, NHS Gloucestershire, Cochrane): long and quick squeezes in each of three sets, rest of 5 seconds or more, lying, sitting and standing, squeeze before a cough, calming an urge, light squeeze, strength test, a way without squeezing for pain, and a panel with the level of evidence. No older exercise was removed.
+- Checked: all 22 athlete parts, older lanes, `all_open`, pages, languages, `cal.py`, `daily.py`, `k21.py` 0 problems; `buttons` only the five known false alarms. Android emulators, API 34 and 36: the calendar is made, a changed time arrives, unlinking removes it (permission was given beforehand by the test); 12 athlete sessions good on each. Not tested on a real phone.
+- Published on the owner's word as site 63 and app 3.26 (code 47).
 
 ## Changed in iteration 6: the food photo
 The owner: "the analysis of the plates makes many mistakes". Measured, the model itself was the weak part, and many Arab dishes were not in its list.
