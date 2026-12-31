@@ -1,7 +1,7 @@
 // Watches the exercise screens on the real phone: a lost touch still opens the exercise, a frozen picture changes to the picture mode, and what is wrong is written on the screen.
 // Loaded first. Nothing is sent: the person may share the report. It holds no name, no health data and no training data.
 (()=>{
-const VER='3.27',L=[],t0=Date.now(),$=i=>document.getElementById(i),log=(k,m)=>{m=String(m).slice(0,220);const z=L.at(-1);if(z&&z[1]===k&&z[2]===m){z[3]++;return}L.push([((Date.now()-t0)/1000).toFixed(1),k,m,1]);if(L.length>60)L.splice(8,1)};
+const VER='3.28',L=[],t0=Date.now(),$=i=>document.getElementById(i),log=(k,m)=>{m=String(m).slice(0,220);const z=L.at(-1);if(z&&z[1]===k&&z[2]===m){z[3]++;return}L.push([((Date.now()-t0)/1000).toFixed(1),k,m,1]);if(L.length>60)L.splice(8,1)};
 addEventListener('error',e=>log('error',(e.message||'load '+(e.target?.src||''))+(e.lineno?' '+String(e.filename).split('/').pop()+':'+e.lineno+':'+e.colno:'')),true);
 addEventListener('unhandledrejection',e=>log('promise',e.reason?.message||e.reason));
 for(const k of['warn','error']){const o=console[k];console[k]=(...a)=>{log(k,a.map(x=>x?.message||x).join(' '));o.apply(console,a)}}
